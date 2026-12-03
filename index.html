@@ -285,6 +285,10 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
+          <a id="link-phone" href="tel:+905522799007" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium transition-colors">
+            <i data-lucide="phone" class="w-4 h-4 text-gold"></i>
+            <span class="font-latin" dir="ltr">+90 552 279 90 07</span>
+          </a>
           <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emeraldAccent/15 border border-emeraldAccent/30 text-emeraldAccent hover:bg-emeraldAccent/25 text-sm font-medium transition-colors">
             <span id="icon-wa-btn"></span>
             <span data-i18n="btnWhatsapp">واتس‌اپ</span>
@@ -355,10 +359,23 @@
     // EASY CONFIGURATION BLOCK — Update your contact links here
     // =========================================================================
     const SITE_CONFIG = {
-      whatsapp: "https://wa.me/90XXXXXXXXXX",
-      telegram: "https://t.me/yourusername",
-      email: "contact@example.com",
-      linkedin: "https://linkedin.com/in/yourusername"
+      phone: "+905522799007",
+      whatsapp: "https://wa.me/905522799007",
+      telegram: "https://t.me/TrAli2024",
+      email: "alirezahajiali@gmail.com",
+      linkedin: "https://www.linkedin.com/in/alirezahajiali/"
+    };
+
+    const MESSAGE_TEMPLATES = {
+      fa: "سلام علیرضا جان، صفحه پورتفولیو و سیستم‌های شما را دیدم و در مورد یک پروژه / همکاری با شما پیام می‌دهم.",
+      en: "Hi Alireza, I reviewed your portfolio and systems architecture and would like to discuss a project or collaboration.",
+      tr: "Merhaba Alireza Bey, portföyünüzü ve sistem mimarilerinizi inceledim; bir proje veya iş birliği hakkında görüşmek istiyorum."
+    };
+
+    const EMAIL_SUBJECTS = {
+      fa: "درخواست مشاوره / همکاری پروژه",
+      en: "Project & Collaboration Inquiry",
+      tr: "Proje ve İş Birliği Talebi"
     };
 
     const BRAND_ICONS = {
@@ -911,10 +928,13 @@
     let currentStackFilter = "all";
     let activeModalId = null;
 
-    function applyConfig() {
-      document.getElementById("link-whatsapp").href = SITE_CONFIG.whatsapp;
-      document.getElementById("link-telegram").href = SITE_CONFIG.telegram;
-      document.getElementById("link-email").href = `mailto:${SITE_CONFIG.email}`;
+    function applyConfig(lang = currentLang) {
+      const encodedMsg = encodeURIComponent(MESSAGE_TEMPLATES[lang] || MESSAGE_TEMPLATES.en);
+      const encodedSubj = encodeURIComponent(EMAIL_SUBJECTS[lang] || EMAIL_SUBJECTS.en);
+      document.getElementById("link-phone").href = `tel:${SITE_CONFIG.phone}`;
+      document.getElementById("link-whatsapp").href = `${SITE_CONFIG.whatsapp}?text=${encodedMsg}`;
+      document.getElementById("link-telegram").href = `${SITE_CONFIG.telegram}?text=${encodedMsg}`;
+      document.getElementById("link-email").href = `mailto:${SITE_CONFIG.email}?subject=${encodedSubj}&body=${encodedMsg}`;
       document.getElementById("link-linkedin").href = SITE_CONFIG.linkedin;
       document.getElementById("icon-wa-btn").innerHTML = BRAND_ICONS.whatsapp;
       document.getElementById("icon-tg-btn").innerHTML = BRAND_ICONS.telegram;
@@ -956,6 +976,7 @@
       renderCapabilities();
       renderStackTabs();
       renderStack();
+      applyConfig(lang);
       if (activeModalId) openModal(activeModalId);
       lucide.createIcons();
     }

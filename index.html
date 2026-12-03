@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>علیرضا | Alireza — Systems, AI & Performance Architecture</title>
-  <meta name="description" content="معماری سیستم‌ها، اتوماسیون هوش مصنوعی، نرم‌افزار اختصاصی، زیرساخت خودمیزبان و دیجیتال مارکتینگ." />
+  <title>علیرضا | Alireza — Creative Tech Architecture & Integrations</title>
+  <meta name="description" content="خلاقیت در حوزه‌های مختلف تکنولوژی، اتوماسیون هوشمند، زیرساخت خودمیزبان، نرم‌افزار و ارتباط بین پلتفرم‌ها." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -82,14 +82,6 @@
       animation: flowDash 1.4s linear infinite;
     }
 
-    .topo-node {
-      transition: all 0.2s ease;
-    }
-    .topo-node.active {
-      border-color: rgba(212, 175, 55, 0.7);
-      background: rgba(212, 175, 55, 0.08);
-    }
-
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0B0F17; }
     ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 3px; }
@@ -107,9 +99,9 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-sm text-gray-400">
-        <a href="#blueprints" data-i18n="navBlueprints" class="hover:text-white transition-colors">سیستم‌ها و شمانتیک‌ها</a>
-        <a href="#comparison" data-i18n="navComparison" class="hover:text-white transition-colors">چرا یکپارچه؟</a>
-        <a href="#techstack" data-i18n="navStack" class="hover:text-white transition-colors">تکنولوژی‌ها</a>
+        <a href="#interactive-flows" data-i18n="navInteractive" class="hover:text-white transition-colors">شمانتیک‌های تعاملی</a>
+        <a href="#blueprints" data-i18n="navBlueprints" class="hover:text-white transition-colors">پروژه‌های خلاقانه</a>
+        <a href="#techstack" data-i18n="navStack" class="hover:text-white transition-colors">پلتفرم‌ها و ابزارها</a>
         <a href="#contact" data-i18n="navContact" class="hover:text-white transition-colors">تماس</a>
       </nav>
 
@@ -131,9 +123,9 @@
     </div>
 
     <div id="mobileMenu" class="hidden md:hidden border-t border-white/[0.08] bg-obsidian/95 px-4 py-4 space-y-3 text-sm">
-      <a href="#blueprints" onclick="toggleMobileMenu()" data-i18n="navBlueprints" class="block text-gray-300 hover:text-white">سیستم‌ها و شمانتیک‌ها</a>
-      <a href="#comparison" onclick="toggleMobileMenu()" data-i18n="navComparison" class="block text-gray-300 hover:text-white">چرا یکپارچه؟</a>
-      <a href="#techstack" onclick="toggleMobileMenu()" data-i18n="navStack" class="block text-gray-300 hover:text-white">تکنولوژی‌ها</a>
+      <a href="#interactive-flows" onclick="toggleMobileMenu()" data-i18n="navInteractive" class="block text-gray-300 hover:text-white">شمانتیک‌های تعاملی</a>
+      <a href="#blueprints" onclick="toggleMobileMenu()" data-i18n="navBlueprints" class="block text-gray-300 hover:text-white">پروژه‌های خلاقانه</a>
+      <a href="#techstack" onclick="toggleMobileMenu()" data-i18n="navStack" class="block text-gray-300 hover:text-white">پلتفرم‌ها و ابزارها</a>
       <a href="#contact" onclick="toggleMobileMenu()" data-i18n="navCta" class="block text-gold font-medium">ارتباط مستقیم</a>
     </div>
   </header>
@@ -141,158 +133,47 @@
   <main id="top" class="relative overflow-hidden">
     <div class="absolute inset-x-0 top-0 h-[560px] subtle-grid pointer-events-none opacity-60 [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
 
-    <!-- Hero + Live Interactive Ecosystem Topology -->
-    <section class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-20 sm:pb-20 border-b border-white/[0.06]">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <!-- Left/Start: Concise Executive Pitch -->
-        <div class="lg:col-span-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emeraldAccent/30 bg-emeraldAccent/10 text-emeraldAccent text-xs font-medium mb-5">
-            <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent animate-pulse"></span>
-            <span data-i18n="heroBadge">معماری یکپارچه · اجرا از صفر تا صد</span>
-          </div>
-
-          <h1 data-i18n="heroTitle" class="text-2xl sm:text-4xl font-bold text-white leading-[1.35] tracking-tight mb-4">
-            از زیرساخت شبکه و هوش مصنوعی تا نرم‌افزار اختصاصی و تبلیغات — همه‌چیز در یک سیستم
-          </h1>
-
-          <p data-i18n="heroSubtitle" class="text-sm sm:text-base text-gray-400 leading-relaxed mb-7">
-            ۱۰+ سال مهندسی شبکه و سرور کنار توسعه Full-Stack، اتوماسیون‌های n8n و کمپین‌های چندپلتفرمی؛ بدون پیمانکاران پراکنده و هزینه تکراری SaaS.
-          </p>
-
-          <!-- Compact Metric Strip -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="glass-card rounded-xl p-3 text-center">
-              <div class="text-lg font-bold text-gold font-latin">10+</div>
-              <div data-i18n="stat1" class="text-[11px] text-gray-400 mt-0.5">سال تجربه IT</div>
-            </div>
-            <div class="glass-card rounded-xl p-3 text-center">
-              <div class="text-lg font-bold text-emeraldAccent font-latin">25+</div>
-              <div data-i18n="stat2" class="text-[11px] text-gray-400 mt-0.5">کانتینر فعال</div>
-            </div>
-            <div class="glass-card rounded-xl p-3 text-center">
-              <div class="text-lg font-bold text-gold font-latin">~2,000</div>
-              <div data-i18n="stat3" class="text-[11px] text-gray-400 mt-0.5">سند OCR خودکار</div>
-            </div>
-            <div class="glass-card rounded-xl p-3 text-center">
-              <div class="text-lg font-bold text-emeraldAccent font-latin">4</div>
-              <div data-i18n="stat4" class="text-[11px] text-gray-400 mt-0.5">زبان مسلط</div>
-            </div>
-          </div>
+    <!-- Executive Hero + Diverse Tech & Creative Connections -->
+    <section class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 sm:pt-18 sm:pb-16 border-b border-white/[0.06]">
+      <div class="max-w-3xl mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emeraldAccent/30 bg-emeraldAccent/10 text-emeraldAccent text-xs font-medium mb-5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent animate-pulse"></span>
+          <span data-i18n="heroBadge">تخصص‌های متنوع فنی · ایده‌پردازی تا اجرای واقعی</span>
         </div>
 
-        <!-- Right/End: Interactive System Topology Schematic -->
-        <div class="lg:col-span-6">
-          <div class="glass-panel rounded-2xl p-5 sm:p-6 relative">
-            <div class="flex items-center justify-between mb-4">
-              <span data-i18n="topoTitle" class="text-xs font-medium uppercase tracking-wider text-gold flex items-center gap-2">
-                <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
-                شمانتیک زنده اکوسیستم من
-              </span>
-              <span class="text-[11px] font-latin text-emeraldAccent flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent animate-ping"></span>
-                LIVE FLOW
-              </span>
-            </div>
+        <h1 data-i18n="heroTitle" class="text-2xl sm:text-4xl lg:text-[40px] font-bold text-white leading-[1.35] tracking-tight mb-4">
+          خلاقیت در حوزه‌های مختلف تکنولوژی و هنرِ متصل کردن پلتفرم‌ها به هم
+        </h1>
 
-            <!-- 4-Layer Interactive Schematic -->
-            <div class="space-y-3" dir="ltr">
-              <!-- Layer 1: Acquisition -->
-              <div onclick="highlightNode('ads')" id="node-ads" class="topo-node active cursor-pointer rounded-xl p-3 border border-white/[0.08] bg-white/[0.02] flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <div class="w-8 h-8 rounded-lg bg-gold/10 text-gold flex items-center justify-center shrink-0">
-                    <i data-lucide="megaphone" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <div class="text-xs font-semibold text-white font-latin">01 · Traffic & Offline Attribution</div>
-                    <div class="text-[11px] text-gray-400 font-latin">Google · Meta · Yandex · Telegram · Dynamic QR</div>
-                  </div>
-                </div>
-                <span class="text-[10px] px-2 py-0.5 rounded bg-gold/15 text-gold font-latin">INPUT</span>
-              </div>
+        <p data-i18n="heroSubtitle" class="text-sm sm:text-base text-gray-400 leading-relaxed max-w-2xl">
+          از مانیتورینگ هوشمند و ربات‌های تلگرام متصل به بازخورد کاربران تا زیرساخت‌های Docker، هوش مصنوعی OCR، باشگاه مشتریان ضدتقلب و تبلیغات چندپلتفرمی.
+        </p>
+      </div>
 
-              <!-- Flow Arrow -->
-              <div class="flex justify-center -my-1">
-                <svg width="24" height="18" viewBox="0 0 24 18" class="text-gold/60">
-                  <line x1="12" y1="0" x2="12" y2="15" stroke="currentColor" stroke-width="1.5" class="animate-flow" />
-                  <polygon points="8,13 16,13 12,18" fill="currentColor" />
-                </svg>
-              </div>
+      <!-- Platform Icons Marquee / Strip -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-10" id="heroIconStrip"></div>
 
-              <!-- Layer 2: AI & Software -->
-              <div onclick="highlightNode('engine')" id="node-engine" class="topo-node cursor-pointer rounded-xl p-3 border border-white/[0.08] bg-white/[0.02] flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <div class="w-8 h-8 rounded-lg bg-emeraldAccent/10 text-emeraldAccent flex items-center justify-center shrink-0">
-                    <i data-lucide="cpu" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <div class="text-xs font-semibold text-white font-latin">02 · Custom Apps & AI Automation</div>
-                    <div class="text-[11px] text-gray-400 font-latin">Next.js · n8n · Vision OCR · RAG · Command Wall</div>
-                  </div>
-                </div>
-                <span class="text-[10px] px-2 py-0.5 rounded bg-emeraldAccent/15 text-emeraldAccent font-latin">PROCESS</span>
-              </div>
-
-              <!-- Flow Arrow -->
-              <div class="flex justify-center -my-1">
-                <svg width="24" height="18" viewBox="0 0 24 18" class="text-emeraldAccent/60">
-                  <line x1="12" y1="0" x2="12" y2="15" stroke="currentColor" stroke-width="1.5" class="animate-flow" />
-                  <polygon points="8,13 16,13 12,18" fill="currentColor" />
-                </svg>
-              </div>
-
-              <!-- Layer 3: CRM, Loyalty & POS -->
-              <div onclick="highlightNode('crm')" id="node-crm" class="topo-node cursor-pointer rounded-xl p-3 border border-white/[0.08] bg-white/[0.02] flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <div class="w-8 h-8 rounded-lg bg-gold/10 text-gold flex items-center justify-center shrink-0">
-                    <i data-lucide="qr-code" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <div class="text-xs font-semibold text-white font-latin">03 · CRM, TOTP Loyalty & POS Sync</div>
-                    <div class="text-[11px] text-gray-400 font-latin">Zoho/HubSpot · Apple/Samsung Wallet · WA-OTP</div>
-                  </div>
-                </div>
-                <span class="text-[10px] px-2 py-0.5 rounded bg-gold/15 text-gold font-latin">CONVERT</span>
-              </div>
-
-              <!-- Flow Arrow -->
-              <div class="flex justify-center -my-1">
-                <svg width="24" height="18" viewBox="0 0 24 18" class="text-gold/60">
-                  <line x1="12" y1="0" x2="12" y2="15" stroke="currentColor" stroke-width="1.5" class="animate-flow" />
-                  <polygon points="8,13 16,13 12,18" fill="currentColor" />
-                </svg>
-              </div>
-
-              <!-- Layer 4: Self-Hosted Infra -->
-              <div onclick="highlightNode('infra')" id="node-infra" class="topo-node cursor-pointer rounded-xl p-3 border border-white/[0.08] bg-white/[0.02] flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <div class="w-8 h-8 rounded-lg bg-emeraldAccent/10 text-emeraldAccent flex items-center justify-center shrink-0">
-                    <i data-lucide="server" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <div class="text-xs font-semibold text-white font-latin">04 · Self-Hosted Cloud & Security</div>
-                    <div class="text-[11px] text-gray-400 font-latin">Docker · Traefik · MikroTik · Cloudflare R2 Backups</div>
-                  </div>
-                </div>
-                <span class="text-[10px] px-2 py-0.5 rounded bg-emeraldAccent/15 text-emeraldAccent font-latin">HOST</span>
-              </div>
-            </div>
-
-            <!-- Dynamic Node Detail Strip -->
-            <div id="topoDetail" class="mt-4 pt-3 border-t border-white/[0.08] text-xs text-gray-300 flex items-center gap-2">
-              <i data-lucide="info" class="w-3.5 h-3.5 text-gold shrink-0"></i>
-              <span id="topoDetailText"></span>
-            </div>
+      <!-- Interactive Creative Bridge Explorer -->
+      <div id="interactive-flows" class="glass-panel rounded-2xl p-5 sm:p-7">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <span data-i18n="interEyebrow" class="text-[11px] font-medium uppercase tracking-widest text-gold">شمانتیک تعاملی جریان‌ها</span>
+            <h2 data-i18n="interTitle" class="text-lg sm:text-xl font-bold text-white mt-0.5">نمونه‌هایی از اتصال خلاقانه سرویس‌ها به هم</h2>
           </div>
+          <div id="flowSwitcher" class="flex flex-wrap gap-1.5"></div>
         </div>
+
+        <!-- Interactive Flow Canvas -->
+        <div id="interactiveFlowCanvas" class="rounded-xl bg-obsidian/90 border border-white/[0.07] p-5 sm:p-6"></div>
       </div>
     </section>
 
-    <!-- Visual System Blueprints (Interactive Schematics + Real Examples) -->
-    <section id="blueprints" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 border-b border-white/[0.06]">
+    <!-- Static Schematics & Creative Projects Grid -->
+    <section id="blueprints" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 border-b border-white/[0.06]">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <p data-i18n="bpEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1.5">نمونه سیستم‌های واقعی</p>
-          <h2 data-i18n="bpHeading" class="text-2xl sm:text-3xl font-bold text-white">معماری‌ها و پروژه‌های اجراشده</h2>
+          <p data-i18n="bpEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1.5">شمانتیک‌های ثابت و پروژه‌های واقعی</p>
+          <h2 data-i18n="bpHeading" class="text-2xl sm:text-3xl font-bold text-white">هر چالش، یک معماری خلاقانه و اختصاصی</h2>
         </div>
         <div id="capabilityTabs" class="flex flex-wrap gap-1.5"></div>
       </div>
@@ -300,46 +181,33 @@
       <div id="capabilityGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
-    <!-- Compact Visual Comparison -->
-    <section id="comparison" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-b border-white/[0.06]">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-        <div>
-          <p data-i18n="compEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1">مدل همکاری</p>
-          <h2 data-i18n="compHeading" class="text-xl sm:text-2xl font-bold text-white">یک معمار واحد در برابر پیمانکاران پراکنده</h2>
-        </div>
-        <div class="inline-flex p-1 rounded-xl bg-white/[0.03] border border-white/[0.08] self-start">
-          <button onclick="setComparisonMode('traditional')" id="comp-btn-traditional" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors"></button>
-          <button onclick="setComparisonMode('unified')" id="comp-btn-unified" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors"></button>
-        </div>
-      </div>
-
-      <div id="comparisonGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
-    </section>
-
-    <!-- Tech Stack Matrix -->
+    <!-- Platforms & Infrastructure Icon Matrix -->
     <section id="techstack" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-b border-white/[0.06]">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-        <h2 data-i18n="stackHeading" class="text-xl sm:text-2xl font-bold text-white">ابزارها و پلتفرم‌ها</h2>
+        <div>
+          <p data-i18n="stackEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1">اکوسیستم ابزارها</p>
+          <h2 data-i18n="stackHeading" class="text-xl sm:text-2xl font-bold text-white">پلتفرم‌ها، اپلیکیشن‌ها و زیرساخت‌های مورد استفاده</h2>
+        </div>
         <div id="stackTabs" class="flex flex-wrap gap-1.5"></div>
       </div>
-      <div id="stackGrid" class="flex flex-wrap gap-2"></div>
+      <div id="stackGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
     </section>
 
     <!-- Contact & Share Footer -->
     <footer id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
       <div class="glass-panel rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
-          <h2 data-i18n="contactHeading" class="text-xl sm:text-2xl font-bold text-white mb-2">نیاز به یکپارچه‌سازی یا مشاوره دارید؟</h2>
-          <p data-i18n="contactSub" class="text-sm text-gray-400">برای بررسی پروژه، اتوماسیون یا زیرساخت مستقیماً در ارتباط باشید.</p>
+          <h2 data-i18n="contactHeading" class="text-xl sm:text-2xl font-bold text-white mb-2">ایده‌ای برای اتوماسیون یا اتصال سیستم‌ها دارید؟</h2>
+          <p data-i18n="contactSub" class="text-sm text-gray-400">مستقیماً در ارتباط باشید تا راه‌حل مناسب را طراحی و اجرا کنیم.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
           <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emeraldAccent/15 border border-emeraldAccent/30 text-emeraldAccent hover:bg-emeraldAccent/25 text-sm font-medium transition-colors">
-            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span id="icon-wa-btn"></span>
             <span data-i18n="btnWhatsapp">واتس‌اپ</span>
           </a>
           <a id="link-telegram" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium transition-colors">
-            <i data-lucide="send" class="w-4 h-4"></i>
+            <span id="icon-tg-btn"></span>
             <span data-i18n="btnTelegram">تلگرام</span>
           </a>
           <a id="link-email" href="#" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium transition-colors">
@@ -358,8 +226,8 @@
       </div>
 
       <div class="mt-8 pt-5 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
-        <span data-i18n="footerCopy">© ۱۴۰۵ علیرضا — معماری سیستم‌ها، اتوماسیون هوشمند و دیجیتال مارکتینگ</span>
-        <span class="font-latin text-gray-600">Built for speed, clarity & zero vendor bloat.</span>
+        <span data-i18n="footerCopy">© ۱۴۰۵ علیرضا — خلاقیت فنی، اتوماسیون، نرم‌افزار و زیرساخت</span>
+        <span class="font-latin text-gray-600">Anonymized architecture showcase · Zero client data exposed.</span>
       </div>
     </footer>
   </main>
@@ -381,11 +249,11 @@
           <p id="modalProblem" class="text-sm text-gray-300 leading-relaxed"></p>
         </div>
         <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-          <div class="text-xs font-semibold text-gold mb-1" data-i18n="modalSolutionLabel">معماری و راهکار</div>
+          <div class="text-xs font-semibold text-gold mb-1" data-i18n="modalSolutionLabel">ایده و معماری اتصال</div>
           <p id="modalSolution" class="text-sm text-gray-300 leading-relaxed"></p>
         </div>
         <div class="p-4 rounded-xl bg-emeraldAccent/[0.06] border border-emeraldAccent/25">
-          <div class="text-xs font-semibold text-emeraldAccent mb-1" data-i18n="modalImpactLabel">دستاورد واقعی</div>
+          <div class="text-xs font-semibold text-emeraldAccent mb-1" data-i18n="modalImpactLabel">خروجی و دستاورد</div>
           <p id="modalImpact" class="text-sm text-gray-200 leading-relaxed"></p>
         </div>
       </div>
@@ -410,292 +278,411 @@
       linkedin: "https://linkedin.com/in/yourusername"
     };
 
+    // =========================================================================
+    // CRISP INLINE BRAND & PLATFORM SVG ICONS
+    // =========================================================================
+    const BRAND_ICONS = {
+      telegram: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current text-[#26A5E4]"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>`,
+      whatsapp: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current text-[#25D366]"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.453 3.484 1.328 5l-1.39 5.063 5.188-1.36c1.469.797 3.125 1.234 4.844 1.234 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.89-.125-.438-.14-.985-.328-1.704-.64-3.015-1.297-4.968-4.328-5.125-4.531-.156-.203-1.219-1.625-1.219-3.094s.766-2.188 1.047-2.5c.281-.313.609-.39.813-.39h.578c.187 0 .437-.078.687.515.25.594.86 2.094.938 2.25.078.156.125.344.016.547-.11.203-.157.344-.313.516-.156.171-.328.39-.469.531-.156.156-.328.328-.14.656.187.328.843 1.39 1.812 2.25 1.25 1.11 2.297 1.453 2.625 1.61.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.281.735-.172.297.11 1.89.89 2.218 1.047.329.156.547.234.625.375.078.14.078.812-.172 1.515z"/></svg>`,
+      google: `<svg viewBox="0 0 24 24" class="w-4 h-4"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>`,
+      instagram: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current text-[#E4405F]"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>`,
+      docker: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current text-[#2496ED]"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg>`,
+      n8n: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current text-[#EA4B71]"><circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7 11l3-3.5M7 13l3 3.5M14 7.5l3 3.5M14 16.5l3-3.5" stroke="currentColor" stroke-width="1.8"/></svg>`,
+      cloudflare: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current text-[#F38020]"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713.1583.1583 0 0 1-.0156-.1484c.0312-.0908.1172-.1553.2148-.1582l8.7383-.1123c1.0352-.0479 2.1602-.8867 2.5527-1.9131l.499-1.3008c.0215-.0566.0264-.1172.0127-.1758-.5635-2.5488-2.8369-4.4512-5.5576-4.4512-2.5078 0-4.6406 1.6123-5.4023 3.8545a2.5877 2.5877 0 0 0-1.8057-.501 2.6164 2.6164 0 0 0-2.3135 2.3145c-.0293.2617-.0107.5195.0449.7666C1.5459 12.6621 0 14.2744 0 16.25c0 .168.0127.334.0352.4961.0195.1348.1338.2344.2695.2344h15.9326c.1494 0 .2793-.0996.3193-.2432l-.0478.1074zM19.2998 11.2168c-.082 0-.1631.0029-.2441.0078-.0596.0039-.1113.0439-.1299.1016l-.3408 1.1758c-.1475.5068-.0908.9707.1553 1.3154.2246.3164.6045.499 1.0615.5205l1.8555.1123c.0566.0029.1074.0322.1367.0791a.1583.1583 0 0 1 .0156.1484c-.0312.0908-.1172.1553-.2148.1582l-1.9297.1123c-1.041.0479-2.1641.8867-2.5566 1.9131l-.1396.3643c-.0273.0713.0254.1475.1016.1475h6.6318c.1299 0 .2412-.0898.2686-.2168.1201-.5498.1846-1.1201.1846-1.7061 0-2.3076-1.874-4.1836-4.1836-4.1836h-.6721z"/></svg>`,
+      postgres: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current text-[#4169E1]"><path d="M17.128 0a10.22 10.22 0 0 0-3.13.524c-.542.194-1.068.458-1.564.782A8.174 8.174 0 0 0 9.136.447C5.468.447 2.86 3.553 2.86 8.316c0 3.09 1.14 5.792 3.133 7.42.68.556 1.464.94 2.286 1.132-.073.854-.216 2.132-.092 3.046.153 1.124.716 1.946 1.547 2.256.83.31 1.854.094 2.66-.58.597-.5.984-1.288 1.245-2.11.49.11 1.006.17 1.545.17 3.816 0 6.816-2.996 6.816-7.614C22 5.388 19.992 0 17.128 0z"/></svg>`,
+      openai: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current text-emeraldAccent"><path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.965A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z"/></svg>`,
+      apple: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current text-white"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-.99 2.97 1.07.08 2.15-.53 2.81-1.34z"/></svg>`,
+      nextjs: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current text-white"><path d="M11.572 0c-.176 0-.31.001-.358.007a19.76 19.76 0 0 1-.364.033C7.443.346 4.25 2.185 2.228 5.012a11.875 11.875 0 0 0-2.119 5.243c-.096.659-.108.854-.108 1.747s.012 1.089.108 1.748c.652 4.506 3.86 8.292 8.209 9.695.779.25 1.6.422 2.534.525.363.04 1.935.04 2.299 0 1.611-.178 2.977-.577 4.323-1.264.207-.106.247-.134.219-.158-.02-.013-.9-1.193-1.955-2.62l-1.919-2.592-2.404-3.558a338.739 338.739 0 0 0-2.422-3.556c-.009-.002-.018 1.579-.023 3.51-.007 3.38-.01 3.515-.052 3.595a.426.426 0 0 1-.206.214c-.075.037-.14.044-.495.044H7.81l-.108-.068a.438.438 0 0 1-.157-.171l-.05-.106.006-4.703.007-4.705.072-.092a.645.645 0 0 1 .174-.143c.096-.047.134-.051.54-.051.478 0 .558.018.682.154.035.038 1.337 1.999 2.895 4.361a10760.433 10760.433 0 0 0 4.735 7.17l1.9 2.879.096-.063a12.317 12.317 0 0 0 2.466-2.163 11.944 11.944 0 0 0 2.824-6.134c.096-.66.108-.854.108-1.748 0-.893-.012-1.088-.108-1.747-.652-4.506-3.859-8.292-8.208-9.695a12.597 12.597 0 0 0-2.499-.523A33.119 33.119 0 0 0 11.573 0zm4.069 7.217c.347 0 .408.005.486.047a.473.473 0 0 1 .237.277c.018.06.023 1.365.018 4.304l-.006 4.218-.744-1.14-.746-1.14v-3.066c0-1.982.01-3.097.023-3.15a.478.478 0 0 1 .233-.296c.096-.05.13-.054.5-.054z"/></svg>`,
+      youtube: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current text-[#FF0000]"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
+      meta: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current text-[#0668E1]"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.884l.004.01c.415 1.12 1.158 1.98 2.177 2.416.416.178.88.268 1.378.268 1.24 0 2.448-.675 3.686-2.063l.044-.05c.862-.98 1.716-2.203 2.538-3.628l.422-.738.433.743c.823 1.404 1.662 2.61 2.495 3.583 1.236 1.434 2.446 2.144 3.694 2.144.496 0 .956-.09 1.37-.268 1.022-.436 1.766-1.298 2.182-2.42l.004-.011c.104-.28.19-.578.26-.887.14-.604.21-1.267.21-1.972 0-2.566-.704-5.241-2.044-7.306-1.188-1.833-2.903-3.113-4.871-3.113-1.423 0-2.747.767-3.937 2.28l-.145.188-.145-.188C9.662 4.797 8.338 4.03 6.915 4.03zm0 2.02c.833 0 1.644.492 2.445 1.482l.82 1.015.822-1.015c.8-.99 1.611-1.482 2.444-1.482 1.244 0 2.422.904 3.314 2.279 1.132 1.745 1.74 4.006 1.74 6.12 0 .54-.054 1.045-.16 1.503a4.54 4.54 0 0 1-.178.604c-.22.596-.593 1.02-1.08 1.229a1.48 1.48 0 0 1-.586.113c-.645 0-1.39-.484-2.282-1.522-.77-.894-1.564-2.045-2.362-3.42l-.704-1.213-.704 1.213c-.798 1.375-1.592 2.526-2.362 3.42-.892 1.038-1.637 1.522-2.282 1.522a1.48 1.48 0 0 1-.586-.113c-.487-.209-.86-.633-1.08-1.229a4.54 4.54 0 0 1-.178-.604 6.72 6.72 0 0 1-.16-1.503c0-2.114.608-4.375 1.74-6.12.892-1.375 2.07-2.279 3.314-2.279z"/></svg>`
+    };
+
     const TRANSLATIONS = {
       fa: {
-        navBlueprints: "سیستم‌ها و شمانتیک‌ها",
-        navComparison: "چرا یکپارچه؟",
-        navStack: "تکنولوژی‌ها",
+        navInteractive: "شمانتیک‌های تعاملی",
+        navBlueprints: "پروژه‌های خلاقانه",
+        navStack: "پلتفرم‌ها و ابزارها",
         navContact: "تماس",
         navCta: "ارتباط مستقیم",
-        heroBadge: "معماری یکپارچه · اجرا از صفر تا صد",
-        heroTitle: "از زیرساخت شبکه و هوش مصنوعی تا نرم‌افزار اختصاصی و تبلیغات — همه‌چیز در یک سیستم",
-        heroSubtitle: "۱۰+ سال مهندسی شبکه و سرور کنار توسعه Full-Stack، اتوماسیون‌های n8n و کمپین‌های چندپلتفرمی؛ بدون پیمانکاران پراکنده و هزینه تکراری SaaS.",
-        stat1: "سال تجربه IT",
-        stat2: "کانتینر فعال",
-        stat3: "سند OCR خودکار",
-        stat4: "زبان مسلط",
-        topoTitle: "شمانتیک زنده اکوسیستم من",
-        bpEyebrow: "نمونه سیستم‌های واقعی",
-        bpHeading: "معماری‌ها و پروژه‌های اجراشده",
-        viewDetails: "جزئیات معماری و نتیجه",
+        heroBadge: "تخصص‌های متنوع فنی · ایده‌پردازی تا اجرای واقعی",
+        heroTitle: "خلاقیت در حوزه‌های مختلف تکنولوژی و هنرِ متصل کردن پلتفرم‌ها به هم",
+        heroSubtitle: "از مانیتورینگ هوشمند و ربات‌های تلگرام متصل به بازخورد کاربران تا زیرساخت‌های Docker، هوش مصنوعی OCR، باشگاه مشتریان ضدتقلب و تبلیغات چندپلتفرمی.",
+        interEyebrow: "شمانتیک تعاملی جریان‌ها",
+        interTitle: "نمونه‌هایی از اتصال خلاقانه سرویس‌ها به هم",
+        bpEyebrow: "شمانتیک‌های ثابت و پروژه‌های واقعی",
+        bpHeading: "هر چالش، یک معماری خلاقانه و اختصاصی",
+        viewDetails: "جزئیات ایده و خروجی",
         modalProblemLabel: "چالش",
-        modalSolutionLabel: "معماری و راهکار",
-        modalImpactLabel: "دستاورد واقعی",
-        compEyebrow: "مدل همکاری",
-        compHeading: "یک معمار واحد در برابر پیمانکاران پراکنده",
-        compBtnTraditional: "روش سنتی (چند پیمانکار)",
-        compBtnUnified: "همکاری یکپارچه با من",
-        stackHeading: "ابزارها و پلتفرم‌ها",
-        contactHeading: "نیاز به یکپارچه‌سازی یا مشاوره دارید؟",
-        contactSub: "برای بررسی پروژه، اتوماسیون یا زیرساخت مستقیماً در ارتباط باشید.",
+        modalSolutionLabel: "ایده و معماری اتصال",
+        modalImpactLabel: "خروجی و دستاورد",
+        stackEyebrow: "اکوسیستم ابزارها",
+        stackHeading: "پلتفرم‌ها، اپلیکیشن‌ها و زیرساخت‌های مورد استفاده",
+        contactHeading: "ایده‌ای برای اتوماسیون یا اتصال سیستم‌ها دارید؟",
+        contactSub: "مستقیماً در ارتباط باشید تا راه‌حل مناسب را طراحی و اجرا کنیم.",
         btnWhatsapp: "واتس‌اپ",
         btnTelegram: "تلگرام",
         btnEmail: "ایمیل",
         btnCopyLink: "کپی لینک معرفی",
         toastCopied: "لینک معرفی با موفقیت کپی شد",
-        footerCopy: "© ۱۴۰۵ علیرضا — معماری سیستم‌ها، اتوماسیون هوشمند و دیجیتال مارکتینگ"
+        footerCopy: "© ۱۴۰۵ علیرضا — خلاقیت فنی، اتوماسیون، نرم‌افزار و زیرساخت"
       },
       en: {
-        navBlueprints: "Blueprints",
-        navComparison: "Why Unified",
-        navStack: "Tech Stack",
+        navInteractive: "Interactive Flows",
+        navBlueprints: "Creative Projects",
+        navStack: "Platforms & Tools",
         navContact: "Contact",
         navCta: "Direct Contact",
-        heroBadge: "Unified Architecture · End-to-End Execution",
-        heroTitle: "From Network & AI to Custom Software & Performance Ads — Built as One System",
-        heroSubtitle: "10+ years of infrastructure engineering combined with Full-Stack apps, n8n AI pipelines, and multi-platform ads—zero vendor bloat, zero redundant SaaS bills.",
-        stat1: "Yrs IT Exp.",
-        stat2: "Live Containers",
-        stat3: "OCR Docs Auto",
-        stat4: "Languages",
-        topoTitle: "Live Ecosystem Topology",
-        bpEyebrow: "Real-World Systems",
-        bpHeading: "Production Blueprints & Examples",
-        viewDetails: "Inspect Architecture",
-        modalProblemLabel: "Problem",
-        modalSolutionLabel: "Architecture & Solution",
-        modalImpactLabel: "Real-World Impact",
-        compEyebrow: "Engagement Model",
-        compHeading: "One Unified Architect vs. Fragmented Vendors",
-        compBtnTraditional: "Traditional (Multiple Vendors)",
-        compBtnUnified: "Unified With Me",
-        stackHeading: "Tech Stack & Platforms",
-        contactHeading: "Ready to unify your systems?",
-        contactSub: "Reach out directly for architecture, automation, or growth systems.",
+        heroBadge: "Diverse Tech Expertise · Concept to Production",
+        heroTitle: "Creative Engineering Across Tech Domains — Connecting Platforms That Shouldn't Work Alone",
+        heroSubtitle: "From real-time monitoring walls and Telegram-piped user feedback to Docker infrastructure, AI Vision OCR, anti-fraud loyalty, and multi-channel ads.",
+        interEyebrow: "Interactive Flow Schematics",
+        interTitle: "How I Connect Independent Platforms Creatively",
+        bpEyebrow: "Static Blueprints & Real Examples",
+        bpHeading: "Every Challenge, a Custom Creative Architecture",
+        viewDetails: "Inspect Idea & Result",
+        modalProblemLabel: "Challenge",
+        modalSolutionLabel: "Creative Architecture",
+        modalImpactLabel: "Outcome",
+        stackEyebrow: "Tools Ecosystem",
+        stackHeading: "Platforms, Apps & Infrastructure",
+        contactHeading: "Have a workflow or system integration in mind?",
+        contactSub: "Reach out directly to design and ship the right solution.",
         btnWhatsapp: "WhatsApp",
         btnTelegram: "Telegram",
         btnEmail: "Email",
         btnCopyLink: "Copy Share Link",
-        toastCopied: "Portfolio link copied",
-        footerCopy: "© 2026 Alireza — Systems Architecture, AI Automation & Performance Marketing"
+        toastCopied: "Link copied to clipboard",
+        footerCopy: "© 2026 Alireza — Creative Tech, Automation, Software & Infrastructure"
       },
       tr: {
-        navBlueprints: "Sistemler & Şemalar",
-        navComparison: "Neden Tek Lider?",
-        navStack: "Teknolojiler",
+        navInteractive: "İnteraktif Şemalar",
+        navBlueprints: "Yaratıcı Projeler",
+        navStack: "Platformlar & Araçlar",
         navContact: "İletişim",
         navCta: "Doğrudan İletişim",
-        heroBadge: "Bütünleşik Mimari · Uçtan Uca Teslim",
-        heroTitle: "Ağ ve Yapay Zekadan Özel Yazılım ve Reklama — Tek Bir Entegre Sistem",
-        heroSubtitle: "10+ yıl BT altyapı deneyimi; Full-Stack yazılımlar, n8n yapay zeka hatları ve çok kanallı performans reklamlarıyla tek çatı altında.",
-        stat1: "Yıl BT Deneyimi",
-        stat2: "Aktif Konteyner",
-        stat3: "Otomatik OCR",
-        stat4: "Dil Yetkinliği",
-        topoTitle: "Canlı Ekosistem Topolojisi",
-        bpEyebrow: "Gerçek Sistemler",
-        bpHeading: "Canlı Mimariler ve Örnek Projeler",
-        viewDetails: "Mimariyi İncele",
+        heroBadge: "Çok Yönlü Teknik Uzmanlık · Fikirden Canlıya",
+        heroTitle: "Farklı Teknoloji Alanlarında Yaratıcılık ve Sistemler Arası Akıllı Bağlantılar",
+        heroSubtitle: "Akıllı izleme duvarları ve Telegram'a akan kullanıcı geri bildirimlerinden; Docker altyapısına, yapay zeka OCR hatlarına, kopyalanamaz sadakat sistemlerine ve çok kanallı reklamlara.",
+        interEyebrow: "İnteraktif Akış Şemaları",
+        interTitle: "Farklı Servisleri Yaratıcı Şekilde Nasıl Bağlıyorum?",
+        bpEyebrow: "Sabit Şemalar & Gerçek Örnekler",
+        bpHeading: "Her İhtiyaca Özel Yaratıcı Mimari",
+        viewDetails: "Mimari ve Sonucu Gör",
         modalProblemLabel: "Sorun",
-        modalSolutionLabel: "Mimari ve Çözüm",
-        modalImpactLabel: "Gerçek Sonuç",
-        compEyebrow: "Çalışma Modeli",
-        compHeading: "Tek Teknik Lider vs. Parçalı Ajanslar",
-        compBtnTraditional: "Geleneksel (Çoklu Taşeron)",
-        compBtnUnified: "Benimle Bütünleşik",
-        stackHeading: "Araçlar ve Platformlar",
-        contactHeading: "Sistemlerinizi birleştirmeye hazır mısınız?",
-        contactSub: "Altyapı, otomasyon veya büyüme sistemleri için doğrudan ulaşın.",
+        modalSolutionLabel: "Yaratıcı Mimari",
+        modalImpactLabel: "Sonuç ve Etki",
+        stackEyebrow: "Araç Ekosistemi",
+        stackHeading: "Kullandığım Platformlar, Uygulamalar ve Altyapılar",
+        contactHeading: "Aklınızda bir otomasyon veya entegrasyon fikri mi var?",
+        contactSub: "Doğru çözümü tasarlayıp hayata geçirmek için doğrudan ulaşın.",
         btnWhatsapp: "WhatsApp",
         btnTelegram: "Telegram",
         btnEmail: "E-posta",
         btnCopyLink: "Linki Kopyala",
         toastCopied: "Bağlantı kopyalandı",
-        footerCopy: "© 2026 Alireza — Sistem Mimarisi, Yapay Zeka ve Dijital Pazarlama"
+        footerCopy: "© 2026 Alireza — Yaratıcı Teknoloji, Otomasyon, Yazılım ve Altyapı"
       }
     };
 
-    const TOPO_DETAILS = {
-      ads: {
-        fa: "هر کلیک تبلیغاتی یا اسکن QR محیطی با UTM استاندارد مستقیم به CRM و آنالیتیکس متصل می‌شود.",
-        en: "Every ad click and physical QR scan feeds standardized UTM attribution directly into CRM & GA4.",
-        tr: "Her reklam tıklaması ve saha QR taraması standart UTM verisiyle doğrudan CRM ve GA4'e akar."
-      },
-      engine: {
-        fa: "اپلیکیشن‌های Next.js و پایپ‌لاین‌های n8n داده‌ها را پردازش، اسناد را OCR و داشبوردها را زنده نگه می‌دارند.",
-        en: "Next.js apps and n8n pipelines process leads, run Vision OCR on documents, and stream live walls.",
-        tr: "Next.js uygulamaları ve n8n hatları veriyi işler, belgeleri OCR ile okur ve canlı ekranları besler."
-      },
-      crm: {
-        fa: "تایید هویت OTP واتس‌اپ، کارت‌های وفاداری TOTP ضدتقلب و همگام‌سازی خودکار با صندوق و CRM.",
-        en: "Zero-trust WhatsApp OTP, anti-fraud 30s TOTP Wallet cards, and direct POS + CRM sync.",
-        tr: "Zero-trust WhatsApp OTP, kopyalanamaz 30sn TOTP cüzdan kartları ve doğrudan POS + CRM senkronizasyonu."
-      },
-      infra: {
-        fa: "بیش از ۲۵ کانتینر ایزوله با Traefik SSL، مانیتورینگ ۲۴/۷ و بکاپ رمزنگاری‌شده شبانه روی Cloudflare R2.",
-        en: "25+ isolated Docker containers behind Traefik SSL with 24/7 monitoring and encrypted R2 backups.",
-        tr: "Traefik SSL arkasında 25+ izole Docker konteyneri, 7/24 izleme ve şifreli R2 gece yedeklemesi."
-      }
-    };
-
-    const CAPABILITY_CATEGORIES = [
-      { id: "all", fa: "همه", en: "All", tr: "Tümü" },
-      { id: "ai", fa: "هوش مصنوعی و OCR", en: "AI & OCR", tr: "Yapay Zeka & OCR" },
-      { id: "loyalty", fa: "باشگاه مشتریان و POS", en: "Loyalty & POS", tr: "Sadakat & POS" },
-      { id: "software", fa: "داشبورد و پرتال", en: "Dashboards & Portals", tr: "Panel & Portal" },
-      { id: "infra", fa: "زیرساخت و شبکه", en: "Infra & Network", tr: "Altyapı & Ağ" },
-      { id: "marketing", fa: "تبلیغات و QR", en: "Ads & QR", tr: "Reklam & QR" }
+    // Hero platform icon strip
+    const HERO_PLATFORMS = [
+      { label: "Google Ads / GA4 / GBP", svg: BRAND_ICONS.google },
+      { label: "Meta / Instagram", svg: BRAND_ICONS.instagram },
+      { label: "Telegram Bots", svg: BRAND_ICONS.telegram },
+      { label: "WhatsApp API", svg: BRAND_ICONS.whatsapp },
+      { label: "n8n Automation", svg: BRAND_ICONS.n8n },
+      { label: "OpenAI / Gemini", svg: BRAND_ICONS.openai },
+      { label: "Next.js", svg: BRAND_ICONS.nextjs },
+      { label: "Docker", svg: BRAND_ICONS.docker },
+      { label: "PostgreSQL", svg: BRAND_ICONS.postgres },
+      { label: "Cloudflare & R2", svg: BRAND_ICONS.cloudflare },
+      { label: "Apple Wallet", svg: BRAND_ICONS.apple }
     ];
 
-    // Each card includes a custom visual schematic/preview generator!
+    // Interactive Flow Bridges (clickable in Hero)
+    const INTERACTIVE_FLOWS = [
+      {
+        id: "reviews-tg",
+        tab: { fa: "نظرات گوگل و بازخورد اپ ← تلگرام", en: "Reviews & App Feedback → Telegram", tr: "Google Yorum & App Feedback → Telegram" },
+        desc: {
+          fa: "هر نظر جدید در Google Business یا بازخورد/باگ داخل اپلیکیشن، با تحلیل لحن هوش مصنوعی فوراً به گروه تلگرام تیم مربوطه ارسال می‌شود.",
+          en: "New Google Business reviews and in-app user feedbacks are analyzed by AI for sentiment/priority and routed instantly to Telegram.",
+          tr: "Yeni Google İşletme yorumları ve uygulama içi geri bildirimler yapay zeka ile analiz edilip anında ilgili Telegram grubuna düşer."
+        },
+        steps: [
+          { icon: BRAND_ICONS.google, title: "Google Business + In-App Feedback", sub: "Webhook / API Poll" },
+          { icon: BRAND_ICONS.n8n, title: "n8n + AI Triage", sub: "Sentiment & Urgency" },
+          { icon: BRAND_ICONS.telegram, title: "Telegram Action Channel", sub: "Instant Alert & Reply" }
+        ]
+      },
+      {
+        id: "ig-radar",
+        tab: { fa: "پایش پیج‌های اینستاگرام و رقبا", en: "IG Growth & Competitor Radar", tr: "IG Sayfa Takip & Rakip Radarı" },
+        desc: {
+          fa: "رصد خودکار رشد پیج‌ها، نرخ تعامل، پست‌های وایرال رقبا و فیلتر کامنت‌های نامناسب همراه با گزارش هفتگی و هشدار آنی.",
+          en: "Automated tracking of Instagram page growth, competitor viral posts, and comment moderation with scheduled KPI digests.",
+          tr: "Instagram sayfa büyümesi, rakip viral içerikleri ve yorum moderasyonu otomatik izlenir; anlık uyarı ve rapor üretilir."
+        },
+        steps: [
+          { icon: BRAND_ICONS.instagram, title: "IG Pages & Competitors", sub: "Daily / Weekly Fetch" },
+          { icon: BRAND_ICONS.openai, title: "AI Strategist & Filter", sub: "Viral Alert · Moderation" },
+          { icon: BRAND_ICONS.telegram, title: "Status & Growth Digest", sub: "Sheets + Telegram" }
+        ]
+      },
+      {
+        id: "smart-wall",
+        tab: { fa: "مانیتورینگ هوشمند (Command Wall)", en: "Smart Executive Monitoring Wall", tr: "Akıllı İzleme Duvarı (Command Wall)" },
+        desc: {
+          fa: "نمایشگر زنده ۱۶:۹ برای مانیتورینگ هم‌زمان ترافیک وب، لیدهای گرم، وضعیت تیم، نرخ ارز و خوش‌آمدگویی VIP بدون نیاز به اسکرول.",
+          en: "Zero-scroll 16:9 live wall unifying real-time web traffic, hot leads, team ops, FX rates, and VIP arrival overlays.",
+          tr: "Canlı web trafiği, sıcak talepler, ekip durumu, döviz kurları ve VIP karşılama ekranını tek 16:9 panelde birleştirir."
+        },
+        steps: [
+          { icon: BRAND_ICONS.google, title: "GA4 + CRM + Ops", sub: "Live Telemetry" },
+          { icon: BRAND_ICONS.nextjs, title: "Realtime 16:9 Wall", sub: "Anti-Burn-In UI" },
+          { icon: BRAND_ICONS.postgres, title: "Live State & Alerts", sub: "Zero-Scroll Kiosk" }
+        ]
+      },
+      {
+        id: "ocr-bot",
+        tab: { fa: "OCR پاسپورت و مدارک ← شیت", en: "Passport OCR Bot → Sheets", tr: "Pasaport OCR Botu → Sheets" },
+        desc: {
+          fa: "ارسال عکس مدرک در تلگرام یا وب، چرخش خودکار تصویر، استخراج دقیق فیلدها با Vision AI و ثبت بدون تکرار در Google Sheets.",
+          en: "Send ID/passport photos via Telegram or web; AI auto-rotates, validates checksums, deduplicates, and writes clean rows to Sheets.",
+          tr: "Telegram veya webden gelen kimlik/pasaport fotoğrafı otomatik döndürülür, doğrulanır ve tekilleştirilerek Sheets'e işlenir."
+        },
+        steps: [
+          { icon: BRAND_ICONS.telegram, title: "Telegram / Web Photo", sub: "Raw Document" },
+          { icon: BRAND_ICONS.openai, title: "Vision OCR + Dedup", sub: "Auto-Rotate & Check" },
+          { icon: BRAND_ICONS.google, title: "Google Sheets & Drive", sub: "~2,000+ Docs Synced" }
+        ]
+      }
+    ];
+
+    const CAPABILITY_CATEGORIES = [
+      { id: "all", fa: "همه حوزه‌ها", en: "All", tr: "Tümü" },
+      { id: "automation", fa: "اتوماسیون و ربات‌ها", en: "Automation & Bots", tr: "Otomasyon & Botlar" },
+      { id: "monitoring", fa: "مانیتورینگ و داشبورد", en: "Monitoring & Walls", tr: "İzleme & Paneller" },
+      { id: "loyalty", fa: "باشگاه مشتریان و QR", en: "Loyalty & QR", tr: "Sadakat & QR" },
+      { id: "infra", fa: "زیرساخت و امنیت", en: "Infra & Security", tr: "Altyapı & Güvenlik" }
+    ];
+
     const CAPABILITIES = [
       {
-        id: "ocr-pipeline",
-        category: "ai",
-        icon: "scan-line",
-        badge: { fa: "~۲,۰۰۰+ سند", en: "~2,000+ Docs", tr: "~2.000+ Belge" },
+        id: "reviews-feedback-tg",
+        category: "automation",
+        icon: "message-square-dot",
+        badge: { fa: "هوشمند · آنی", en: "Real-Time", tr: "Anlık Akış" },
         title: {
-          fa: "پایپ‌لاین هوشمند OCR پاسپورت و مدارک",
-          en: "AI Passport & ID OCR Automation Pipeline",
-          tr: "Yapay Zeka Pasaport & Kimlik OCR Hattı"
+          fa: "نظرات گوگل و بازخوردهای اپ ← تلگرام",
+          en: "Google Reviews & App Feedback → Telegram",
+          tr: "Google Yorumları & App Feedback → Telegram"
         },
-        visual: () => `
-          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] text-[11px] font-latin">
-            <div class="flex items-center justify-between gap-1.5 text-center">
-              <div class="flex-1 p-2 rounded-lg bg-white/[0.03] border border-white/[0.07]">
-                <div class="text-gold font-semibold">Telegram / Web</div>
-                <div class="text-gray-500 text-[10px]">Photo Input</div>
-              </div>
-              <span class="text-gold">→</span>
-              <div class="flex-1 p-2 rounded-lg bg-white/[0.03] border border-white/[0.07]">
-                <div class="text-emeraldAccent font-semibold">n8n + Vision AI</div>
-                <div class="text-gray-500 text-[10px]">Rotate · Dedup</div>
-              </div>
-              <span class="text-emeraldAccent">→</span>
-              <div class="flex-1 p-2 rounded-lg bg-emeraldAccent/10 border border-emeraldAccent/25">
-                <div class="text-white font-semibold">Sheets & Drive</div>
-                <div class="text-emeraldAccent text-[10px]">Validated Row</div>
-              </div>
+        schematic: () => `
+          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] flex items-center justify-between gap-2 text-[11px] font-latin">
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07]">
+              ${BRAND_ICONS.google}<span>GBP + App</span>
+            </div>
+            <span class="text-gold">→</span>
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07]">
+              ${BRAND_ICONS.n8n}<span>AI Filter</span>
+            </div>
+            <span class="text-emeraldAccent">→</span>
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emeraldAccent/10 border border-emeraldAccent/25 text-white">
+              ${BRAND_ICONS.telegram}<span>Team TG</span>
             </div>
           </div>
         `,
-        tags: ["n8n", "Vision OCR", "Telegram Bot", "RAG / Pinecone"],
+        tags: ["Google Business", "In-App Feedback", "n8n", "Telegram"],
         problem: {
-          fa: "تایپ دستی اطلاعات هزاران پاسپورت و مدرک شناسایی زمان‌بر و پرخطا بود.",
-          en: "Manual transcription of thousands of IDs and passports caused bottlenecks and typos.",
-          tr: "Binlerce kimlik ve pasaportun elle girilmesi zaman kaybı ve yazım hatası yaratıyordu."
+          fa: "بازخوردهای کاربران در اپلیکیشن یا نظرات منفی در گوگل دیر دیده می‌شدند و تیم‌ها پیگیری سریع نداشتند.",
+          en: "User bug reports inside apps and new Google reviews went unnoticed for days across scattered dashboards.",
+          tr: "Uygulama içi geri bildirimler ve yeni Google yorumları paneller arasında kaybolup geç fark ediliyordu."
         },
         solution: {
-          fa: "اتصال ربات تلگرام و فرم وب به n8n و هوش مصنوعی با چرخش خودکار تصویر، تشخیص تکراری‌ها و اعتبارسنجی ریاضی.",
-          en: "Built an n8n + Telegram + AI Vision pipeline with auto-rotation, deduplication, and checksum validation.",
-          tr: "Telegram botu ve web formunu otomatik döndürme, mükerrer kontrolü ve doğrulama yapan n8n AI hattına bağladım."
+          fa: "ایجاد پل خودکار بین API نظرات گوگل و فرم بازخورد اپ با n8n؛ دسته‌بندی با هوش مصنوعی و ارسال فوری به تلگرام.",
+          en: "Connected Google Business & app feedback webhooks to n8n + AI sentiment routing straight into Telegram channels.",
+          tr: "Google İşletme ve uygulama geri bildirimlerini n8n + yapay zeka önceliklendirmesiyle doğrudan Telegram'a bağladım."
         },
         impact: {
-          fa: "پردازش خودکار حدود ۲٬۰۰۰ سند هویتی با ثبت مستقیم و بدون خطا در Google Sheets و Drive.",
-          en: "Automated ~2,000+ identity documents with zero manual data entry.",
-          tr: "Yaklaşık 2.000+ kimlik belgesi sıfır manuel girişle otomatik işlendi."
+          fa: "کاهش زمان پاسخگویی به مشتریان و حل مشکلات فنی از چند روز به چند دقیقه.",
+          en: "Cut customer response and bug triage time from days down to minutes.",
+          tr: "Müşteri yanıt ve hata müdahale süresi günlerden dakikalara indirildi."
         }
       },
       {
-        id: "totp-loyalty",
+        id: "ig-tracker",
+        category: "automation",
+        icon: "trending-up",
+        badge: { fa: "رصد و رشد IG", en: "IG Analytics", tr: "IG Takip" },
+        title: {
+          fa: "پایش پیج‌های اینستاگرام، رقبا و وضعیت رشد",
+          en: "Instagram Page Tracking, Competitors & Status",
+          tr: "Instagram Sayfa Takibi, Rakip & Durum Analizi"
+        },
+        schematic: () => `
+          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] flex items-center justify-between gap-2 text-[11px] font-latin">
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07]">
+              ${BRAND_ICONS.instagram}<span>IG + Ads</span>
+            </div>
+            <span class="text-gold">→</span>
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07]">
+              ${BRAND_ICONS.openai}<span>Trend AI</span>
+            </div>
+            <span class="text-emeraldAccent">→</span>
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gold/10 border border-gold/25 text-gold">
+              <span>Status & Alerts</span>
+            </div>
+          </div>
+        `,
+        tags: ["Instagram", "Meta Ads", "Competitor Radar", "n8n"],
+        problem: {
+          fa: "بررسی دستی آمار ریلزها، روند رشد فالوئر، وضعیت رقبا و کامنت‌های اسپم زمان زیادی می‌برد.",
+          en: "Manually checking Reels performance, follower growth, competitor viral posts, and spam comments wasted hours.",
+          tr: "Reels performansı, takipçi artışı, rakip viral içerikleri ve spam yorumların elle takibi saatler alıyordu."
+        },
+        solution: {
+          fa: "ساخت پایپ‌لاین سری زمانی برای ثبت رشد پیج‌ها، هشدار پست‌های وایرال رقبا و فیلتر خودکار کامنت‌ها.",
+          en: "Built a time-series IG tracker with automated viral-competitor alerts and comment moderation workflows.",
+          tr: "Zaman serisi IG büyüme takibi, rakip viral içerik uyarısı ve otomatik yorum moderasyonu kuruldu."
+        },
+        impact: {
+          fa: "گزارش‌گیری خودکار هفتگی و ماهانه به همراه رصد لحظه‌ای وضعیت پیج‌ها بدون کار دستی.",
+          en: "Automated weekly/monthly growth reports and real-time account health monitoring.",
+          tr: "Manuel iş olmadan otomatik haftalık/aylık büyüme raporları ve anlık sayfa durumu takibi sağlandı."
+        }
+      },
+      {
+        id: "smart-monitoring",
+        category: "monitoring",
+        icon: "monitor",
+        badge: { fa: "مانیتورینگ هوشمند", en: "Smart Wall", tr: "Akıllı İzleme" },
+        title: {
+          fa: "دیوار مانیتورینگ زنده و ردیاب پیشرفت پروژه",
+          en: "Smart Monitoring Wall & Visual Project Tracker",
+          tr: "Akıllı İzleme Duvarı & Görsel Proje Takibi"
+        },
+        schematic: () => `
+          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] grid grid-cols-4 gap-1.5 font-latin text-[10px]">
+            <div class="p-2 rounded bg-white/[0.03] border border-white/[0.06]">
+              <div class="text-gold">Traffic</div>
+              <div class="text-white font-bold">LIVE</div>
+            </div>
+            <div class="p-2 rounded bg-white/[0.03] border border-white/[0.06]">
+              <div class="text-emeraldAccent">Leads</div>
+              <div class="text-white font-bold">CRM</div>
+            </div>
+            <div class="p-2 rounded bg-white/[0.03] border border-white/[0.06]">
+              <div class="text-gray-300">Progress</div>
+              <div class="text-white font-bold">84%</div>
+            </div>
+            <div class="p-2 rounded bg-emeraldAccent/10 border border-emeraldAccent/25">
+              <div class="text-emeraldAccent">Alerts</div>
+              <div class="text-white font-bold">24/7</div>
+            </div>
+          </div>
+        `,
+        tags: ["Next.js", "Realtime", "Kiosk 16:9", "HRIS / Progress"],
+        problem: {
+          fa: "مدیران دید لحظه‌ای و یکجا از ترافیک، فروش، وضعیت تیم و پیشرفت پروژه‌های فیزیکی نداشتند.",
+          en: "Management lacked a single live view combining web traffic, sales leads, team status, and project progress.",
+          tr: "Yönetimin web trafiği, satış talepleri, ekip durumu ve saha ilerlemesini tek ekranda canlı görememesi."
+        },
+        solution: {
+          fa: "طراحی داشبوردهای تمام‌صفحه ۱۶:۹ متصل به دیتابیس Realtime و نمای مقطعی تعاملی برای رصد پیشرفت پروژه.",
+          en: "Designed zero-scroll 16:9 real-time command walls alongside visual floor-by-floor project progress trackers.",
+          tr: "Realtime veritabanına bağlı tam ekran 16:9 izleme duvarları ve kat bazlı görsel ilerleme panelleri geliştirildi."
+        },
+        impact: {
+          fa: "تصمیم‌گیری سریع‌تر تیم مدیریت با نمایشگر زنده و حذف گزارش‌های اکسل تکراری.",
+          en: "Instant executive visibility across operations without waiting for manual spreadsheets.",
+          tr: "Manuel Excel raporlarını beklemeye gerek kalmadan anlık yönetici görünürlüğü sağlandı."
+        }
+      },
+      {
+        id: "totp-qr-attribution",
         category: "loyalty",
         icon: "qr-code",
-        badge: { fa: "ضدتقلب ۳۰ ثانیه", en: "30s Anti-Fraud", tr: "30sn Dinamik QR" },
+        badge: { fa: "ضدتقلب + O2O", en: "TOTP + O2O", tr: "Dinamik QR" },
         title: {
-          fa: "باشگاه مشتریان TOTP، Wallet و اتصال POS",
-          en: "Dynamic TOTP Loyalty, Wallets & POS Sync",
-          tr: "Dinamik TOTP Sadakat, Cüzdan & POS"
+          fa: "QR پویای ۳۰ ثانیه، Wallet و ردیابی تبلیغات محیطی",
+          en: "30s TOTP Loyalty Wallet & Offline QR Attribution",
+          tr: "30sn TOTP Sadakat Cüzdanı & Saha QR Ölçümleme"
         },
-        visual: () => `
-          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] flex items-center justify-between gap-3 font-latin">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-lg bg-white p-1 shrink-0 grid grid-cols-3 gap-0.5">
-                <span class="bg-obsidian rounded-[1px]"></span><span class="bg-transparent"></span><span class="bg-obsidian rounded-[1px]"></span>
-                <span class="bg-transparent"></span><span class="bg-obsidian rounded-[1px]"></span><span class="bg-obsidian rounded-[1px]"></span>
-                <span class="bg-obsidian rounded-[1px]"></span><span class="bg-obsidian rounded-[1px]"></span><span class="bg-transparent"></span>
-              </div>
+        schematic: () => `
+          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] flex items-center justify-between gap-2 text-[11px] font-latin">
+            <div class="flex items-center gap-2">
+              ${BRAND_ICONS.apple}
               <div>
-                <div class="text-xs font-semibold text-white flex items-center gap-1.5">
-                  <span id="totpCodeDemo" class="text-gold tracking-widest">482 910</span>
-                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-emeraldAccent/15 text-emeraldAccent">LIVE TOTP</span>
-                </div>
-                <div class="w-32 h-1.5 bg-white/10 rounded-full mt-1.5 overflow-hidden">
+                <div class="text-white font-semibold" id="totpCodeDemo">482 910</div>
+                <div class="w-20 h-1 bg-white/10 rounded-full mt-1 overflow-hidden">
                   <div id="totpBarDemo" class="h-full bg-gold transition-all duration-1000" style="width: 75%"></div>
                 </div>
               </div>
             </div>
-            <div class="text-right text-[10px] text-gray-400">
-              <div>Apple / Samsung Wallet</div>
-              <div class="text-emeraldAccent">GPS Geofence + POS</div>
+            <span class="text-gold">→</span>
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emeraldAccent/10 border border-emeraldAccent/25 text-emeraldAccent">
+              <span>POS · GA4 · CRM</span>
             </div>
           </div>
         `,
-        tags: ["RFC 6238 TOTP", "Apple Wallet", "Geofencing", "POS API"],
+        tags: ["TOTP QR", "Apple/Samsung Wallet", "Geofencing", "GA4 / UTM"],
         problem: {
-          fa: "کدهای تخفیف ثابت با اسکرین‌شات بین افراد پخش می‌شدند و به صندوق فروش متصل نبودند.",
-          en: "Static discount codes were shared via screenshots with zero POS tracking.",
-          tr: "Sabit indirim kodları ekran görüntüsüyle paylaşılıyor ve kasa ile eşleşmiyordu."
+          fa: "کدهای تخفیف با اسکرین‌شات کپی می‌شدند و تبلیغات فیزیکی (بیلبورد/کاتالوگ) قابل اندازه‌گیری نبودند.",
+          en: "Static discount codes were abused via screenshots, and physical ads had zero conversion tracking.",
+          tr: "Sabit indirim kodları ekran görüntüsüyle kopyalanıyor, saha reklamlarının dönüşümü ölçülemiyordu."
         },
         solution: {
-          fa: "طراحی PWA چندزبانه با QR کد پویای ۳۰ ثانیه‌ای، قفل دستگاه، کارت Apple/Samsung Wallet و تایید مستقیم در POS.",
-          en: "Engineered a device-locked 30s TOTP QR PWA with Apple/Samsung Wallet passes, GPS geofencing, and POS sync.",
-          tr: "Cihaz kilitli 30sn TOTP QR, Apple/Samsung Wallet kartı, GPS bildirimi ve POS doğrulamalı PWA kuruldu."
+          fa: "ساخت سیستم وفاداری با QR کد ۳۰ ثانیه‌ای قفل‌شده روی دستگاه، Wallet موبایل و پلتفرم QR پویا متصل به CRM.",
+          en: "Built device-locked 30s TOTP Wallet cards synced with POS, plus dynamic UTM QR tracking for physical placements.",
+          tr: "Cihaz kilitli 30sn TOTP Wallet kartları ve CRM'e bağlı dinamik saha QR ölçümleme sistemi kuruldu."
         },
         impact: {
-          fa: "حذف ۱۰۰٪ سوءاستفاده از اسکرین‌شات و اتصال مستقیم وفاداری مشتریان به تراکنش‌های صندوق.",
-          en: "Eliminated screenshot abuse completely and tied repeat visits directly to POS revenue.",
-          tr: "Ekran görüntüsü suiistimali %100 engellendi ve sadakat doğrudan kasa cirosuna bağlandı."
+          fa: "حذف کامل تقلب در تخفیف‌ها و محاسبه دقیق بازگشت سرمایه (ROI) تبلیغات آفلاین.",
+          en: "Zero screenshot fraud and clear Cost-Per-Lead tracking from physical billboards to CRM.",
+          tr: "İndirim suiistimali sıfırlandı ve saha reklamlarından CRM'e net ROI ölçümü sağlandı."
         }
       },
       {
-        id: "command-wall-santiye",
-        category: "software",
-        icon: "monitor",
-        badge: { fa: "زنده · ۱۶:۹", en: "Live · 16:9", tr: "Canlı · 16:9" },
+        id: "ocr-rag-suite",
+        category: "automation",
+        icon: "scan-line",
+        badge: { fa: "~۲,۰۰۰+ سند", en: "~2,000+ Docs", tr: "~2.000+ Belge" },
         title: {
-          fa: "داشبورد فرماندهی زنده و ردیاب مقطعی پروژه",
-          en: "Live Command Wall & Visual Project Tracker",
-          tr: "Canlı Komuta Ekranı & Şantiye Kesit Takibi"
+          fa: "هوش مصنوعی OCR مدارک و دستیار دانش RAG",
+          en: "AI Document OCR & Internal RAG Knowledge Bot",
+          tr: "Yapay Zeka Belge OCR & Şirket İçi RAG Botu"
         },
-        visual: () => `
-          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] grid grid-cols-4 gap-1.5 font-latin text-[10px]">
-            <div class="p-2 rounded bg-white/[0.03] border border-white/[0.05]">
-              <div class="text-gold font-semibold">Traffic</div>
-              <div class="text-white text-xs font-bold mt-0.5">1,284</div>
-              <div class="h-1 bg-gold/40 rounded mt-1.5 w-4/5"></div>
+        schematic: () => `
+          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] flex items-center justify-between gap-2 text-[11px] font-latin">
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07]">
+              ${BRAND_ICONS.telegram}<span>Photo / PDF</span>
             </div>
-            <div class="p-2 rounded bg-white/[0.03] border border-white/[0.05]">
-              <div class="text-emeraldAccent font-semibold">CRM Leads</div>
-              <div class="text-white text-xs font-bold mt-0.5">+38</div>
-              <div class="h-1 bg-emeraldAccent/50 rounded mt-1.5 w-3/5"></div>
+            <span class="text-gold">→</span>
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07]">
+              ${BRAND_ICONS.openai}<span>OCR + RAG</span>
             </div>
-            <div class="p-2 rounded bg-white/[0.03] border border-white/[0.05]">
-              <div class="text-gray-300 font-semibold">Block A1</div>
-              <div class="text-white text-xs font-bold mt-0.5">84%</div>
-              <div class="h-1 bg-gold/60 rounded mt-1.5 w-5/6"></div>
-            </div>
-            <div class="p-2 rounded bg-emeraldAccent/10 border border-emeraldAccent/25">
-              <div class="text-emeraldAccent font-semibold">VIP Wall</div>
-              <div class="text-white text-xs font-bold mt-0.5">LIVE</div>
-              <div class="h-1 bg-emeraldAccent rounded mt-1.5 w-full"></div>
+            <span class="text-emeraldAccent">→</span>
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emeraldAccent/10 border border-emeraldAccent/25 text-white">
+              ${BRAND_ICONS.whatsapp}<span>Sheets / Reply</span>
             </div>
           </div>
         `,
-        tags: ["Next.js", "Realtime", "HRIS / SOP", "Building Cross-Section"],
+        tags: ["Vision OCR", "Pinecone RAG", "n8n", "Google Sheets"],
         problem: {
-          fa: "گزارش‌های ساختمانی، وضعیت پرسنل (HRIS) و لیدهای فروش در ۵ سیستم جداگانه پراکنده بودند.",
-          en: "Construction progress, HRIS approvals, and live sales leads were scattered across 5 separate tools.",
-          tr: "Şantiye ilerlemesi, İK onayları ve canlı satış verileri 5 farklı sistemde dağınıktı."
+          fa: "ورود دستی اطلاعات پاسپورت/کارت شناسایی و جستجو در اسناد پراکنده شرکت بسیار زمان‌بر بود.",
+          en: "Manual ID/passport data entry and searching scattered company documents slowed down daily operations.",
+          tr: "Kimlik/pasaport bilgilerinin elle girilmesi ve şirket dokümanlarında arama yapmak ciddi zaman alıyordu."
         },
         solution: {
-          fa: "ساخت دیوار فرماندهی تمام‌صفحه (Zero-Scroll) و پرتال HRIS / شانتیه با نمای مقطعی زنده طبقات.",
-          en: "Built a zero-scroll 16:9 Executive Command Wall plus custom HRIS and floor-by-floor building cross-section trackers.",
-          tr: "Tam ekran canlı komuta duvarı ile birlikte kat bazlı şantiye kesit ve İK onay portalları geliştirildi."
+          fa: "پایپ‌لاین OCR با چرخش خودکار تصویر و اعتبارسنجی ریاضی + دستیار RAG متصل به Pinecone و واتس‌اپ.",
+          en: "Engineered auto-rotating Vision OCR pipelines + Pinecone RAG assistants connected to WhatsApp and Drive.",
+          tr: "Otomatik döndürmeli Vision OCR hattı ve WhatsApp'a bağlı Pinecone RAG bilgi asistanı kuruldu."
         },
         impact: {
-          fa: "شفافیت لحظه‌ای ۱۰۰٪ برای مدیریت و حذف گزارش‌گیری‌های دستی روزانه.",
-          en: "100% real-time operational visibility for leadership with zero manual reporting.",
-          tr: "Yönetim için %100 anlık görünürlük sağlandı, manuel günlük raporlama sonlandırıldı."
+          fa: "پردازش خودکار حدود ۲٬۰۰۰ سند هویتی با دقت بالا و پاسخگویی آنی به سوالات تیم.",
+          en: "Automated ~2,000+ documents cleanly and enabled instant AI answers from internal docs.",
+          tr: "Yaklaşık 2.000+ belge otomatik işlendi ve ekip içi anlık yapay zeka yanıtları sağlandı."
         }
       },
       {
@@ -704,206 +691,84 @@
         icon: "server",
         badge: { fa: "۲۵+ کانتینر", en: "25+ Containers", tr: "25+ Konteyner" },
         title: {
-          fa: "درگاه Zero-Trust واتس‌اپ OTP و زیرساخت Docker",
-          en: "Zero-Trust WA-OTP Gateway & Docker Cloud",
-          tr: "Zero-Trust WA-OTP Gateway & Docker Altyapı"
+          fa: "درگاه اختصاصی WhatsApp OTP و زیرساخت Docker",
+          en: "Zero-Trust WA-OTP Gateway & Self-Hosted Cloud",
+          tr: "Zero-Trust WA-OTP Gateway & Docker Altyapısı"
         },
-        visual: () => `
-          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] text-[10px] font-latin space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2 py-1 rounded bg-white/[0.04] border border-white/[0.08] text-gray-300">Traefik SSL</span>
-              <span class="text-gold">→</span>
-              <span class="px-2 py-1 rounded bg-gold/10 border border-gold/30 text-gold font-semibold">WA-OTP Gateway</span>
-              <span class="text-emeraldAccent">→</span>
-              <span class="px-2 py-1 rounded bg-emeraldAccent/10 border border-emeraldAccent/30 text-emeraldAccent">Evolution API</span>
-            </div>
-            <div class="flex items-center justify-between text-gray-400 pt-1 border-t border-white/[0.05]">
-              <span>MikroTik · Cisco · WatchGuard</span>
-              <span class="text-emeraldAccent">Nightly Encrypted R2 Backup ✓</span>
-            </div>
-          </div>
-        `,
-        tags: ["Docker", "Traefik", "WA-OTP", "MikroTik", "Cloudflare R2"],
-        problem: {
-          fa: "هزینه‌های دلاری سرویس‌های پیامکی و ریسک امنیتی اشتراک‌گذاری سرور بین پروژه‌ها بالا بود.",
-          en: "Third-party OTP SaaS fees were rising while multi-project hosting lacked strict isolation and backups.",
-          tr: "Üçüncü parti OTP maliyetleri artıyor, çoklu projelerde izolasyon ve yedekleme eksik kalıyordu."
-        },
-        solution: {
-          fa: "طراحی درگاه اختصاصی WhatsApp OTP با محدودیت نرخ و رمزنگاری، روی ۲۵+ کانتینر ایزوله با بکاپ شبانه R2.",
-          en: "Built a multi-tenant Zero-Trust WA-OTP Gateway on 25+ isolated Docker containers with encrypted Cloudflare R2 backups.",
-          tr: "25+ izole Docker konteyneri üzerinde Zero-Trust WA-OTP Gateway ve şifreli Cloudflare R2 yedeklemesi kuruldu."
-        },
-        impact: {
-          fa: "حذف کامل قبض‌های ماهانه سرویس‌های OTP و پایداری کامل سرور با بازیابی خودکار.",
-          en: "Eliminated recurring OTP SaaS bills with automated encrypted disaster recovery.",
-          tr: "Aylık OTP SaaS faturaları sıfırlandı ve tam otomatik felaket kurtarma sağlandı."
-        }
-      },
-      {
-        id: "ads-qr-attribution",
-        category: "marketing",
-        icon: "target",
-        badge: { fa: "۷ پلتفرم + QR", en: "7 Ad Channels + QR", tr: "7 Reklam Kanalı + QR" },
-        title: {
-          fa: "تبلیغات چندپلتفرمی و ردیابی آفلاین با QR پویا",
-          en: "Multi-Platform Ads & Offline-to-CRM QR Engine",
-          tr: "Çok Kanallı Reklam & Saha QR-CRM Ölçümleme"
-        },
-        visual: () => `
-          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] text-[10px] font-latin">
-            <div class="flex items-center justify-between gap-2">
-              <div class="space-y-1 text-gray-400">
-                <div>Google · YouTube · Meta</div>
-                <div>Yandex · Bing · Telegram · QR</div>
-              </div>
-              <span class="text-gold text-sm">⟹</span>
-              <div class="px-2.5 py-1.5 rounded-lg bg-emeraldAccent/10 border border-emeraldAccent/25 text-right">
-                <div class="text-white font-semibold">GA4 + CAPI + CRM</div>
-                <div class="text-emeraldAccent">Exact CPL & ROI</div>
-              </div>
-            </div>
-          </div>
-        `,
-        tags: ["Google / Meta / Yandex", "CAPI / GTM", "Dynamic QR", "Zoho / HubSpot"],
-        problem: {
-          fa: "نبود دید شفاف از اینکه کدام تبلیغ آنلاین یا بیلبورد محیطی واقعاً منجر به فروش در CRM می‌شود.",
-          en: "No clear attribution connecting multi-network ad spend or physical billboards to closed CRM deals.",
-          tr: "Farklı reklam ağları ve saha tabelalarının hangisinin CRM'de satışa döndüğü ölçümlenemiyordu."
-        },
-        solution: {
-          fa: "یکپارچه‌سازی GTM، Meta CAPI، Yandex Metrica و Clarity با پلتفرم اختصاصی QR پویا و نقشه دارایی‌های میدانی.",
-          en: "Unified server-side CAPI/GA4/Metrica tracking with a custom dynamic QR & UTM field-asset map feeding CRM.",
-          tr: "Sunucu taraflı CAPI/GA4/Metrica ölçümlemesi, dinamik QR ve saha varlık haritasıyla CRM'e bağlandı."
-        },
-        impact: {
-          fa: "محاسبه دقیق هزینه به ازای هر سرنخ (CPL) و بهینه‌سازی مستقیم بودجه تبلیغاتی.",
-          en: "Real-time Cost-Per-Lead (CPL) visibility across both digital ads and physical placements.",
-          tr: "Hem dijital hem saha reklamları için anlık müşteri başı maliyet (CPL) görünürlüğü sağlandı."
-        }
-      },
-      {
-        id: "rag-social-bots",
-        category: "ai",
-        icon: "bot",
-        badge: { fa: "اتوماسیون ۲۴/۷", en: "24/7 Automation", tr: "7/24 Otomasyon" },
-        title: {
-          fa: "دستیارهای RAG سازمانی و ربات‌های پایش رقبا",
-          en: "Internal RAG Assistants & Competitor Bots",
-          tr: "Şirket İçi RAG Asistanları & Rakip Botları"
-        },
-        visual: () => `
-          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] flex items-center justify-between gap-2 text-[10px] font-latin">
-            <div class="px-2.5 py-1.5 rounded bg-white/[0.03] border border-white/[0.07] text-gray-300">
-              Drive Docs + Social Feeds
+        schematic: () => `
+          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] flex items-center justify-between gap-2 text-[11px] font-latin">
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07]">
+              ${BRAND_ICONS.docker}<span>Traefik + 25x</span>
             </div>
             <span class="text-gold">→</span>
-            <div class="px-2.5 py-1.5 rounded bg-gold/10 border border-gold/25 text-gold font-semibold">
-              Pinecone + LLM
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07]">
+              ${BRAND_ICONS.whatsapp}<span>Zero-Trust OTP</span>
             </div>
             <span class="text-emeraldAccent">→</span>
-            <div class="px-2.5 py-1.5 rounded bg-emeraldAccent/10 border border-emeraldAccent/25 text-emeraldAccent">
-              WhatsApp / Alerts
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gold/10 border border-gold/25 text-gold">
+              ${BRAND_ICONS.cloudflare}<span>Encrypted R2</span>
             </div>
           </div>
         `,
-        tags: ["RAG", "Pinecone", "WhatsApp AI", "Social Analytics"],
+        tags: ["Docker", "Traefik", "MikroTik / Cisco", "Cloudflare R2"],
         problem: {
-          fa: "جستجو در اسناد داخلی و رصد روزانه عملکرد پیج‌های رقبا و تبلیغات زمان زیادی می‌گرفت.",
-          en: "Searching internal company docs and manually tracking competitor social/ad metrics took hours daily.",
-          tr: "Şirket belgelerinde arama yapmak ve rakip sosyal medya/reklam verilerini izlemek saatler alıyordu."
+          fa: "هزینه‌های دلاری سرویس‌های پیامکی/ابری بالا بود و نیاز به زیرساخت ایزوله با بکاپ مطمئن وجود داشت.",
+          en: "Recurring SaaS OTP bills were high, and multi-app hosting required strict isolation and disaster recovery.",
+          tr: "Döviz bazlı SaaS/OTP faturaları yüksekti ve çoklu projeler için izole, yedekli altyapı gerekiyordu."
         },
         solution: {
-          fa: "ایندکس خودکار اسناد در Pinecone برای پاسخگویی در واتس‌اپ و ساخت گردش‌کارهای n8n برای گزارش لحظه‌ای رقبا.",
-          en: "Indexed company docs into Pinecone for WhatsApp RAG Q&A and built automated n8n competitor alert pipelines.",
-          tr: "Şirket dokümanları Pinecone ile WhatsApp RAG asistanına bağlandı, n8n ile otomatik rakip analizi kuruldu."
+          fa: "طراحی درگاه چندمستاجره WhatsApp OTP با معماری Zero-Trust روی کانتینرهای داکر و بکاپ شبانه رمزنگاری‌شده به R2.",
+          en: "Built a Zero-Trust multi-tenant WA-OTP Gateway on isolated Docker/Traefik stacks with encrypted R2 backups.",
+          tr: "İzole Docker/Traefik üzerinde Zero-Trust WA-OTP Gateway ve şifreli Cloudflare R2 gece yedeklemesi kuruldu."
         },
         impact: {
-          fa: "پاسخگویی آنی به تیم و دریافت گزارش‌های تحلیلی خودکار بدون نیاز به بررسی دستی.",
-          en: "Instant knowledge retrieval for staff and automated daily competitive intelligence.",
-          tr: "Ekip için anlık bilgi erişimi ve manuel takip gerektirmeyen günlük rakip raporları."
+          fa: "حذف هزینه‌های اشتراک سرویس‌های ثالث و پایداری ۱۰۰٪ سرویس‌ها با بازیابی خودکار.",
+          en: "Eliminated third-party OTP subscription costs with automated encrypted backups.",
+          tr: "Üçüncü parti OTP abonelik maliyetleri sıfırlandı ve tam otomatik şifreli yedekleme sağlandı."
         }
       }
     ];
-
-    const COMPARISON_DATA = {
-      traditional: {
-        fa: [
-          { icon: "clock", title: "سرعت پایین", desc: "اتلاف وقت در جلسات هماهنگی بین شبکه، برنامه‌نویس و آژانس." },
-          { icon: "dollar-sign", title: "هزینه چندبرابر", desc: "دستمزد چند پیمانکار + اشتراک‌های دلاری SaaS." },
-          { icon: "shield-alert", title: "داده‌های جزیره‌ای", desc: "قطع ارتباط بین کلیک تبلیغ، سایت و CRM." },
-          { icon: "help-circle", title: "پاس‌کاری خطاها", desc: "نبود یک مسئول واحد هنگام بروز مشکل فنی." }
-        ],
-        en: [
-          { icon: "clock", title: "Slow Handoffs", desc: "Weeks lost aligning separate IT, dev, and ad agencies." },
-          { icon: "dollar-sign", title: "Stacked Costs", desc: "Multiple retainers plus recurring per-seat SaaS bills." },
-          { icon: "shield-alert", title: "Siloed Data", desc: "Broken links between ad clicks, ops, and CRM." },
-          { icon: "help-circle", title: "Blame Shifting", desc: "No single owner when systems break." }
-        ],
-        tr: [
-          { icon: "clock", title: "Yavaş İlerleme", desc: "Ağ, yazılım ve reklam ajansları arasında kaybolan haftalar." },
-          { icon: "dollar-sign", title: "Katlanan Maliyet", desc: "Çoklu ajans ödemeleri ve döviz bazlı SaaS abonelikleri." },
-          { icon: "shield-alert", title: "Kopuk Veriler", desc: "Reklam, operasyon ve CRM arasında kopukluk." },
-          { icon: "help-circle", title: "Sorumluluk Karmaşası", desc: "Sorun çıktığında tek bir muhatabın olmaması." }
-        ]
-      },
-      unified: {
-        fa: [
-          { icon: "zap", title: "اجرای سریع", desc: "از معماری تا کدنویسی، سرور و کمپین در یک مسیر مستقیم." },
-          { icon: "trending-down", title: "کاهش هزینه", desc: "جایگزینی ابزارهای گران با میکروسرویس‌های Self-Hosted." },
-          { icon: "lock", title: "یکپارچگی و امنیت", desc: "جریان کامل داده از تبلیغ تا CRM با بکاپ رمزنگاری‌شده." },
-          { icon: "check-circle-2", title: "مالکیت کامل", desc: "یک راهبر فنی پاسخگو از فایروال تا نرخ تبدیل." }
-        ],
-        en: [
-          { icon: "zap", title: "Fast Delivery", desc: "Architecture, code, servers, and ads in one unified flow." },
-          { icon: "trending-down", title: "Lower Overhead", desc: "Lean self-hosted microservices replacing pricey SaaS." },
-          { icon: "lock", title: "Unified & Secure", desc: "End-to-end data from ad click to CRM with encrypted backups." },
-          { icon: "check-circle-2", title: "Full Ownership", desc: "One accountable lead from firewall to conversion rate." }
-        ],
-        tr: [
-          { icon: "zap", title: "Hızlı Teslimat", desc: "Mimari, kod, sunucu ve reklam tek bir akışta." },
-          { icon: "trending-down", title: "Düşük Maliyet", desc: "Pahalı SaaS yerine özel Self-Hosted mikroservisler." },
-          { icon: "lock", title: "Bütünleşik & Güvenli", desc: "Reklamdan CRM'e şifreli yedekli uçtan uca veri akışı." },
-          { icon: "check-circle-2", title: "Tam Sorumluluk", desc: "Güvenlik duvarından dönüşüm oranına tek sorumlu lider." }
-        ]
-      }
-    };
 
     const STACK_CATEGORIES = [
       { id: "all", fa: "همه", en: "All", tr: "Tümü" },
-      { id: "marketing", fa: "مارکتینگ", en: "Marketing", tr: "Pazarlama" },
-      { id: "ai", fa: "هوش مصنوعی", en: "AI & Bots", tr: "Yapay Zeka" },
+      { id: "ai", fa: "اتوماسیون و AI", en: "AI & Automation", tr: "Yapay Zeka & Otomasyon" },
+      { id: "marketing", fa: "مارکتینگ و آنالیتیکس", en: "Ads & Analytics", tr: "Reklam & Analitik" },
       { id: "web", fa: "وب و دیتابیس", en: "Web & DB", tr: "Web & DB" },
-      { id: "infra", fa: "شبکه و زیرساخت", en: "Infra & CRM", tr: "Altyapı & CRM" }
+      { id: "infra", fa: "شبکه و زیرساخت", en: "Infra & Network", tr: "Altyapı & Ağ" }
     ];
 
     const TECH_STACK = [
-      { name: "Google & YouTube Ads", cat: "marketing" },
-      { name: "Meta Ads & CAPI", cat: "marketing" },
-      { name: "Yandex Direct & Metrica", cat: "marketing" },
-      { name: "Microsoft Bing & Clarity", cat: "marketing" },
-      { name: "Telegram & LinkedIn Ads", cat: "marketing" },
-      { name: "GA4 & GTM", cat: "marketing" },
-      { name: "n8n Workflows", cat: "ai" },
-      { name: "OpenAI & Gemini Vision", cat: "ai" },
-      { name: "RAG & Pinecone", cat: "ai" },
-      { name: "Telegram & Evolution API", cat: "ai" },
-      { name: "Next.js & TypeScript", cat: "web" },
-      { name: "PostgreSQL & Supabase", cat: "web" },
-      { name: "Apple & Samsung Wallet", cat: "web" },
-      { name: "RFC 6238 TOTP / QR", cat: "web" },
-      { name: "Docker & Traefik", cat: "infra" },
-      { name: "Coolify & Linux VPS", cat: "infra" },
-      { name: "Cloudflare & R2", cat: "infra" },
-      { name: "MikroTik · Cisco · WatchGuard", cat: "infra" },
-      { name: "Zoho CRM · HubSpot · Workspace", cat: "infra" }
+      { name: "n8n", cat: "ai", icon: BRAND_ICONS.n8n },
+      { name: "OpenAI / Gemini", cat: "ai", icon: BRAND_ICONS.openai },
+      { name: "Telegram Bots", cat: "ai", icon: BRAND_ICONS.telegram },
+      { name: "WhatsApp / Evolution", cat: "ai", icon: BRAND_ICONS.whatsapp },
+      { name: "Vision OCR & RAG", cat: "ai", lucide: "scan-line" },
+      { name: "Pinecone Vector DB", cat: "ai", lucide: "database" },
+
+      { name: "Google Ads & GA4", cat: "marketing", icon: BRAND_ICONS.google },
+      { name: "Meta / Instagram", cat: "marketing", icon: BRAND_ICONS.instagram },
+      { name: "YouTube Ads", cat: "marketing", icon: BRAND_ICONS.youtube },
+      { name: "Yandex & Bing", cat: "marketing", lucide: "bar-chart-3" },
+      { name: "GTM & Meta CAPI", cat: "marketing", icon: BRAND_ICONS.meta },
+      { name: "Dynamic QR & UTM", cat: "marketing", lucide: "qr-code" },
+
+      { name: "Next.js & React", cat: "web", icon: BRAND_ICONS.nextjs },
+      { name: "PostgreSQL & Supabase", cat: "web", icon: BRAND_ICONS.postgres },
+      { name: "Apple & Samsung Wallet", cat: "web", icon: BRAND_ICONS.apple },
+      { name: "TOTP & POS API", cat: "web", lucide: "shield-check" },
+
+      { name: "Docker & Traefik", cat: "infra", icon: BRAND_ICONS.docker },
+      { name: "Cloudflare & R2", cat: "infra", icon: BRAND_ICONS.cloudflare },
+      { name: "MikroTik & Cisco", cat: "infra", lucide: "network" },
+      { name: "WatchGuard & NVR", cat: "infra", lucide: "shield" },
+      { name: "Coolify & Linux VPS", cat: "infra", lucide: "server" },
+      { name: "Zoho CRM & Workspace", cat: "infra", lucide: "briefcase" }
     ];
 
     let currentLang = "fa";
+    let currentFlowId = "reviews-tg";
     let currentCapFilter = "all";
-    let currentCompMode = "unified";
     let currentStackFilter = "all";
-    let activeTopoNode = "ads";
     let activeModalId = null;
 
     function applyConfig() {
@@ -911,6 +776,17 @@
       document.getElementById("link-telegram").href = SITE_CONFIG.telegram;
       document.getElementById("link-email").href = `mailto:${SITE_CONFIG.email}`;
       document.getElementById("link-linkedin").href = SITE_CONFIG.linkedin;
+      document.getElementById("icon-wa-btn").innerHTML = BRAND_ICONS.whatsapp;
+      document.getElementById("icon-tg-btn").innerHTML = BRAND_ICONS.telegram;
+    }
+
+    function renderHeroIconStrip() {
+      document.getElementById("heroIconStrip").innerHTML = HERO_PLATFORMS.map((p) => `
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.025] border border-white/[0.07] text-xs text-gray-300 font-latin">
+          ${p.svg}
+          <span>${p.label}</span>
+        </div>
+      `).join("");
     }
 
     function setLanguage(lang) {
@@ -932,23 +808,76 @@
         if (dict[key]) el.textContent = dict[key];
       });
 
-      highlightNode(activeTopoNode);
+      renderFlowSwitcher();
+      renderInteractiveFlow();
       renderCapabilityTabs();
       renderCapabilities();
-      renderComparison();
       renderStackTabs();
       renderStack();
       if (activeModalId) openModal(activeModalId);
       lucide.createIcons();
     }
 
-    function highlightNode(nodeId) {
-      activeTopoNode = nodeId;
-      ["ads", "engine", "crm", "infra"].forEach((id) => {
-        const el = document.getElementById(`node-${id}`);
-        if (el) el.classList.toggle("active", id === nodeId);
-      });
-      document.getElementById("topoDetailText").textContent = TOPO_DETAILS[nodeId][currentLang];
+    function renderFlowSwitcher() {
+      document.getElementById("flowSwitcher").innerHTML = INTERACTIVE_FLOWS.map((f) => {
+        const active = f.id === currentFlowId;
+        return `<button onclick="setFlow('${f.id}')" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${active ? "bg-gold/15 border-gold/50 text-gold" : "bg-white/[0.02] border-white/[0.08] text-gray-400 hover:text-white"}">${f.tab[currentLang]}</button>`;
+      }).join("");
+    }
+
+    function setFlow(id) {
+      currentFlowId = id;
+      renderFlowSwitcher();
+      renderInteractiveFlow();
+      lucide.createIcons();
+    }
+
+    function renderInteractiveFlow() {
+      const flow = INTERACTIVE_FLOWS.find((f) => f.id === currentFlowId) || INTERACTIVE_FLOWS[0];
+      document.getElementById("interactiveFlowCanvas").innerHTML = `
+        <div dir="ltr" class="grid grid-cols-1 md:grid-cols-5 gap-3 items-center font-latin mb-4">
+          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-white/[0.05] flex items-center justify-center shrink-0">${flow.steps[0].icon}</div>
+            <div>
+              <div class="text-xs font-semibold text-white">${flow.steps[0].title}</div>
+              <div class="text-[11px] text-gray-400">${flow.steps[0].sub}</div>
+            </div>
+          </div>
+
+          <div class="hidden md:flex justify-center">
+            <svg width="48" height="16" viewBox="0 0 48 16" class="text-gold">
+              <line x1="0" y1="8" x2="40" y2="8" stroke="currentColor" stroke-width="1.5" class="animate-flow"/>
+              <polygon points="38,4 46,8 38,12" fill="currentColor"/>
+            </svg>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-gold/[0.06] border border-gold/30 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-gold/15 flex items-center justify-center shrink-0">${flow.steps[1].icon}</div>
+            <div>
+              <div class="text-xs font-semibold text-gold">${flow.steps[1].title}</div>
+              <div class="text-[11px] text-gray-300">${flow.steps[1].sub}</div>
+            </div>
+          </div>
+
+          <div class="hidden md:flex justify-center">
+            <svg width="48" height="16" viewBox="0 0 48 16" class="text-emeraldAccent">
+              <line x1="0" y1="8" x2="40" y2="8" stroke="currentColor" stroke-width="1.5" class="animate-flow"/>
+              <polygon points="38,4 46,8 38,12" fill="currentColor"/>
+            </svg>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-emeraldAccent/[0.08] border border-emeraldAccent/30 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-emeraldAccent/15 flex items-center justify-center shrink-0">${flow.steps[2].icon}</div>
+            <div>
+              <div class="text-xs font-semibold text-white">${flow.steps[2].title}</div>
+              <div class="text-[11px] text-emeraldAccent">${flow.steps[2].sub}</div>
+            </div>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed pt-3 border-t border-white/[0.06]">
+          ${flow.desc[currentLang]}
+        </p>
+      `;
     }
 
     function renderCapabilityTabs() {
@@ -973,7 +902,7 @@
       document.getElementById("capabilityGrid").innerHTML = items.map((item) => `
         <article onclick="openModal('${item.id}')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${item.id}');}" class="glass-card rounded-2xl p-5 cursor-pointer flex flex-col justify-between group">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-3">
+            <div class="flex items-center justify-between gap-3 mb-2">
               <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-gold group-hover:border-gold/40">
                   <i data-lucide="${item.icon}" class="w-4 h-4"></i>
@@ -983,7 +912,7 @@
               <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emeraldAccent/10 border border-emeraldAccent/25 text-emeraldAccent shrink-0">${item.badge[currentLang]}</span>
             </div>
 
-            ${item.visual()}
+            ${item.schematic()}
           </div>
 
           <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
@@ -999,41 +928,6 @@
       `).join("");
     }
 
-    function setComparisonMode(mode) {
-      currentCompMode = mode;
-      renderComparison();
-      lucide.createIcons();
-    }
-
-    function renderComparison() {
-      const dict = TRANSLATIONS[currentLang];
-      const btnTrad = document.getElementById("comp-btn-traditional");
-      const btnUni = document.getElementById("comp-btn-unified");
-      btnTrad.textContent = dict.compBtnTraditional;
-      btnUni.textContent = dict.compBtnUnified;
-
-      btnTrad.className = currentCompMode === "traditional"
-        ? "px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors bg-white/10 text-white"
-        : "px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors text-gray-400 hover:text-white";
-      btnUni.className = currentCompMode === "unified"
-        ? "px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors bg-emeraldAccent/15 text-emeraldAccent border border-emeraldAccent/30"
-        : "px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors text-gray-400 hover:text-white";
-
-      const items = COMPARISON_DATA[currentCompMode][currentLang];
-      const accent = currentCompMode === "unified" ? "text-emeraldAccent" : "text-amber-400";
-      const border = currentCompMode === "unified" ? "border-emeraldAccent/20 bg-emeraldAccent/[0.03]" : "border-white/[0.08] bg-white/[0.02]";
-
-      document.getElementById("comparisonGrid").innerHTML = items.map((item) => `
-        <div class="rounded-xl p-4 border ${border}">
-          <div class="flex items-center gap-2 mb-1.5">
-            <i data-lucide="${item.icon}" class="w-4 h-4 ${accent} shrink-0"></i>
-            <h3 class="text-sm font-semibold text-white">${item.title}</h3>
-          </div>
-          <p class="text-xs text-gray-400 leading-relaxed">${item.desc}</p>
-        </div>
-      `).join("");
-    }
-
     function renderStackTabs() {
       document.getElementById("stackTabs").innerHTML = STACK_CATEGORIES.map((cat) => {
         const active = cat.id === currentStackFilter;
@@ -1045,13 +939,20 @@
       currentStackFilter = catId;
       renderStackTabs();
       renderStack();
+      lucide.createIcons();
     }
 
     function renderStack() {
       const items = currentStackFilter === "all" ? TECH_STACK : TECH_STACK.filter((t) => t.cat === currentStackFilter);
-      document.getElementById("stackGrid").innerHTML = items.map((t) =>
-        `<span class="font-latin text-xs px-3 py-1.5 rounded-lg bg-white/[0.025] border border-white/[0.08] text-gray-300 hover:border-gold/40 hover:text-white transition-colors">${t.name}</span>`
-      ).join("");
+      document.getElementById("stackGrid").innerHTML = items.map((t) => {
+        const iconHtml = t.icon ? t.icon : `<i data-lucide="${t.lucide}" class="w-4 h-4 text-gold"></i>`;
+        return `
+          <div class="font-latin text-xs px-3 py-2.5 rounded-xl bg-white/[0.025] border border-white/[0.08] text-gray-300 hover:border-gold/40 hover:text-white transition-colors flex items-center gap-2">
+            <span class="shrink-0">${iconHtml}</span>
+            <span class="truncate">${t.name}</span>
+          </div>
+        `;
+      }).join("");
     }
 
     function openModal(id) {
@@ -1119,7 +1020,6 @@
       }, 2600);
     }
 
-    // Live ticking TOTP demo inside the Loyalty schematic
     setInterval(() => {
       const bar = document.getElementById("totpBarDemo");
       const code = document.getElementById("totpCodeDemo");
@@ -1140,6 +1040,7 @@
     });
 
     applyConfig();
+    renderHeroIconStrip();
     setLanguage("fa");
   </script>
 </body>

@@ -3,12 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alireza Hajiali — Interactive Resume & Diverse Systems Architecture</title>
-  <meta name="description" content="Alireza Hajiali — Interactive Resume showcasing diverse real-world systems across HRIS, Construction Tech, Hospitality/POS, AI Automation, Live Walls, MarTech & Cloud." />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;8&display=swap" rel="stylesheet" />
+  <title>Alireza Hajiali — Interactive Resume & Real Production Systems</title>
+  <meta name="description" content="Alireza Hajiali — Systems Architecture, Custom Platforms, AI Automation, Live Dashboards & Infrastructure." />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -22,8 +18,8 @@
             emeraldAccent: '#10B981',
           },
           fontFamily: {
-            fa: ['Vazirmatn', 'system-ui', 'sans-serif'],
-            latin: ['Inter', 'system-ui', 'sans-serif'],
+            fa: ['BYekan', 'Tahoma', 'sans-serif'],
+            latin: ['Gilroy', 'system-ui', 'sans-serif'],
           },
         },
       },
@@ -33,8 +29,18 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
+    /* Exact Local Fonts: BYekan (FA) & Gilroy (EN/TR) */
+    @font-face { font-family: 'BYekan'; src: url('./fonts/BYekan.woff2') format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Gilroy'; src: url('./fonts/gilroy-300.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Gilroy'; src: url('./fonts/gilroy-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Gilroy'; src: url('./fonts/gilroy-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Gilroy'; src: url('./fonts/gilroy-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Gilroy'; src: url('./fonts/gilroy-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
     :root {
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-card: 26px;
+      --radius-pill: 30px;
     }
 
     body {
@@ -45,63 +51,118 @@
       overflow-x: hidden;
     }
 
-    html[dir="rtl"] body { font-family: 'Vazirmatn', system-ui, sans-serif; }
-    html[dir="ltr"] body { font-family: 'Inter', system-ui, sans-serif; }
+    html[dir="rtl"] body { font-family: 'BYekan', 'Gilroy', Tahoma, sans-serif; }
+    html[dir="ltr"] body { font-family: 'Gilroy', system-ui, sans-serif; }
 
     .ambient-glow {
       background:
-        radial-gradient(60% 45% at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 70%),
-        radial-gradient(40% 35% at 85% 15%, rgba(16, 185, 129, 0.06) 0%, transparent 70%);
+        radial-gradient(60% 42% at 50% 0%, rgba(212, 175, 55, 0.085) 0%, transparent 72%),
+        radial-gradient(38% 32% at 88% 14%, rgba(16, 185, 129, 0.065) 0%, transparent 70%);
     }
 
+    /* Architectural Glass & Sculptural Cards (23proje character, obsidian palette) */
     .nav-glass {
-      background: rgba(7, 10, 17, 0.76);
+      background: rgba(7, 10, 17, 0.78);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .card-fluid {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.012) 100%);
+    .arch-card {
+      border-radius: var(--radius-card);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(255, 255, 255, 0.012) 100%);
       border: 1px solid rgba(255, 255, 255, 0.075);
-      transition: transform 0.35s var(--ease-out-expo), border-color 0.3s ease, background 0.3s ease;
+      transition: transform 0.35s var(--ease-editorial), border-color 0.3s ease, background 0.3s ease;
     }
 
-    .card-fluid:hover {
-      border-color: rgba(212, 175, 55, 0.36);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.044) 0%, rgba(255, 255, 255, 0.016) 100%);
+    .arch-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 175, 55, 0.4);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.018) 100%);
     }
+
+    /* Smooth 0.6s Editorial Image Zoom on Hover */
+    .screen-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #0B101B;
+    }
+    .screen-frame img {
+      transition: transform 0.6s var(--ease-editorial), filter 0.4s ease;
+    }
+    .group:hover .screen-frame img {
+      transform: scale(1.035);
+    }
+
+    /* Circular Action Button with Diagonal Glide */
+    .circle-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    .circle-arrow svg {
+      transition: transform 0.25s var(--ease-editorial);
+    }
+    .group:hover .circle-arrow {
+      background-color: #D4AF37;
+      border-color: #D4AF37;
+      color: #070A11;
+    }
+    html[dir="ltr"] .group:hover .circle-arrow svg { transform: translate(2px, -2px); }
+    html[dir="rtl"] .group:hover .circle-arrow svg { transform: translate(-2px, -2px); }
+
+    /* Rotating Top Announcement Ribbon */
+    .announcement-msg {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.45s var(--ease-editorial), transform 0.45s var(--ease-editorial);
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .announcement-msg.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .pill-btn {
+      border-radius: var(--radius-pill);
+      transition: transform 0.22s var(--ease-editorial), background-color 0.22s ease, border-color 0.22s ease;
+    }
+    .pill-btn:hover { transform: translateY(-2px); }
+    .pill-btn:active { transform: scale(0.97); }
 
     .reveal {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+      transform: translateY(18px);
+      transition: opacity 0.7s var(--ease-editorial), transform 0.7s var(--ease-editorial);
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    @keyframes flowPulse {
-      to { stroke-dashoffset: -28; }
-    }
-    @keyframes flowReverse {
-      to { stroke-dashoffset: 28; }
-    }
+    @keyframes flowPulse { to { stroke-dashoffset: -28; } }
+    @keyframes flowReverse { to { stroke-dashoffset: 28; } }
     .flow-line { stroke-dasharray: 5 5; animation: flowPulse 1.8s linear infinite; }
     .flow-loop { stroke-dasharray: 4 4; animation: flowReverse 2.2s linear infinite; }
 
-    .sim-btn {
-      transition: all 0.2s ease;
-    }
-    .sim-btn:active {
-      transform: scale(0.96);
-    }
+    .headline-tight { letter-spacing: -0.03em; }
 
     @media print {
       header, .no-print { display: none !important; }
       body { background: #fff !important; color: #111 !important; }
-      .card-fluid { border: 1px solid #ddd !important; background: #fff !important; break-inside: avoid; }
+      .arch-card { border: 1px solid #ddd !important; background: #fff !important; break-inside: avoid; }
     }
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -113,11 +174,16 @@
 <body class="min-h-screen relative selection:bg-gold/25 selection:text-white">
   <div class="fixed inset-0 ambient-glow pointer-events-none z-0"></div>
 
-  <!-- Minimal Sticky Navbar -->
+  <!-- Top Rotating Announcement Ribbon (23proje editorial touch) -->
+  <div class="relative z-40 border-b border-white/[0.06] bg-white/[0.02] no-print">
+    <div class="max-w-6xl mx-auto px-5 h-9 relative overflow-hidden text-[11.5px] sm:text-xs text-gray-300" id="announcementRotator"></div>
+  </div>
+
+  <!-- Sticky Glass Navbar -->
   <header class="sticky top-0 z-40 nav-glass">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-3 shrink-0 group">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold/25 to-emeraldAccent/15 border border-gold/40 flex items-center justify-center text-gold font-latin font-bold text-xs">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-gold/25 to-emeraldAccent/15 border border-gold/45 flex items-center justify-center text-gold font-latin font-bold text-xs">
           AH
         </div>
         <div class="leading-tight">
@@ -127,37 +193,37 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-gray-400">
-        <a href="#resume" data-i18n="navResume" class="hover:text-white transition-colors">رزومه</a>
-        <a href="#sandbox" data-i18n="navProjects" class="hover:text-white transition-colors">پروژه‌های تعاملی (۸ حوزه)</a>
+        <a href="#gallery" data-i18n="navGallery" class="hover:text-white transition-colors">گالری واقعی (۹ سیستم)</a>
+        <a href="#sandbox" data-i18n="navProjects" class="hover:text-white transition-colors">شبیه‌سازهای تعاملی</a>
         <a href="#metrics" data-i18n="navMetrics" class="hover:text-white transition-colors">نمودارها</a>
         <a href="#stack" data-i18n="navStack" class="hover:text-white transition-colors">پلتفرم‌ها</a>
       </nav>
 
       <div class="flex items-center gap-2">
-        <div class="flex items-center p-0.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[11px] font-latin">
-          <button onclick="setLanguage('fa')" id="lang-btn-fa" class="px-2.5 py-1 rounded-md transition-all font-medium">FA</button>
-          <button onclick="setLanguage('en')" id="lang-btn-en" class="px-2.5 py-1 rounded-md transition-all font-medium">EN</button>
-          <button onclick="setLanguage('tr')" id="lang-btn-tr" class="px-2.5 py-1 rounded-md transition-all font-medium">TR</button>
+        <div class="flex items-center p-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-latin">
+          <button onclick="setLanguage('fa')" id="lang-btn-fa" class="px-2.5 py-1 rounded-full transition-all font-medium">FA</button>
+          <button onclick="setLanguage('en')" id="lang-btn-en" class="px-2.5 py-1 rounded-full transition-all font-medium">EN</button>
+          <button onclick="setLanguage('tr')" id="lang-btn-tr" class="px-2.5 py-1 rounded-full transition-all font-medium">TR</button>
         </div>
 
-        <button onclick="window.print()" title="Print / Save PDF" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.04] border border-white/[0.08] text-gray-300 hover:text-white transition-all">
+        <button onclick="window.print()" title="Print / Save PDF" class="pill-btn hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium bg-white/[0.04] border border-white/[0.08] text-gray-300 hover:text-white">
           <i data-lucide="printer" class="w-3.5 h-3.5"></i>
           <span>PDF</span>
         </button>
 
-        <a href="#contact" data-i18n="navCta" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gold text-obsidian hover:bg-gold/90 transition-all">
+        <a href="#contact" data-i18n="navCta" class="pill-btn hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold bg-gold text-obsidian hover:bg-gold/90">
           ارتباط
         </a>
 
-        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-white/[0.08] text-gray-300" aria-label="Menu">
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-full border border-white/[0.08] text-gray-300" aria-label="Menu">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
     <div id="mobileMenu" class="hidden md:hidden border-t border-white/[0.06] bg-obsidian/95 px-5 py-4 space-y-3 text-sm">
-      <a href="#resume" onclick="toggleMobileMenu()" data-i18n="navResume" class="block text-gray-300">رزومه</a>
-      <a href="#sandbox" onclick="toggleMobileMenu()" data-i18n="navProjects" class="block text-gray-300">پروژه‌های تعاملی (۸ حوزه)</a>
+      <a href="#gallery" onclick="toggleMobileMenu()" data-i18n="navGallery" class="block text-gray-300">گالری واقعی (۹ سیستم)</a>
+      <a href="#sandbox" onclick="toggleMobileMenu()" data-i18n="navProjects" class="block text-gray-300">شبیه‌سازهای تعاملی</a>
       <a href="#metrics" onclick="toggleMobileMenu()" data-i18n="navMetrics" class="block text-gray-300">نمودارها</a>
       <a href="#stack" onclick="toggleMobileMenu()" data-i18n="navStack" class="block text-gray-300">پلتفرم‌ها</a>
       <a href="#contact" onclick="toggleMobileMenu()" data-i18n="navCta" class="block text-gold font-medium">ارتباط مستقیم</a>
@@ -166,111 +232,130 @@
 
   <main id="top" class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
 
-    <!-- 1. Executive Resume Hero -->
-    <section id="resume" class="pt-12 pb-14 sm:pt-18 sm:pb-18 border-b border-white/[0.06]">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <!-- 1. Editorial Resume Hero -->
+    <section id="resume" class="pt-12 pb-16 sm:pt-18 sm:pb-20 border-b border-white/[0.06]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 reveal">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldAccent/10 border border-emeraldAccent/25 text-emeraldAccent text-xs font-medium mb-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emeraldAccent/10 border border-emeraldAccent/25 text-emeraldAccent text-xs font-medium mb-5">
             <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent animate-pulse"></span>
-            <span data-i18n="heroBadge">رزومه تعاملی · ۸ حوزه کاملاً متفاوت در دنیای واقعی</span>
+            <span data-i18n="heroBadge">رزومه تعاملی · همراه با اسکرین‌شات‌های واقعی و ناشناس‌شده</span>
           </div>
 
-          <h1 data-i18n="heroTitle" class="text-3xl sm:text-5xl font-bold text-white leading-[1.25] tracking-tight mb-5">
-            از مدیریت ساختمان و منابع انسانی تا هوش مصنوعی، کافه، POS و زیرساخت ابری
-          </h1>
+          <h1 id="heroHeadline" class="headline-tight text-3xl sm:text-5xl font-light text-white leading-[1.28] mb-5"></h1>
 
           <p data-i18n="heroSubtitle" class="text-sm sm:text-base text-gray-400 leading-relaxed max-w-2xl mb-7">
-            تخصص من محدود به یک رشته نیست؛ با تفکر سیستماتیک و الگوریتمی، برای هر صنعت و چالش واقعی، دقیقاً همان نرم‌افزار، اتوماسیون یا زیرساختی را می‌سازم که کار را ساده، سریع و قابل کنترل کند.
+            تخصص من محدود به یک رشته نیست؛ با تفکر سیستماتیک و الگوریتمی، از مدل‌های سه‌بعدی ساختمان و پورتال منابع انسانی تا دیوار مانیتورینگ زنده، هوش مصنوعی OCR و زیرساخت ابری را از صفر تا اجرا می‌سازم.
           </p>
 
-          <!-- Diversity Strip: 8 Industries -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-7">
-            <div class="card-fluid rounded-xl p-3">
+          <div class="flex flex-wrap items-center gap-3 mb-8">
+            <a href="#gallery" class="pill-btn inline-flex items-center gap-2 px-5 py-2.5 bg-gold text-obsidian text-xs sm:text-sm font-semibold hover:bg-gold/90">
+              <i data-lucide="images" class="w-4 h-4"></i>
+              <span data-i18n="heroBtnGallery">مشاهده اسکرین‌شات‌های واقعی</span>
+            </a>
+            <a href="#sandbox" class="pill-btn inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.04] border border-white/[0.1] text-white text-xs sm:text-sm font-medium hover:border-gold/40">
+              <i data-lucide="play" class="w-4 h-4 text-emeraldAccent"></i>
+              <span data-i18n="heroBtnSandbox">تست شبیه‌سازهای تعاملی</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="arch-card !rounded-2xl p-3.5">
               <div class="text-lg font-bold text-gold font-latin">10+ yrs</div>
               <div data-i18n="kpi1" class="text-[11px] text-gray-400">مهندسی IT و شبکه</div>
             </div>
-            <div class="card-fluid rounded-xl p-3">
+            <div class="arch-card !rounded-2xl p-3.5">
               <div class="text-lg font-bold text-emeraldAccent font-latin">8 Domains</div>
               <div data-i18n="kpi2" class="text-[11px] text-gray-400">حوزه کاری متفاوت</div>
             </div>
-            <div class="card-fluid rounded-xl p-3">
+            <div class="arch-card !rounded-2xl p-3.5">
               <div class="text-lg font-bold text-gold font-latin">25+ Live</div>
               <div data-i18n="kpi3" class="text-[11px] text-gray-400">سرویس و کانتینر</div>
             </div>
-            <div class="card-fluid rounded-xl p-3">
+            <div class="arch-card !rounded-2xl p-3.5">
               <div class="text-lg font-bold text-emeraldAccent font-latin">4 Langs</div>
               <div data-i18n="kpi4" class="text-[11px] text-gray-400">FA · TR · EN · DE</div>
             </div>
           </div>
-
-          <div class="flex flex-wrap items-center gap-2" id="heroIconStrip"></div>
         </div>
 
-        <!-- Right: Compact Resume Summary + Algorithmic Loop -->
+        <!-- Right: Hero Featured Live Proof Preview Card (Auto-Cycles or Click to Lightbox) -->
         <div class="lg:col-span-5 reveal">
-          <div class="card-fluid rounded-2xl p-5 sm:p-6">
-            <div class="flex items-center justify-between mb-4">
-              <span data-i18n="mindsetEyebrow" class="text-xs font-semibold uppercase tracking-widest text-gold">چطور مسائل را حل می‌کنم؟</span>
-              <span class="font-latin text-[11px] text-gray-500">Systematic Loop</span>
+          <div class="arch-card p-4 sm:p-5 group cursor-pointer" onclick="openLightbox(0)">
+            <div class="flex items-center justify-between mb-3 px-1">
+              <span data-i18n="heroProofTag" class="text-[11px] font-medium uppercase tracking-widest text-gold flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent"></span>
+                نمونه واقعی اجراشده (ناشناس)
+              </span>
+              <span class="circle-arrow text-gray-300">
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </span>
             </div>
-
-            <div dir="ltr" class="bg-obsidian/80 rounded-xl p-3.5 border border-white/[0.06] mb-4">
-              <svg viewBox="0 0 340 165" class="w-full h-auto">
-                <rect x="92" y="6" width="156" height="28" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.18)"/>
-                <text x="170" y="24" text-anchor="middle" fill="#fff" font-size="10" font-family="Inter" font-weight="600">Real Business Bottleneck</text>
-
-                <line x1="170" y1="34" x2="170" y2="52" stroke="#D4AF37" stroke-width="1.4" class="flow-line"/>
-
-                <polygon points="170,54 238,82 170,110 102,82" fill="rgba(212,175,55,0.09)" stroke="#D4AF37" stroke-width="1.3"/>
-                <text x="170" y="80" text-anchor="middle" fill="#D4AF37" font-size="9" font-family="Inter" font-weight="700">Analyze Logic</text>
-                <text x="170" y="91" text-anchor="middle" fill="#D4AF37" font-size="8.5" font-family="Inter">& Connections</text>
-
-                <path d="M 102 82 L 58 82 L 58 124" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.3" stroke-dasharray="3 3"/>
-                <path d="M 238 82 L 282 82 L 282 124" fill="none" stroke="#10B981" stroke-width="1.5" class="flow-line"/>
-
-                <rect x="6" y="126" width="124" height="32" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.14)"/>
-                <text x="68" y="145" text-anchor="middle" fill="#E5E7EB" font-size="9" font-family="Inter" font-weight="600">Custom Web / Portal</text>
-
-                <rect x="208" y="126" width="126" height="32" rx="8" fill="rgba(16,185,129,0.1)" stroke="#10B981"/>
-                <text x="271" y="145" text-anchor="middle" fill="#fff" font-size="9" font-family="Inter" font-weight="600">AI + Auto Workflow</text>
-              </svg>
+            <div class="screen-frame mb-3.5">
+              <img src="./screens/screen-3d-site.webp" alt="3D Construction Progress System" class="w-full h-56 sm:h-64 object-cover" />
             </div>
-
-            <div id="resumePillars" class="space-y-2"></div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="screen-frame !rounded-xl" onclick="event.stopPropagation(); openLightbox(3)">
+                <img src="./screens/screen-command-wall.webp" alt="Executive Command Wall" class="w-full h-16 object-cover" />
+              </div>
+              <div class="screen-frame !rounded-xl" onclick="event.stopPropagation(); openLightbox(4)">
+                <img src="./screens/screen-lead-radar.webp" alt="Lead Radar Map" class="w-full h-16 object-cover" />
+              </div>
+              <div class="screen-frame !rounded-xl" onclick="event.stopPropagation(); openLightbox(6)">
+                <img src="./screens/screen-routing-matrix.webp" alt="Notification Routing Matrix" class="w-full h-16 object-cover" />
+              </div>
+            </div>
           </div>
         </div>
       </div>
+
+      <div class="flex flex-wrap items-center gap-2 mt-10 pt-8 border-t border-white/[0.05] reveal" id="heroIconStrip"></div>
     </section>
 
-    <!-- 2. INTERACTIVE LIVE PLAYGROUND: 8 DIVERSE REAL-WORLD SYSTEMS -->
+    <!-- 2. REAL PRODUCTION SCREENSHOTS PROOF GALLERY (9 Anonymized Screens + Lightbox) -->
+    <section id="gallery" class="py-16 sm:py-20 border-b border-white/[0.06]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4 reveal">
+        <div>
+          <p data-i18n="galEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1.5">اسناد واقعی اجراشده · حریم خصوصی محافظت‌شده</p>
+          <h2 id="galHeading" class="headline-tight text-2xl sm:text-4xl font-light text-white"></h2>
+        </div>
+        <div id="galleryTabs" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <p data-i18n="galSub" class="text-xs sm:text-sm text-gray-400 mb-9 reveal">
+        برای مشاهده تمام‌صفحه و جزئیات فنی، روی هر تصویر کلیک کنید. (تمامی نام‌های برند، شماره‌ها و اسامی پرسنل برای حفظ محرمانگی مات شده‌اند.)
+      </p>
+
+      <div id="galleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 3. INTERACTIVE LIVE SIMULATORS (8 Diverse Domains) -->
     <section id="sandbox" class="py-16 sm:py-20 border-b border-white/[0.06]">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4 reveal">
         <div>
-          <p data-i18n="flowsEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1.5">آزمایشگاه تعاملی پروژه‌ها (بدون افشای اطلاعات محرمانه)</p>
-          <h2 data-i18n="flowsHeading" class="text-2xl sm:text-3xl font-bold text-white">۸ سیستم کاملاً متفاوت — خودتان داخل هر کارت کلیک و تست کنید</h2>
+          <p data-i18n="flowsEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1.5">آزمایشگاه تعاملی و تفکر الگوریتمی</p>
+          <h2 id="flowsHeading" class="headline-tight text-2xl sm:text-4xl font-light text-white"></h2>
         </div>
         <div id="capabilityTabs" class="flex flex-wrap gap-1.5"></div>
       </div>
       <p data-i18n="flowsSub" class="text-xs sm:text-sm text-gray-400 mb-9 reveal">
-        هر کارت یک شبیه‌ساز کوچک و واقعی از منطق همان پروژه است؛ دکمه‌های داخل کارت‌ها را امتحان کنید تا کارکرد آن را در ۳ ثانیه ببینید.
+        دکمه‌های داخل هر کارت را امتحان کنید تا منطق الگوریتمی هر پروژه را در ۳ ثانیه به‌صورت زنده ببینید.
       </p>
 
       <div id="capabilityGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
     </section>
 
-    <!-- 3. Visual Charts & Measurable Impact -->
+    <!-- 4. Visual Charts & Measurable Impact -->
     <section id="metrics" class="py-16 sm:py-20 border-b border-white/[0.06]">
       <div class="mb-10 reveal">
         <p data-i18n="chartsEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1.5">نمودارهای مقایسه و بهره‌وری</p>
-        <h2 data-i18n="chartsHeading" class="text-2xl sm:text-3xl font-bold text-white">تأثیر واقعی روی زمان، هزینه و خطای انسانی</h2>
+        <h2 data-i18n="chartsHeading" class="headline-tight text-2xl sm:text-3xl font-bold text-white">تأثیر واقعی روی زمان، هزینه و خطای انسانی</h2>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 reveal">
-        <div class="card-fluid rounded-2xl p-6 flex flex-col justify-between">
+        <div class="arch-card p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-5">
               <h3 data-i18n="chart1Title" class="text-sm font-semibold text-white">زمان انجام کار (دستی در برابر خودکار)</h3>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-emeraldAccent/15 text-emeraldAccent font-latin">-92% Time</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emeraldAccent/15 text-emeraldAccent font-latin">-92% Time</span>
             </div>
             <div id="chartSpeedBars" class="space-y-4"></div>
           </div>
@@ -279,13 +364,13 @@
           </p>
         </div>
 
-        <div class="card-fluid rounded-2xl p-6 flex flex-col justify-between">
+        <div class="arch-card p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-5">
               <h3 data-i18n="chart2Title" class="text-sm font-semibold text-white">هزینه ماهانه با رشد تیم</h3>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-gold/15 text-gold font-latin">Cost Curve</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold/15 text-gold font-latin">Cost Curve</span>
             </div>
-            <div dir="ltr" class="bg-obsidian/70 rounded-xl p-3 border border-white/[0.05]">
+            <div dir="ltr" class="bg-obsidian/70 rounded-2xl p-3 border border-white/[0.05]">
               <svg viewBox="0 0 280 125" class="w-full h-32 overflow-visible">
                 <defs>
                   <linearGradient id="gradGreen" x1="0" y1="0" x2="0" y2="1">
@@ -296,15 +381,13 @@
                 <line x1="15" y1="22" x2="268" y2="22" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
                 <line x1="15" y1="62" x2="268" y2="62" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
                 <line x1="15" y1="102" x2="268" y2="102" stroke="rgba(255,255,255,0.1)"/>
-
                 <path d="M 15 90 C 90 78, 175 48, 268 16" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
                 <circle cx="268" cy="16" r="3.5" fill="#F59E0B"/>
-                <text x="160" y="14" fill="#F59E0B" font-size="9" font-family="Inter">SaaS Per-User Cost ↑</text>
-
+                <text x="155" y="14" fill="#F59E0B" font-size="9" font-family="Gilroy">SaaS Per-User Cost ↑</text>
                 <path d="M 15 92 C 95 88, 175 86, 268 84 L 268 102 L 15 102 Z" fill="url(#gradGreen)"/>
                 <path d="M 15 92 C 95 88, 175 86, 268 84" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
                 <circle cx="268" cy="84" r="3.5" fill="#10B981"/>
-                <text x="150" y="76" fill="#10B981" font-size="9" font-family="Inter">Self-Hosted Systems</text>
+                <text x="148" y="76" fill="#10B981" font-size="9" font-family="Gilroy">Self-Hosted Systems</text>
               </svg>
             </div>
           </div>
@@ -313,11 +396,11 @@
           </p>
         </div>
 
-        <div class="card-fluid rounded-2xl p-6 flex flex-col justify-between">
+        <div class="arch-card p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-5">
               <h3 data-i18n="chart3Title" class="text-sm font-semibold text-white">تنوع حوزه‌های اجراشده</h3>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-white/[0.06] text-gray-300 font-latin">5 Pillars</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.06] text-gray-300 font-latin">5 Pillars</span>
             </div>
             <div class="flex items-center gap-4">
               <svg viewBox="0 0 120 120" class="w-28 h-28 shrink-0 -rotate-90">
@@ -338,51 +421,51 @@
       </div>
     </section>
 
-    <!-- 4. Platforms & Infrastructure Matrix -->
+    <!-- 5. Platforms & Infrastructure Matrix -->
     <section id="stack" class="py-16 sm:py-20 border-b border-white/[0.06] reveal">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
           <p data-i18n="stackEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1">پلتفرم‌ها و ابزارها</p>
-          <h2 data-i18n="stackHeading" class="text-xl sm:text-2xl font-bold text-white">ابزارهایی که روزانه با آن‌ها سیستم می‌سازم</h2>
+          <h2 data-i18n="stackHeading" class="headline-tight text-xl sm:text-2xl font-bold text-white">ابزارهایی که روزانه با آن‌ها سیستم می‌سازم</h2>
         </div>
         <div id="stackTabs" class="flex flex-wrap gap-1.5"></div>
       </div>
       <div id="stackGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
     </section>
 
-    <!-- 5. Contact & Share Footer -->
+    <!-- 6. Contact & Share Footer -->
     <footer id="contact" class="py-16 sm:py-20 reveal">
-      <div class="card-fluid rounded-2xl p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div class="arch-card p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
         <div class="max-w-lg">
           <p data-i18n="contactEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-2">ارتباط مستقیم</p>
-          <h2 data-i18n="contactHeading" class="text-2xl sm:text-3xl font-bold text-white mb-2.5">آماده گفتگو درباره پروژه یا همکاری هستم</h2>
+          <h2 data-i18n="contactHeading" class="headline-tight text-2xl sm:text-3xl font-bold text-white mb-2.5">آماده گفتگو درباره پروژه یا همکاری هستم</h2>
           <p data-i18n="contactSub" class="text-sm text-gray-400 leading-relaxed">
             با کلیک روی واتس‌اپ یا تلگرام، پیام آماده به زبان انتخابی شما باز می‌شود.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-          <a id="link-phone" href="tel:+905522799007" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium transition-all">
+          <a id="link-phone" href="tel:+905522799007" class="pill-btn inline-flex items-center gap-2 px-4 py-2.5 bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium">
             <i data-lucide="phone" class="w-4 h-4 text-gold"></i>
             <span class="font-latin" dir="ltr">+90 552 279 90 07</span>
           </a>
-          <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emeraldAccent/15 border border-emeraldAccent/30 text-emeraldAccent hover:bg-emeraldAccent/25 text-sm font-medium transition-all">
+          <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="pill-btn inline-flex items-center gap-2 px-4 py-2.5 bg-emeraldAccent/15 border border-emeraldAccent/30 text-emeraldAccent hover:bg-emeraldAccent/25 text-sm font-medium">
             <span id="icon-wa-btn"></span>
             <span data-i18n="btnWhatsapp">واتس‌اپ</span>
           </a>
-          <a id="link-telegram" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium transition-all">
+          <a id="link-telegram" href="#" target="_blank" rel="noopener noreferrer" class="pill-btn inline-flex items-center gap-2 px-4 py-2.5 bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium">
             <span id="icon-tg-btn"></span>
             <span data-i18n="btnTelegram">تلگرام</span>
           </a>
-          <a id="link-email" href="#" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium transition-all">
+          <a id="link-email" href="#" class="pill-btn inline-flex items-center gap-2 px-4 py-2.5 bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium">
             <i data-lucide="mail" class="w-4 h-4"></i>
             <span data-i18n="btnEmail">ایمیل</span>
           </a>
-          <a id="link-linkedin" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium transition-all">
+          <a id="link-linkedin" href="#" target="_blank" rel="noopener noreferrer" class="pill-btn inline-flex items-center gap-2 px-4 py-2.5 bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium">
             <i data-lucide="linkedin" class="w-4 h-4"></i>
             <span class="font-latin">LinkedIn</span>
           </a>
-          <button onclick="copyShareLink()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold text-obsidian hover:bg-gold/90 text-sm font-semibold transition-all">
+          <button onclick="copyShareLink()" class="pill-btn inline-flex items-center gap-2 px-5 py-2.5 bg-gold text-obsidian hover:bg-gold/90 text-sm font-semibold">
             <i data-lucide="share-2" class="w-4 h-4"></i>
             <span data-i18n="btnCopyLink">کپی لینک رزومه</span>
           </button>
@@ -391,15 +474,42 @@
 
       <div class="mt-8 pt-5 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
         <span data-i18n="footerCopy">© ۱۴۰۵ Alireza Hajiali — رزومه تعاملی و معماری سیستم‌ها</span>
-        <span class="font-latin text-gray-600">8 Industries · Interactive Demos · Zero Client Data Exposed</span>
+        <span class="font-latin text-gray-600">Real Production Proof · Anonymized for Privacy</span>
       </div>
     </footer>
   </main>
 
-  <!-- Project Detail Modal -->
+  <!-- Full-Screen Lightbox Viewer for Real Production Screenshots -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-black/90 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-5xl">
+      <div class="flex items-center justify-between mb-3 gap-4">
+        <div>
+          <span id="lbCategory" class="text-[11px] font-medium uppercase tracking-widest text-gold"></span>
+          <h3 id="lbTitle" class="text-base sm:text-xl font-semibold text-white"></h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="stepLightbox(-1)" class="w-9 h-9 rounded-full bg-white/[0.07] border border-white/15 text-white hover:border-gold flex items-center justify-center" aria-label="Previous">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button onclick="stepLightbox(1)" class="w-9 h-9 rounded-full bg-white/[0.07] border border-white/15 text-white hover:border-gold flex items-center justify-center" aria-label="Next">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+          <button onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-white/[0.07] border border-white/15 text-white hover:border-gold flex items-center justify-center" aria-label="Close">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-white/15 bg-obsidian flex items-center justify-center max-h-[75vh]">
+        <img id="lbImg" src="" alt="" class="max-h-[75vh] w-auto object-contain" />
+      </div>
+      <p id="lbDesc" class="text-xs sm:text-sm text-gray-300 mt-3 leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- Case Study Modal -->
   <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true">
-    <div class="card-fluid bg-[#0D121D] w-full max-w-2xl rounded-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto border border-white/15">
-      <button onclick="closeModal()" class="absolute top-5 end-5 p-2 rounded-lg border border-white/[0.08] text-gray-400 hover:text-white" aria-label="Close modal">
+    <div class="arch-card bg-[#0D121D] w-full max-w-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto border border-white/15">
+      <button onclick="closeModal()" class="absolute top-5 end-5 w-9 h-9 rounded-full border border-white/[0.1] text-gray-400 hover:text-white flex items-center justify-center" aria-label="Close modal">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
       <div class="flex items-center gap-3 mb-3">
@@ -407,16 +517,17 @@
         <span id="modalCategory" class="text-xs font-medium text-gold uppercase tracking-wider"></span>
       </div>
       <h3 id="modalTitle" class="text-xl font-bold text-white mb-4"></h3>
+      <div id="modalScreenWrap" class="mb-4"></div>
       <div class="space-y-3">
-        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+        <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
           <div class="text-xs font-semibold text-amber-400 mb-1" data-i18n="modalProblemLabel">مسئله</div>
           <p id="modalProblem" class="text-sm text-gray-300 leading-relaxed"></p>
         </div>
-        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+        <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
           <div class="text-xs font-semibold text-gold mb-1" data-i18n="modalSolutionLabel">منطق و معماری</div>
           <p id="modalSolution" class="text-sm text-gray-300 leading-relaxed"></p>
         </div>
-        <div class="p-4 rounded-xl bg-emeraldAccent/[0.06] border border-emeraldAccent/25">
+        <div class="p-4 rounded-2xl bg-emeraldAccent/[0.06] border border-emeraldAccent/25">
           <div class="text-xs font-semibold text-emeraldAccent mb-1" data-i18n="modalImpactLabel">دستاورد واقعی</div>
           <p id="modalImpact" class="text-sm text-gray-200 leading-relaxed"></p>
         </div>
@@ -426,7 +537,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-6 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-emeraldAccent text-obsidian text-xs sm:text-sm font-semibold shadow-lg">
+  <div id="toast" class="fixed bottom-6 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-2.5 rounded-full bg-emeraldAccent text-obsidian text-xs sm:text-sm font-semibold shadow-lg">
     <i data-lucide="check" class="w-4 h-4"></i>
     <span data-i18n="toastCopied">لینک رزومه کپی شد</span>
   </div>
@@ -441,15 +552,33 @@
     };
 
     const MESSAGE_TEMPLATES = {
-      fa: "سلام علیرضا جان، رزومه تعاملی و شبیه‌ساز پروژه‌های شما را دیدم و برای همکاری یا مشاوره پیام می‌دهم.",
-      en: "Hi Alireza, I tried the interactive project demos on your resume and would like to discuss a collaboration.",
-      tr: "Merhaba Alireza Bey, interaktif özgeçmişinizdeki proje demolarını inceledim; bir proje veya iş birliği için yazıyorum."
+      fa: "سلام علیرضا جان، رزومه تعاملی و اسکرین‌شات‌های واقعی پروژه‌های شما را دیدم و برای همکاری یا مشاوره پیام می‌دهم.",
+      en: "Hi Alireza, I reviewed your interactive resume and real project screens and would like to discuss a collaboration.",
+      tr: "Merhaba Alireza Bey, interaktif özgeçmişinizdeki gerçek proje ekranlarını inceledim; bir proje veya iş birliği için yazıyorum."
     };
 
     const EMAIL_SUBJECTS = {
       fa: "دعوت به همکاری / مشاوره پروژه",
       en: "Collaboration & Project Inquiry",
       tr: "İş Birliği ve Proje Talebi"
+    };
+
+    const ANNOUNCEMENTS = {
+      fa: [
+        "بیش از ۱۰ سال تجربه عملی در <strong>شبکه، نرم‌افزار، هوش مصنوعی و دیجیتال مارکتینگ</strong>",
+        "<strong>۹ اسکرین واقعی از سیستم‌های اجراشده</strong> (با حفاظت کامل از حریم خصوصی و بدون ذکر نام برند)",
+        "<strong>تفکر سیستماتیک و الگوریتمی</strong> — تبدیل کارهای دستی به پلتفرم‌های زنده و خودکار"
+      ],
+      en: [
+        "10+ years of hands-on delivery across <strong>IT Infrastructure, Custom Apps, AI & Growth</strong>",
+        "<strong>9 Real Anonymized Production Screens</strong> — Verified Proof Across 8 Different Industries",
+        "<strong>Systematic & Algorithmic Engineering</strong> — Turning Manual Work Into Live Platforms"
+      ],
+      tr: [
+        "<strong>Ağ, Özel Yazılım, Yapay Zeka ve Dijital Pazarlama</strong> alanlarında 10+ yıl uçtan uca deneyim",
+        "<strong>9 Gerçek Canlı Sistem Ekranı</strong> — Gizlilik Korumalı, 8 Farklı Sektörden Somut Kanıt",
+        "<strong>Sistematik & Algoritmik Bakış</strong> — Manuel İşleri Canlı ve Otomatik Platformlara Dönüştürme"
+      ]
     };
 
     const BRAND_ICONS = {
@@ -470,23 +599,29 @@
     const TRANSLATIONS = {
       fa: {
         navRole: "معماری سیستم‌ها · اتوماسیون · زیرساخت",
-        navResume: "رزومه",
-        navProjects: "پروژه‌های تعاملی (۸ حوزه)",
+        navGallery: "گالری واقعی (۹ سیستم)",
+        navProjects: "شبیه‌سازهای تعاملی",
         navMetrics: "نمودارها",
         navStack: "پلتفرم‌ها",
         navCta: "ارتباط",
-        heroBadge: "رزومه تعاملی · ۸ حوزه کاملاً متفاوت در دنیای واقعی",
-        heroTitle: "از مدیریت ساختمان و منابع انسانی تا هوش مصنوعی، کافه، POS و زیرساخت ابری",
-        heroSubtitle: "تخصص من محدود به یک رشته نیست؛ با تفکر سیستماتیک و الگوریتمی، برای هر صنعت و چالش واقعی، دقیقاً همان نرم‌افزار، اتوماسیون یا زیرساختی را می‌سازم که کار را ساده، سریع و قابل کنترل کند.",
+        heroBadge: "رزومه تعاملی · همراه با اسکرین‌شات‌های واقعی و ناشناس‌شده",
+        heroHeadlineHtml: `<strong class="font-bold">از مدل سه‌بعدی ساختمان و HRIS</strong> تا دیوار مانیتورینگ زنده و هوش مصنوعی`,
+        heroSubtitle: "تخصص من محدود به یک رشته نیست؛ با تفکر سیستماتیک و الگوریتمی، از مدل‌های سه‌بعدی ساختمان و پورتال منابع انسانی تا دیوار مانیتورینگ زنده، هوش مصنوعی OCR و زیرساخت ابری را از صفر تا اجرا می‌سازم.",
+        heroBtnGallery: "مشاهده اسکرین‌شات‌های واقعی",
+        heroBtnSandbox: "تست شبیه‌سازهای تعاملی",
+        heroProofTag: "نمونه واقعی اجراشده (ناشناس)",
         kpi1: "مهندسی IT و شبکه",
         kpi2: "حوزه کاری متفاوت",
         kpi3: "سرویس و کانتینر",
         kpi4: "FA · TR · EN · DE",
-        mindsetEyebrow: "چطور مسائل را حل می‌کنم؟",
-        flowsEyebrow: "آزمایشگاه تعاملی پروژه‌ها (بدون افشای اطلاعات محرمانه)",
-        flowsHeading: "۸ سیستم کاملاً متفاوت — خودتان داخل هر کارت کلیک و تست کنید",
-        flowsSub: "هر کارت یک شبیه‌ساز کوچک و واقعی از منطق همان پروژه است؛ دکمه‌های داخل کارت‌ها را امتحان کنید تا کارکرد آن را در ۳ ثانیه ببینید.",
+        galEyebrow: "اسناد واقعی اجراشده · حریم خصوصی محافظت‌شده",
+        galHeadingHtml: `<strong class="font-bold">اسکرین‌شات‌های واقعی</strong> از سیستم‌های در حال کار`,
+        galSub: "برای مشاهده تمام‌صفحه و جزئیات فنی، روی هر تصویر کلیک کنید. (تمامی نام‌های برند، شماره‌ها و اسامی پرسنل برای حفظ محرمانگی مات شده‌اند.)",
+        flowsEyebrow: "آزمایشگاه تعاملی و تفکر الگوریتمی",
+        flowsHeadingHtml: `<strong class="font-bold">۸ سیستم کاملاً متفاوت</strong> — خودتان داخل هر کارت کلیک و تست کنید`,
+        flowsSub: "دکمه‌های داخل هر کارت را امتحان کنید تا منطق الگوریتمی هر پروژه را در ۳ ثانیه به‌صورت زنده ببینید.",
         viewDetails: "توضیح کامل",
+        viewRealScreen: "اسکرین واقعی",
         chartsEyebrow: "نمودارهای مقایسه و بهره‌وری",
         chartsHeading: "تأثیر واقعی روی زمان، هزینه و خطای انسانی",
         chart1Title: "زمان انجام کار (دستی در برابر خودکار)",
@@ -512,23 +647,29 @@
       },
       en: {
         navRole: "Systems Architect · Automation · Cloud",
-        navResume: "Resume",
-        navProjects: "Interactive Demos (8 Domains)",
+        navGallery: "Real Screens (9)",
+        navProjects: "Interactive Demos",
         navMetrics: "Charts",
         navStack: "Platforms",
         navCta: "Contact",
-        heroBadge: "Interactive Resume · 8 Distinct Real-World Domains",
-        heroTitle: "From Construction Tech & Enterprise HR to AI, Hospitality POS & Cloud Infrastructure",
-        heroSubtitle: "My work spans 8 different industries—using systematic, algorithmic thinking to build the exact web app, automation, or self-hosted infrastructure each operation needs.",
+        heroBadge: "Interactive Resume · Verified Anonymized Production Screens",
+        heroHeadlineHtml: `<strong class="font-bold">From 3D Site Models & HRIS</strong> to Live Command Walls & AI Systems`,
+        heroSubtitle: "My work spans 8 distinct industries—combining systematic, algorithmic thinking to ship 3D construction trackers, enterprise HR portals, live command walls, AI OCR, and self-hosted cloud systems.",
+        heroBtnGallery: "View Real Production Screens",
+        heroBtnSandbox: "Try Interactive Simulators",
+        heroProofTag: "Real Production Screen (Anonymized)",
         kpi1: "IT & Networking",
-        kpi2: "Distinct Industries",
+        kpi2: "Distinct Domains",
         kpi3: "Live Containers",
         kpi4: "FA · TR · EN · DE",
-        mindsetEyebrow: "How I Solve Problems",
-        flowsEyebrow: "Interactive Project Playground (Anonymized)",
-        flowsHeading: "8 Distinct Systems — Click Inside Each Card to Try Them Live",
-        flowsSub: "Every card contains a live mini-simulator of how the system works—click the buttons inside to see each architecture in action.",
+        galEyebrow: "Verified Production Proof · Privacy Masked",
+        galHeadingHtml: `<strong class="font-bold">Real Production Screens</strong> From Live Systems`,
+        galSub: "Click any screen for full-resolution Lightbox view. All client brands, domains, phone numbers, and staff names are cleanly blurred.",
+        flowsEyebrow: "Interactive Playground & Algorithmic Logic",
+        flowsHeadingHtml: `<strong class="font-bold">8 Distinct Systems</strong> — Click Inside Each Card to Test Live`,
+        flowsSub: "Click the controls inside each card to experience how the underlying algorithm works in 3 seconds.",
         viewDetails: "Full Story",
+        viewRealScreen: "Real Screen",
         chartsEyebrow: "Visual Impact & Efficiency",
         chartsHeading: "Real Impact on Speed, Cost & Accuracy",
         chart1Title: "Task Speed (Manual vs. Automated)",
@@ -554,23 +695,29 @@
       },
       tr: {
         navRole: "Sistem Mimarisi · Otomasyon · Altyapı",
-        navResume: "Özgeçmiş",
-        navProjects: "İnteraktif Demolar (8 Alan)",
+        navGallery: "Gerçek Ekranlar (9)",
+        navProjects: "İnteraktif Demolar",
         navMetrics: "Grafikler",
         navStack: "Platformlar",
         navCta: "İletişim",
-        heroBadge: "İnteraktif Özgeçmiş · 8 Farklı Sektörde Gerçek Sistemler",
-        heroTitle: "Şantiye ve İK Portallarından Yapay Zeka, Kafe POS ve Bulut Altyapısına",
-        heroSubtitle: "Tek bir alana sıkışmadan; sistematik ve algoritmik bakışla her sektörün kendi ihtiyacına uygun özel yazılım, otomasyon ve altyapıyı sıfırdan canlıya üretiyorum.",
+        heroBadge: "İnteraktif Özgeçmiş · Gizlilik Korumalı Gerçek Proje Ekranları",
+        heroHeadlineHtml: `<strong class="font-bold">3D Şantiye & İK Portallarından</strong> Canlı İzleme Duvarları ve Yapay Zekaya`,
+        heroSubtitle: "Tek bir alana sıkışmadan; 3D inşaat takip modellerinden kurumsal İK portallarına, canlı komuta ekranlarından yapay zeka OCR ve bulut altyapısına kadar uçtan uca gerçek sistemler üretiyorum.",
+        heroBtnGallery: "Gerçek Sistem Ekranlarını Gör",
+        heroBtnSandbox: "İnteraktif Demoları Test Et",
+        heroProofTag: "Gerçek Canlı Ekran (Anonim)",
         kpi1: "BT & Ağ Deneyimi",
         kpi2: "Farklı Proje Alanı",
         kpi3: "Aktif Konteyner",
         kpi4: "FA · TR · EN · DE",
-        mindsetEyebrow: "Problemlere Nasıl Yaklaşırım?",
-        flowsEyebrow: "İnteraktif Proje Laboratuvarı (Anonim Örnekler)",
-        flowsHeading: "8 Farklı Sistem — Kartların İçine Tıklayıp Canlı Test Edin",
-        flowsSub: "Her kartın içinde o sistemin canlı mini simülasyonu var; butonlara tıklayarak mimarinin nasıl çalıştığını 3 saniyede görebilirsiniz.",
+        galEyebrow: "Canlı Sistem Kanıtları · Gizlilik Korumalı",
+        galHeadingHtml: `<strong class="font-bold">Gerçek Projelerden</strong> Anonimleştirilmiş Ekranlar`,
+        galSub: "Tam ekran incelemek için görsellere tıklayın. Tüm firma adları, telefon numaraları, domainler ve kişi isimleri estetik şekilde bulanıklaştırılmıştır.",
+        flowsEyebrow: "İnteraktif Laboratuvar & Algoritmik Mantık",
+        flowsHeadingHtml: `<strong class="font-bold">8 Farklı Sistem</strong> — Kartların İçine Tıklayıp Canlı Test Edin`,
+        flowsSub: "Her kartın içindeki butonlara tıklayarak o sistemin algoritmik çalışma mantığını 3 saniyede canlı deneyimleyin.",
         viewDetails: "Tam Hikaye",
+        viewRealScreen: "Gerçek Ekran",
         chartsEyebrow: "Görsel Etki & Verimlilik",
         chartsHeading: "Zaman, Maliyet ve Hata Oranına Gerçek Etki",
         chart1Title: "İşlem Süresi (Manuel vs. Otomatik)",
@@ -596,23 +743,72 @@
       }
     };
 
-    const RESUME_PILLARS = {
-      fa: [
-        { title: "نرم‌افزار سازمانی و صنعتی", desc: "پورتال HRIS و تاییدیه‌ها، ردیاب مقطعی ساختمان، پنل مدیریت کافه و باشگاه مشتریان" },
-        { title: "هوش مصنوعی و اتوماسیون", desc: "OCR مدارک، نظرات گوگل و بازخورد اپ ← تلگرام، پایش اینستاگرام و دستیار RAG" },
-        { title: "زیرساخت، امنیت API و رشد", desc: "درگاه WhatsApp OTP، سرورهای Docker + بکاپ R2 و ردیابی تبلیغات آفلاین با QR" }
-      ],
-      en: [
-        { title: "Enterprise & Industry Apps", desc: "HRIS & approvals portal, visual construction cross-section tracker, cafe admin & POS loyalty" },
-        { title: "AI & Workflow Automation", desc: "Passport OCR (~2,000+ docs), Reviews/Feedback → Telegram, IG viral radar & RAG bots" },
-        { title: "API Security, Cloud & Growth", desc: "Zero-Trust WhatsApp OTP gateway, 25+ Docker stacks + R2 backups & offline QR attribution" }
-      ],
-      tr: [
-        { title: "Kurumsal & Sektörel Yazılımlar", desc: "İK/Onay/Zimmet portalı, görsel şantiye kesit takibi, kafe yönetim paneli ve POS sadakat" },
-        { title: "Yapay Zeka & Otomasyon", desc: "Pasaport OCR (~2.000+ belge), Yorum/Feedback → Telegram, IG rakip radarı ve RAG botları" },
-        { title: "API Güvenliği, Bulut & Büyüme", desc: "Zero-Trust WhatsApp OTP gateway, 25+ Docker konteyneri + R2 yedek ve saha QR ROI" }
-      ]
-    };
+    // =========================================================================
+    // 9 REAL ANONYMIZED PRODUCTION SCREENSHOTS
+    // =========================================================================
+    const GALLERY_CATS = [
+      { id: "all", fa: "همه (۹)", en: "All (9)", tr: "Tümü (9)" },
+      { id: "construction", fa: "ساختمان و ۳D", en: "3D & Construction", tr: "3D & Şantiye" },
+      { id: "wall", fa: "مانیتورینگ و رادار", en: "Live Wall & Radar", tr: "İzleme & Radar" },
+      { id: "hris", fa: "پورتال سازمانی و ۲FA", en: "HRIS & 2FA", tr: "İK & 2FA" }
+    ];
+
+    const GALLERY_SCREENS = [
+      {
+        src: "./screens/screen-3d-site.webp",
+        cat: "construction",
+        title: { fa: "مدل سه‌بعدی تعاملی ۱۰ بلوک ساختمانی", en: "Interactive 3D Multi-Block Site Model", tr: "İnteraktif 3D 10 Bloklu Şantiye Modeli" },
+        desc: { fa: "نمایش سه‌بعدی پیشرفت کل پروژه ساختمانی با برچسب‌های زنده درصد پیشرفت هر بلوک و حالت شب/روز.", en: "Live 3D architectural model displaying real-time completion percentages over every block.", tr: "Her blok üzerinde canlı ilerleme rozetleri sunan 3D interaktif şantiye takip modeli." }
+      },
+      {
+        src: "./screens/screen-cad-plan.webp",
+        cat: "construction",
+        title: { fa: "نقشه دو‌بعدی CAD و پلان پیشرفت پروژه", en: "2D CAD Master Site Progress Plan", tr: "2D İnteraktif CAD Vaziyet & İlerleme Planı" },
+        desc: { fa: "نمایش وضعیت تمام بلوک‌ها، استخر و فیلترهای ۸ مرحله ساخت با رنگ‌بندی هوشمند درصد پیشرفت.", en: "Interactive dark blueprint masterplan coloring each block live by completion percentage.", tr: "8 ana imalat filtresi ve canlı doluluk renkleriyle etkileşimli CAD vaziyet planı." }
+      },
+      {
+        src: "./screens/screen-cross-section.webp",
+        cat: "construction",
+        title: { fa: "مقطع عرضی ساختمان، ۸ ردیف کاری و نواقص", en: "Building Cross-Section, 8 Trades & Defects", tr: "Bina Kesit Ekranı, 8 İmalat & Eksik Listesi" },
+        desc: { fa: "نمایش تمام طبقات و واحدها بدون اسکرول به همراه درصد برق، مکانیک، نما و لیست ۲۰ نقص باز.", en: "Zero-scroll floor-by-floor cross-section showing every unit, 8 trade meters, and live punch-list.", tr: "Çatıdan zemine tüm daireleri, 8 ana imalat yüzdesini ve açık eksikleri tek ekranda sunar." }
+      },
+      {
+        src: "./screens/screen-command-wall.webp",
+        cat: "wall",
+        title: { fa: "دیوار فرماندهی زنده ۱۶:۹ (Command Wall)", en: "16:9 Live Executive Command Wall", tr: "16:9 Canlı Yönetici Komuta Duvarı" },
+        desc: { fa: "تلفیق ترافیک WAF، قیف لیدها، وضعیت تیم، ریلزهای اجتماعی، سلامت سرور VPS و آپتایم ۲۰ سایت در یک صفحه.", en: "Unifies WAF traffic, CRM lead momentum, team rings, social feed, VPS health, and 20/20 site uptime.", tr: "WAF trafiği, CRM lead ivmesi, ekip kokpiti, sosyal akış, VPS sağlığı ve 20/20 site durumu tek ekranda." }
+      },
+      {
+        src: "./screens/screen-lead-radar.webp",
+        cat: "wall",
+        title: { fa: "رادار تاکتیکی لیدها و کریدورهای بازار اروپا/اوراسیا", en: "Eurasia & Europe Tactical Lead Radar Map", tr: "Avrasya & Avrupa Taktik Pazar & Lead Radarı" },
+        desc: { fa: "نقشه زنده ورود سرنخ‌ها از کشورهای مختلف، تفکیک کانال‌های Meta / WhatsApp / Yandex و تقاضای نوع واحد.", en: "Live international lead corridor map paired with channel volume bars and CRM monthly trend.", tr: "Ülke bazlı canlı lead koridor haritası, reklam kanalı hacimleri ve aylık CRM trend eğrisi." }
+      },
+      {
+        src: "./screens/screen-weather.webp",
+        cat: "wall",
+        title: { fa: "تله‌متری ۸ شهر جهان و قوس حرکت خورشید", en: "8-City World Telemetry & Solar Trajectory", tr: "8 Merkez Dünya Saatleri & Güneş Yörüngesi" },
+        desc: { fa: "ساعت زنده ۸ کلان‌شهر، نمودار قوس طلوع و غروب خورشید، دمای دریا و پیش‌بینی ۷ روزه و ۲۴ ساعته.", en: "Live multi-timezone dashboard with solar trajectory arc, sea telemetry, and 7-day forecast curves.", tr: "8 şehir canlı saatleri, güneş yörüngesi eğrisi, deniz telemetrisi ve 7 günlük tahmin paneli." }
+      },
+      {
+        src: "./screens/screen-routing-matrix.webp",
+        cat: "hris",
+        title: { fa: "ماتریس ۹ ماژوله مسیریابی چندکاناله اعلان‌ها", en: "9-Module Multi-Channel Routing Matrix", tr: "9 Modüllü Çok Kanallı Bildirim Yönlendirme Matrisi" },
+        desc: { fa: "تنظیم هوشمند ارسال اعلان هر بخش (HR، جلسات، انبار، CRM، امنیت) روی Panel، WhatsApp، Telegram، Email و SMS.", en: "Granular routing console controlling Panel, WhatsApp, Telegram, Email & SMS channels per department.", tr: "İK, toplantı, zimmet, CRM ve güvenlik uyarılarının hangi kanaldan gideceğini yöneten matris." }
+      },
+      {
+        src: "./screens/screen-social.webp",
+        cat: "wall",
+        title: { fa: "اکوسیستم اینستاگرام و تحلیل رضایت ۴.۸★", en: "Social Ecosystem & 4.8★ Satisfaction Analytics", tr: "Instagram Ekosistemi & 4.8★ Memnuniyet Analizi" },
+        desc: { fa: "تحلیل بازدهی Reels/Carousel، برترین محتواها، تفکیک امتیاز ستاره‌ها و پایش بازخورد مشتریان.", en: "Multi-account Instagram reach & format efficiency combined with 4.8★ customer satisfaction tracking.", tr: "Çoklu hesap erişim grafikleri, içerik verimliliği ve 4.8★ müşteri geri bildirim analizi." }
+      },
+      {
+        src: "./screens/screen-2fa.webp",
+        cat: "hris",
+        title: { fa: "ورود امن دو مرحله‌ای هم‌زمان (۴ کانال 2FA)", en: "Simultaneous 4-Channel 2FA Login System", tr: "4 Kanallı Eş Zamanlı İki Aşamalı Doğrulama (2FA)" },
+        desc: { fa: "ورود چندزبانه (TR/EN/RU) با ارسال آنی کد ۶ رقمی روی WhatsApp، Telegram، SMS و Email به‌صورت مجزا یا هم‌زمان.", en: "Multilingual portal login dispatching 6-digit 2FA codes via WhatsApp, Telegram, Email, or SMS simultaneously.", tr: "WhatsApp, Telegram, E-posta ve SMS üzerinden tek tek veya eş zamanlı 6 haneli 2FA doğrulama ekranı." }
+      }
+    ];
 
     const HERO_PLATFORMS = [
       { label: "Google & GA4", svg: BRAND_ICONS.google },
@@ -628,65 +824,20 @@
       { label: "Apple Wallet", svg: BRAND_ICONS.apple }
     ];
 
-    // =========================================================================
-    // INTERACTIVE SIMULATOR STATES (Users can click & play inside every card!)
-    // =========================================================================
     const simState = {
-      hrisStep: 1, // 1..4
-      santiyeFilter: "all", // all | trades | defects
+      hrisStep: 1,
+      santiyeFilter: "all",
       santiyeSelectedFloor: 2,
       wallVipActive: false,
       loyaltyStamps: 4,
       loyaltyStatus: "ready",
-      otpMode: "normal", // normal | spam
-      ocrMode: "ocr", // ocr | reviews
-      qrPin: 0, // 0..2
-      cloudMode: "ig" // ig | docker
+      otpMode: "normal",
+      ocrMode: "ocr",
+      qrPin: 0,
+      cloudMode: "ig"
     };
 
-    // Interactive Card Visual Builders
     const INTERACTIVE_VISUALS = {
-      // 1. Enterprise HRIS, 3-Tier Approvals, Assets & SOPs
-      "hris-portal": () => {
-        const s = simState.hrisStep;
-        const stepClass = (n) => n < s ? "bg-emeraldAccent/15 border-emeraldAccent/50 text-emeraldAccent"
-          : n === s ? "bg-gold/15 border-gold text-gold"
-          : "bg-white/[0.02] border-white/[0.08] text-gray-500";
-        return `
-          <div dir="ltr" class="mt-3 p-3.5 rounded-xl bg-obsidian/85 border border-white/[0.06] font-latin">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-[10px] uppercase tracking-wider text-gray-400">Live 3-Tier Approval & Asset Flow</span>
-              <button onclick="event.stopPropagation(); advanceHris()" class="sim-btn px-2.5 py-1 rounded-md bg-gold/15 border border-gold/40 text-gold hover:bg-gold/25 text-[10px] font-semibold">
-                ▶ Next Approval Step (${s}/4)
-              </button>
-            </div>
-            <div class="grid grid-cols-4 gap-1.5 text-center text-[10px]">
-              <div class="p-2 rounded-lg border ${stepClass(1)}">
-                <div class="font-bold">1. Staff</div>
-                <div class="text-[9px] opacity-80">Leave / Asset</div>
-              </div>
-              <div class="p-2 rounded-lg border ${stepClass(2)}">
-                <div class="font-bold">2. Dept Mgr</div>
-                <div class="text-[9px] opacity-80">${s > 2 ? "Approved ✓" : "Reviewing"}</div>
-              </div>
-              <div class="p-2 rounded-lg border ${stepClass(3)}">
-                <div class="font-bold">3. HR / Admin</div>
-                <div class="text-[9px] opacity-80">${s > 3 ? "Signed ✓" : "Audit Gate"}</div>
-              </div>
-              <div class="p-2 rounded-lg border ${stepClass(4)}">
-                <div class="font-bold">4. Archived</div>
-                <div class="text-[9px] opacity-80">${s === 4 ? "Synced DB ✓" : "Pending"}</div>
-              </div>
-            </div>
-            <div class="mt-2.5 flex items-center justify-between text-[10px] text-gray-400 pt-2 border-t border-white/[0.05]">
-              <span>Attendance · Zimmet · SOPs · Patrol</span>
-              <span class="text-emeraldAccent">50+ Staff · TR / EN / RU</span>
-            </div>
-          </div>
-        `;
-      },
-
-      // 2. Visual Construction Site Cross-Section Progress Tracker
       "construction-tracker": () => {
         const floors = [
           { id: 3, name: "Roof & Penthouse", pct: 92, defects: 0 },
@@ -697,220 +848,173 @@
         const sel = floors.find((f) => f.id === simState.santiyeSelectedFloor) || floors[1];
         const fMode = simState.santiyeFilter;
         return `
-          <div dir="ltr" class="mt-3 p-3.5 rounded-xl bg-obsidian/85 border border-white/[0.06] font-latin">
+          <div dir="ltr" class="mt-3 p-3.5 rounded-2xl bg-obsidian/85 border border-white/[0.06] font-latin">
             <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="text-[10px] uppercase tracking-wider text-gray-400">Click Any Floor (Building Cross-Section)</span>
+              <span class="text-[10px] uppercase tracking-wider text-gray-400">Click Any Floor (3D / CAD / Cross-Section)</span>
               <div class="flex gap-1">
-                <button onclick="event.stopPropagation(); setSantiyeFilter('all')" class="sim-btn px-2 py-0.5 rounded text-[9px] border ${fMode==='all'?'bg-gold/20 border-gold text-gold':'border-white/10 text-gray-400'}">Progress</button>
-                <button onclick="event.stopPropagation(); setSantiyeFilter('defects')" class="sim-btn px-2 py-0.5 rounded text-[9px] border ${fMode==='defects'?'bg-amber-500/20 border-amber-400 text-amber-300':'border-white/10 text-gray-400'}">Defects</button>
+                <button onclick="event.stopPropagation(); setSantiyeFilter('all')" class="px-2.5 py-0.5 rounded-full text-[9px] border ${fMode==='all'?'bg-gold/20 border-gold text-gold':'border-white/10 text-gray-400'}">Progress</button>
+                <button onclick="event.stopPropagation(); setSantiyeFilter('defects')" class="px-2.5 py-0.5 rounded-full text-[9px] border ${fMode==='defects'?'bg-amber-500/20 border-amber-400 text-amber-300':'border-white/10 text-gray-400'}">Defects</button>
               </div>
             </div>
             <div class="grid grid-cols-12 gap-2.5 items-center">
               <div class="col-span-7 space-y-1">
                 ${floors.map((fl) => {
                   const active = fl.id === sel.id;
-                  const barColor = fMode === "defects"
-                    ? (fl.defects > 0 ? "bg-amber-400" : "bg-emeraldAccent")
-                    : (fl.pct === 100 ? "bg-emeraldAccent" : "bg-gold");
+                  const barColor = fMode === "defects" ? (fl.defects > 0 ? "bg-amber-400" : "bg-emeraldAccent") : (fl.pct === 100 ? "bg-emeraldAccent" : "bg-gold");
                   return `
-                    <div onclick="event.stopPropagation(); selectSantiyeFloor(${fl.id})" class="cursor-pointer px-2.5 py-1.5 rounded border transition-all flex items-center justify-between text-[10px] ${active ? "bg-white/[0.07] border-gold/60" : "bg-white/[0.02] border-white/[0.07] hover:border-white/20"}">
+                    <div onclick="event.stopPropagation(); selectSantiyeFloor(${fl.id})" class="cursor-pointer px-2.5 py-1.5 rounded-lg border transition-all flex items-center justify-between text-[10px] ${active ? "bg-white/[0.07] border-gold/60" : "bg-white/[0.02] border-white/[0.07] hover:border-white/20"}">
                       <span class="text-gray-200">${fl.name}</span>
                       <div class="flex items-center gap-2">
-                        <div class="w-12 h-1.5 rounded-full bg-white/10 overflow-hidden">
-                          <div class="h-full ${barColor}" style="width:${fl.pct}%"></div>
-                        </div>
-                        <span class="text-[9px] font-bold ${fl.defects>0 && fMode==='defects' ? 'text-amber-300' : 'text-emeraldAccent'}">
-                          ${fMode === 'defects' ? (fl.defects + ' open') : (fl.pct + '%')}
-                        </span>
+                        <div class="w-12 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full ${barColor}" style="width:${fl.pct}%"></div></div>
+                        <span class="text-[9px] font-bold ${fl.defects>0 && fMode==='defects' ? 'text-amber-300' : 'text-emeraldAccent'}">${fMode === 'defects' ? (fl.defects + ' open') : (fl.pct + '%')}</span>
                       </div>
                     </div>
                   `;
                 }).join("")}
               </div>
-              <div class="col-span-5 p-2.5 rounded-lg bg-white/[0.025] border border-white/[0.07] text-[10px] space-y-1.5">
+              <div class="col-span-5 p-2.5 rounded-xl bg-white/[0.025] border border-white/[0.07] text-[10px] space-y-1">
                 <div class="text-gold font-semibold">${sel.name}</div>
                 <div class="text-white text-lg font-bold">${sel.pct}%</div>
-                <div class="text-[9px] text-gray-400">8 Trades · Zero-Scroll</div>
-                <div class="text-[9px] ${sel.defects > 0 ? 'text-amber-300' : 'text-emeraldAccent'}">
-                  ${sel.defects > 0 ? `⚠ ${sel.defects} punch-list items` : "✓ Zero defects"}
-                </div>
+                <div class="text-[9px] text-gray-400">10 Blocks · 3D & CAD</div>
+                <div class="text-[9px] ${sel.defects > 0 ? 'text-amber-300' : 'text-emeraldAccent'}">${sel.defects > 0 ? `⚠ ${sel.defects} open` : "✓ Zero defects"}</div>
               </div>
             </div>
           </div>
         `;
       },
-
-      // 3. Hospitality Admin Hub ↔ Connected 30s TOTP Loyalty & POS
+      "hris-portal": () => {
+        const s = simState.hrisStep;
+        const stepClass = (n) => n < s ? "bg-emeraldAccent/15 border-emeraldAccent/50 text-emeraldAccent" : n === s ? "bg-gold/15 border-gold text-gold" : "bg-white/[0.02] border-white/[0.08] text-gray-500";
+        return `
+          <div dir="ltr" class="mt-3 p-3.5 rounded-2xl bg-obsidian/85 border border-white/[0.06] font-latin">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] uppercase tracking-wider text-gray-400">3-Tier Approval + 4-Channel 2FA</span>
+              <button onclick="event.stopPropagation(); advanceHris()" class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold hover:bg-gold/25 text-[10px] font-semibold">▶ Next Step (${s}/4)</button>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 text-center text-[10px]">
+              <div class="p-2 rounded-xl border ${stepClass(1)}"><div class="font-bold">1. Staff</div><div class="text-[9px] opacity-80">Request</div></div>
+              <div class="p-2 rounded-xl border ${stepClass(2)}"><div class="font-bold">2. Manager</div><div class="text-[9px] opacity-80">${s > 2 ? "OK ✓" : "Review"}</div></div>
+              <div class="p-2 rounded-xl border ${stepClass(3)}"><div class="font-bold">3. HR Gate</div><div class="text-[9px] opacity-80">${s > 3 ? "Signed ✓" : "Audit"}</div></div>
+              <div class="p-2 rounded-xl border ${stepClass(4)}"><div class="font-bold">4. Routed</div><div class="text-[9px] opacity-80">${s === 4 ? "WA+TG ✓" : "Wait"}</div></div>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between text-[10px] text-gray-400 pt-2 border-t border-white/[0.05]">
+              <span>Meetings · SOPs · Zimmet · Omni-Channel</span>
+              <span class="text-emeraldAccent">TR / EN / RU</span>
+            </div>
+          </div>
+        `;
+      },
       "hospitality-loyalty": () => {
         const stamps = simState.loyaltyStamps;
         const ok = simState.loyaltyStatus === "scanned";
         return `
-          <div dir="ltr" class="mt-3 p-3.5 rounded-xl bg-obsidian/85 border border-white/[0.06] font-latin">
+          <div dir="ltr" class="mt-3 p-3.5 rounded-2xl bg-obsidian/85 border border-white/[0.06] font-latin">
             <div class="flex items-center justify-between mb-2.5">
               <span class="text-[10px] uppercase tracking-wider text-gray-400">Admin Studio ↔ Wallet ↔ POS</span>
-              <button onclick="event.stopPropagation(); simulatePosScan()" class="sim-btn px-2.5 py-1 rounded-md bg-emeraldAccent/15 border border-emeraldAccent/45 text-emeraldAccent hover:bg-emeraldAccent/25 text-[10px] font-semibold">
-                ⚡ Simulate POS Scan
-              </button>
+              <button onclick="event.stopPropagation(); simulatePosScan()" class="px-3 py-1 rounded-full bg-emeraldAccent/15 border border-emeraldAccent/45 text-emeraldAccent hover:bg-emeraldAccent/25 text-[10px] font-semibold">⚡ Simulate POS Scan</button>
             </div>
             <div class="grid grid-cols-12 gap-2.5 items-center">
-              <div class="col-span-5 p-2.5 rounded-lg bg-white/[0.03] border border-gold/35 text-center">
+              <div class="col-span-5 p-2.5 rounded-xl bg-white/[0.03] border border-gold/35 text-center">
                 <div class="text-[9px] text-gold font-bold">WALLET 30s TOTP</div>
                 <div id="liveTotpNum" class="text-sm font-bold text-white tracking-widest my-1">482 910</div>
-                <div class="w-full h-1 bg-white/10 rounded-full overflow-hidden">
-                  <div id="liveTotpBar" class="h-full bg-gold transition-all duration-1000" style="width:72%"></div>
-                </div>
+                <div class="w-full h-1 bg-white/10 rounded-full overflow-hidden"><div id="liveTotpBar" class="h-full bg-gold transition-all duration-1000" style="width:72%"></div></div>
                 <div class="text-[8.5px] text-gray-400 mt-1">Device Locked · GPS</div>
               </div>
-              <div class="col-span-7 p-2.5 rounded-lg bg-white/[0.025] border ${ok ? 'border-emeraldAccent/60' : 'border-white/[0.07]'} space-y-2">
-                <div class="flex items-center justify-between text-[10px]">
-                  <span class="text-gray-300 font-semibold">Digital Stamp Card</span>
-                  <span class="text-emeraldAccent font-bold">${stamps} / 6</span>
-                </div>
-                <div class="grid grid-cols-6 gap-1">
-                  ${[1,2,3,4,5,6].map((i) => `<div class="h-5 rounded flex items-center justify-center text-[9px] border ${i <= stamps ? 'bg-emeraldAccent/20 border-emeraldAccent text-emeraldAccent' : 'bg-white/[0.02] border-white/10 text-gray-600'}">${i <= stamps ? '★' : i}</div>`).join("")}
-                </div>
-                <div class="text-[9px] ${ok ? 'text-emeraldAccent' : 'text-gray-400'}">
-                  ${ok ? "✓ Verified at POS! Discount & stamp synced." : "Apple/Samsung Wallet + Z-Report Admin"}
-                </div>
+              <div class="col-span-7 p-2.5 rounded-xl bg-white/[0.025] border ${ok ? 'border-emeraldAccent/60' : 'border-white/[0.07]'} space-y-2">
+                <div class="flex items-center justify-between text-[10px]"><span class="text-gray-300 font-semibold">Digital Stamp Card</span><span class="text-emeraldAccent font-bold">${stamps} / 6</span></div>
+                <div class="grid grid-cols-6 gap-1">${[1,2,3,4,5,6].map((i) => `<div class="h-5 rounded flex items-center justify-center text-[9px] border ${i <= stamps ? 'bg-emeraldAccent/20 border-emeraldAccent text-emeraldAccent' : 'bg-white/[0.02] border-white/10 text-gray-600'}">${i <= stamps ? '★' : i}</div>`).join("")}</div>
+                <div class="text-[9px] ${ok ? 'text-emeraldAccent' : 'text-gray-400'}">${ok ? "✓ Verified at POS! Discount & stamp synced." : "Apple/Samsung Wallet + Z-Report Admin"}</div>
               </div>
             </div>
           </div>
         `;
       },
-
-      // 4. Live 16:9 Executive Command Wall
       "executive-wall": () => {
         const vip = simState.wallVipActive;
         return `
-          <div dir="ltr" class="mt-3 p-3.5 rounded-xl bg-obsidian/85 border border-white/[0.06] font-latin relative overflow-hidden">
+          <div dir="ltr" class="mt-3 p-3.5 rounded-2xl bg-obsidian/85 border border-white/[0.06] font-latin relative overflow-hidden">
             <div class="flex items-center justify-between mb-2.5">
-              <span class="text-[10px] uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent animate-ping"></span>
-                16:9 Zero-Scroll Command Wall
-              </span>
-              <button onclick="event.stopPropagation(); triggerVipOverlay()" class="sim-btn px-2.5 py-1 rounded-md bg-gold/15 border border-gold/45 text-gold hover:bg-gold/25 text-[10px] font-semibold">
-                ★ Trigger VIP Welcome
-              </button>
+              <span class="text-[10px] uppercase tracking-wider text-gray-400 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent animate-ping"></span>16:9 Command Wall</span>
+              <button onclick="event.stopPropagation(); triggerVipOverlay()" class="px-3 py-1 rounded-full bg-gold/15 border border-gold/45 text-gold hover:bg-gold/25 text-[10px] font-semibold">★ Trigger VIP Welcome</button>
             </div>
-            <div class="relative rounded-lg border border-white/10 bg-[#080C14] p-2.5">
+            <div class="relative rounded-xl border border-white/10 bg-[#080C14] p-2.5">
               <div class="grid grid-cols-4 gap-1.5 text-[9px]">
-                <div class="p-2 rounded bg-gold/[0.06] border border-gold/20">
-                  <div class="text-gold font-bold">TRAFFIC</div>
-                  <div class="text-white text-xs font-bold mt-0.5">1,420</div>
-                  <div class="text-gray-500 text-[8px]">Live Radar</div>
-                </div>
-                <div class="p-2 rounded bg-emeraldAccent/[0.07] border border-emeraldAccent/25">
-                  <div class="text-emeraldAccent font-bold">CRM LEADS</div>
-                  <div class="text-white text-xs font-bold mt-0.5">+42</div>
-                  <div class="text-gray-500 text-[8px]">Waterfall</div>
-                </div>
-                <div class="p-2 rounded bg-blue-500/[0.06] border border-blue-400/20">
-                  <div class="text-blue-300 font-bold">TEAM OPS</div>
-                  <div class="text-white text-xs font-bold mt-0.5">98%</div>
-                  <div class="text-gray-500 text-[8px]">HRIS + Patrol</div>
-                </div>
-                <div class="p-2 rounded bg-white/[0.03] border border-white/10">
-                  <div class="text-gray-300 font-bold">FX & SEA</div>
-                  <div class="text-white text-xs font-bold mt-0.5">22°C</div>
-                  <div class="text-gray-500 text-[8px]">Multi-TZ</div>
-                </div>
+                <div class="p-2 rounded-lg bg-gold/[0.06] border border-gold/20"><div class="text-gold font-bold">WAF</div><div class="text-white text-xs font-bold mt-0.5">55K</div></div>
+                <div class="p-2 rounded-lg bg-emeraldAccent/[0.07] border border-emeraldAccent/25"><div class="text-emeraldAccent font-bold">LEADS</div><div class="text-white text-xs font-bold mt-0.5">2,752</div></div>
+                <div class="p-2 rounded-lg bg-blue-500/[0.06] border border-blue-400/20"><div class="text-blue-300 font-bold">OPS</div><div class="text-white text-xs font-bold mt-0.5">85%</div></div>
+                <div class="p-2 rounded-lg bg-white/[0.03] border border-white/10"><div class="text-gray-300 font-bold">SITES</div><div class="text-emeraldAccent text-xs font-bold mt-0.5">20/20</div></div>
               </div>
-              ${vip ? `
-                <div class="absolute inset-0 bg-obsidian/92 backdrop-blur-sm flex flex-col items-center justify-center rounded-lg border border-gold/60 text-center p-2">
-                  <div class="text-[9px] tracking-widest text-gold uppercase">★ VIP Guest Welcome Overlay ★</div>
-                  <div class="text-sm font-bold text-white mt-0.5">Welcome to Our Executive Lounge</div>
-                  <div class="text-[9px] text-emeraldAccent mt-0.5">Triggered via Realtime API / Shift+W</div>
-                </div>
-              ` : ""}
+              ${vip ? `<div class="absolute inset-0 bg-obsidian/92 backdrop-blur-sm flex flex-col items-center justify-center rounded-xl border border-gold/60 text-center p-2"><div class="text-[9px] tracking-widest text-gold uppercase">★ VIP Guest Welcome ★</div><div class="text-sm font-bold text-white mt-0.5">Welcome to Executive Lounge</div></div>` : ""}
             </div>
           </div>
         `;
       },
-
-      // 5. Multi-Tenant Zero-Trust WhatsApp OTP Gateway
       "wa-otp-gateway": () => {
         const isSpam = simState.otpMode === "spam";
         return `
-          <div dir="ltr" class="mt-3 p-3.5 rounded-xl bg-obsidian/85 border border-white/[0.06] font-latin">
+          <div dir="ltr" class="mt-3 p-3.5 rounded-2xl bg-obsidian/85 border border-white/[0.06] font-latin">
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <span class="text-[10px] uppercase tracking-wider text-gray-400">Test Security Gateway</span>
               <div class="flex gap-1.5">
-                <button onclick="event.stopPropagation(); setOtpMode('normal')" class="sim-btn px-2 py-0.5 rounded text-[9.5px] border ${!isSpam ? 'bg-emeraldAccent/20 border-emeraldAccent text-emeraldAccent' : 'border-white/10 text-gray-400'}">Send Valid OTP</button>
-                <button onclick="event.stopPropagation(); setOtpMode('spam')" class="sim-btn px-2 py-0.5 rounded text-[9.5px] border ${isSpam ? 'bg-red-500/20 border-red-400 text-red-300' : 'border-white/10 text-gray-400'}">Test Spam Attack</button>
+                <button onclick="event.stopPropagation(); setOtpMode('normal')" class="px-2.5 py-0.5 rounded-full text-[9.5px] border ${!isSpam ? 'bg-emeraldAccent/20 border-emeraldAccent text-emeraldAccent' : 'border-white/10 text-gray-400'}">Valid OTP</button>
+                <button onclick="event.stopPropagation(); setOtpMode('spam')" class="px-2.5 py-0.5 rounded-full text-[9.5px] border ${isSpam ? 'bg-red-500/20 border-red-400 text-red-300' : 'border-white/10 text-gray-400'}">Spam Test</button>
               </div>
             </div>
             <div class="grid grid-cols-3 gap-2 items-center text-center text-[10px]">
-              <div class="p-2 rounded-lg bg-white/[0.03] border border-white/10">
-                <div class="text-white font-semibold">Tenant Key</div>
-                <div class="text-[8.5px] text-gray-400">sk_live_***</div>
-              </div>
-              <div class="p-2 rounded-lg border ${isSpam ? 'bg-red-500/15 border-red-400 text-red-300' : 'bg-gold/10 border-gold/45 text-gold'}">
-                <div class="font-bold">${isSpam ? '⛔ HTTP 429' : '🛡 Zero-Trust'}</div>
-                <div class="text-[8.5px]">${isSpam ? 'Rate Limit Blocked' : 'Quota + HMAC ✓'}</div>
-              </div>
-              <div class="p-2 rounded-lg border ${isSpam ? 'bg-white/[0.02] border-white/10 text-gray-500' : 'bg-emeraldAccent/15 border-emeraldAccent text-emeraldAccent'}">
-                <div class="font-bold">${isSpam ? 'Dropped' : 'WA Delivered'}</div>
-                <div class="text-[8.5px]">${isSpam ? 'Retry-After: 60s' : '+90555***4567'}</div>
-              </div>
-            </div>
-            <div class="mt-2.5 text-[9.5px] text-gray-400 flex justify-between pt-2 border-t border-white/[0.05]">
-              <span>Masked KVKK Logs · Isolated QR Connect</span>
-              <span class="text-emeraldAccent">Replaces Paid SMS</span>
+              <div class="p-2 rounded-xl bg-white/[0.03] border border-white/10"><div class="text-white font-semibold">Tenant Key</div><div class="text-[8.5px] text-gray-400">sk_live_***</div></div>
+              <div class="p-2 rounded-xl border ${isSpam ? 'bg-red-500/15 border-red-400 text-red-300' : 'bg-gold/10 border-gold/45 text-gold'}"><div class="font-bold">${isSpam ? '⛔ HTTP 429' : '🛡 Zero-Trust'}</div><div class="text-[8.5px]">${isSpam ? 'Blocked' : 'HMAC ✓'}</div></div>
+              <div class="p-2 rounded-xl border ${isSpam ? 'bg-white/[0.02] border-white/10 text-gray-500' : 'bg-emeraldAccent/15 border-emeraldAccent text-emeraldAccent'}"><div class="font-bold">${isSpam ? 'Dropped' : 'WA Sent'}</div><div class="text-[8.5px]">${isSpam ? '60s Lock' : '+90555***4567'}</div></div>
             </div>
           </div>
         `;
       },
-
-      // 6. AI Passport OCR (~2,000+) & Reviews/Feedback → Telegram
       "ai-ocr-feedback": () => {
         const mode = simState.ocrMode;
         return `
-          <div dir="ltr" class="mt-3 p-3.5 rounded-xl bg-obsidian/85 border border-white/[0.06] font-latin">
+          <div dir="ltr" class="mt-3 p-3.5 rounded-2xl bg-obsidian/85 border border-white/[0.06] font-latin">
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <span class="text-[10px] uppercase tracking-wider text-gray-400">Switch Live AI Pipeline</span>
               <div class="flex gap-1.5">
-                <button onclick="event.stopPropagation(); setOcrMode('ocr')" class="sim-btn px-2 py-0.5 rounded text-[9.5px] border ${mode==='ocr'?'bg-gold/20 border-gold text-gold':'border-white/10 text-gray-400'}">Passport OCR</button>
-                <button onclick="event.stopPropagation(); setOcrMode('reviews')" class="sim-btn px-2 py-0.5 rounded text-[9.5px] border ${mode==='reviews'?'bg-emeraldAccent/20 border-emeraldAccent text-emeraldAccent':'border-white/10 text-gray-400'}">Reviews → TG</button>
+                <button onclick="event.stopPropagation(); setOcrMode('ocr')" class="px-2.5 py-0.5 rounded-full text-[9.5px] border ${mode==='ocr'?'bg-gold/20 border-gold text-gold':'border-white/10 text-gray-400'}">Passport OCR</button>
+                <button onclick="event.stopPropagation(); setOcrMode('reviews')" class="px-2.5 py-0.5 rounded-full text-[9.5px] border ${mode==='reviews'?'bg-emeraldAccent/20 border-emeraldAccent text-emeraldAccent':'border-white/10 text-gray-400'}">Reviews → TG</button>
               </div>
             </div>
             ${mode === "ocr" ? `
-              <svg viewBox="0 0 440 84" class="w-full h-auto">
-                <rect x="4" y="10" width="84" height="38" rx="7" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)"/>
-                <text x="46" y="27" text-anchor="middle" fill="#fff" font-size="8.5" font-family="Inter" font-weight="600">TG / Web Photo</text>
-                <text x="46" y="39" text-anchor="middle" fill="#9CA3AF" font-size="7" font-family="Inter">Tilted / Raw</text>
-                <line x1="88" y1="29" x2="114" y2="29" stroke="#D4AF37" stroke-width="1.4" class="flow-line"/>
-                <rect x="114" y="10" width="102" height="38" rx="7" fill="rgba(212,175,55,0.09)" stroke="#D4AF37"/>
-                <text x="165" y="27" text-anchor="middle" fill="#D4AF37" font-size="8.5" font-family="Inter" font-weight="700">Auto-Rotate OCR</text>
-                <text x="165" y="39" text-anchor="middle" fill="#E5E7EB" font-size="7" font-family="Inter">Math + Dedup Check</text>
-                <line x1="216" y1="29" x2="244" y2="29" stroke="#10B981" stroke-width="1.4" class="flow-line"/>
-                <rect x="244" y="10" width="190" height="38" rx="7" fill="rgba(16,185,129,0.12)" stroke="#10B981"/>
-                <text x="339" y="27" text-anchor="middle" fill="#fff" font-size="8.5" font-family="Inter" font-weight="600">Clean Google Sheets + Drive</text>
-                <text x="339" y="39" text-anchor="middle" fill="#10B981" font-size="7.5" font-family="Inter">~2,000+ Docs Automated (3s/doc)</text>
-                <path d="M 165 48 L 165 72 L 46 72 L 46 48" fill="none" stroke="#F59E0B" stroke-width="1.2" class="flow-loop"/>
-                <text x="106" y="68" text-anchor="middle" fill="#FCD34D" font-size="7" font-family="Inter">↺ Blurry? Ask Resend</text>
+              <svg viewBox="0 0 440 80" class="w-full h-auto">
+                <rect x="4" y="8" width="84" height="36" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)"/>
+                <text x="46" y="25" text-anchor="middle" fill="#fff" font-size="8.5" font-family="Gilroy" font-weight="600">TG / Web Photo</text>
+                <text x="46" y="36" text-anchor="middle" fill="#9CA3AF" font-size="7" font-family="Gilroy">Tilted / Raw</text>
+                <line x1="88" y1="26" x2="114" y2="26" stroke="#D4AF37" stroke-width="1.4" class="flow-line"/>
+                <rect x="114" y="8" width="102" height="36" rx="8" fill="rgba(212,175,55,0.09)" stroke="#D4AF37"/>
+                <text x="165" y="25" text-anchor="middle" fill="#D4AF37" font-size="8.5" font-family="Gilroy" font-weight="700">Auto-Rotate OCR</text>
+                <text x="165" y="36" text-anchor="middle" fill="#E5E7EB" font-size="7" font-family="Gilroy">Math + Dedup</text>
+                <line x1="216" y1="26" x2="244" y2="26" stroke="#10B981" stroke-width="1.4" class="flow-line"/>
+                <rect x="244" y="8" width="190" height="36" rx="8" fill="rgba(16,185,129,0.12)" stroke="#10B981"/>
+                <text x="339" y="25" text-anchor="middle" fill="#fff" font-size="8.5" font-family="Gilroy" font-weight="600">Clean Google Sheets + Drive</text>
+                <text x="339" y="36" text-anchor="middle" fill="#10B981" font-size="7.5" font-family="Gilroy">~2,000+ Docs Automated (3s)</text>
+                <path d="M 165 44 L 165 68 L 46 68 L 46 44" fill="none" stroke="#F59E0B" stroke-width="1.2" class="flow-loop"/>
+                <text x="106" y="64" text-anchor="middle" fill="#FCD34D" font-size="7" font-family="Gilroy">↺ Blurry? Ask Resend</text>
               </svg>
             ` : `
-              <svg viewBox="0 0 440 84" class="w-full h-auto">
-                <rect x="4" y="12" width="102" height="58" rx="7" fill="rgba(66,133,244,0.1)" stroke="rgba(66,133,244,0.45)"/>
-                <text x="55" y="34" text-anchor="middle" fill="#fff" font-size="8.5" font-family="Inter" font-weight="600">Google Reviews</text>
-                <text x="55" y="48" text-anchor="middle" fill="#93C5FD" font-size="7.5" font-family="Inter">+ App Feedback</text>
-                <line x1="106" y1="41" x2="142" y2="41" stroke="#D4AF37" stroke-width="1.4" class="flow-line"/>
-                <rect x="142" y="12" width="104" height="58" rx="7" fill="rgba(212,175,55,0.09)" stroke="#D4AF37"/>
-                <text x="194" y="34" text-anchor="middle" fill="#D4AF37" font-size="8.5" font-family="Inter" font-weight="700">AI Triage Router</text>
-                <text x="194" y="48" text-anchor="middle" fill="#E5E7EB" font-size="7" font-family="Inter">Urgency & Draft</text>
-                <path d="M 246 30 C 266 30, 266 20, 286 20" fill="none" stroke="#EF4444" stroke-width="1.4" class="flow-line"/>
-                <path d="M 246 52 C 266 52, 266 62, 286 62" fill="none" stroke="#10B981" stroke-width="1.4" class="flow-line"/>
-                <rect x="286" y="6" width="150" height="28" rx="6" fill="rgba(239,68,68,0.12)" stroke="rgba(239,68,68,0.5)"/>
-                <text x="361" y="23" text-anchor="middle" fill="#FCA5A5" font-size="8" font-family="Inter" font-weight="600">⚡ Urgent → Manager TG</text>
-                <rect x="286" y="48" width="150" height="28" rx="6" fill="rgba(16,185,129,0.12)" stroke="#10B981"/>
-                <text x="361" y="65" text-anchor="middle" fill="#6EE7B7" font-size="8" font-family="Inter" font-weight="600">✓ Positive → Log & Thank</text>
+              <svg viewBox="0 0 440 80" class="w-full h-auto">
+                <rect x="4" y="10" width="102" height="58" rx="8" fill="rgba(66,133,244,0.1)" stroke="rgba(66,133,244,0.45)"/>
+                <text x="55" y="32" text-anchor="middle" fill="#fff" font-size="8.5" font-family="Gilroy" font-weight="600">Google Reviews</text>
+                <text x="55" y="46" text-anchor="middle" fill="#93C5FD" font-size="7.5" font-family="Gilroy">+ App Feedback</text>
+                <line x1="106" y1="39" x2="142" y2="39" stroke="#D4AF37" stroke-width="1.4" class="flow-line"/>
+                <rect x="142" y="10" width="104" height="58" rx="8" fill="rgba(212,175,55,0.09)" stroke="#D4AF37"/>
+                <text x="194" y="32" text-anchor="middle" fill="#D4AF37" font-size="8.5" font-family="Gilroy" font-weight="700">AI Triage Router</text>
+                <text x="194" y="46" text-anchor="middle" fill="#E5E7EB" font-size="7" font-family="Gilroy">Urgency & Draft</text>
+                <path d="M 246 28 C 266 28, 266 18, 286 18" fill="none" stroke="#EF4444" stroke-width="1.4" class="flow-line"/>
+                <path d="M 246 50 C 266 50, 266 60, 286 60" fill="none" stroke="#10B981" stroke-width="1.4" class="flow-line"/>
+                <rect x="286" y="4" width="150" height="28" rx="7" fill="rgba(239,68,68,0.12)" stroke="rgba(239,68,68,0.5)"/>
+                <text x="361" y="21" text-anchor="middle" fill="#FCA5A5" font-size="8" font-family="Gilroy" font-weight="600">⚡ Urgent → Manager TG</text>
+                <rect x="286" y="46" width="150" height="28" rx="7" fill="rgba(16,185,129,0.12)" stroke="#10B981"/>
+                <text x="361" y="63" text-anchor="middle" fill="#6EE7B7" font-size="8" font-family="Gilroy" font-weight="600">✓ Positive → Log & Thank</text>
               </svg>
             `}
           </div>
         `;
       },
-
-      // 7. Offline Billboard QR, Field Asset Map & Multi-Channel Ad ROI
       "qr-field-attribution": () => {
         const pins = [
           { name: "City Totem #04", scans: "1,840", cpl: "$4.20", route: "iOS / TR → Landing A" },
@@ -919,70 +1023,56 @@
         ];
         const active = pins[simState.qrPin];
         return `
-          <div dir="ltr" class="mt-3 p-3.5 rounded-xl bg-obsidian/85 border border-white/[0.06] font-latin">
-            <div class="flex items-center justify-between mb-2.5">
-              <span class="text-[10px] uppercase tracking-wider text-gray-400">Click Physical Ad Pin → Live Attribution</span>
-              <span class="text-[9.5px] text-emeraldAccent">GA4 + CAPI + CRM</span>
-            </div>
+          <div dir="ltr" class="mt-3 p-3.5 rounded-2xl bg-obsidian/85 border border-white/[0.06] font-latin">
+            <div class="flex items-center justify-between mb-2.5"><span class="text-[10px] uppercase tracking-wider text-gray-400">Click Physical Ad Pin</span><span class="text-[9.5px] text-emeraldAccent">GA4 + CAPI + CRM</span></div>
             <div class="grid grid-cols-12 gap-2.5 items-center">
               <div class="col-span-6 space-y-1">
-                ${pins.map((p, idx) => `
-                  <button onclick="event.stopPropagation(); selectQrPin(${idx})" class="w-full text-left px-2.5 py-1.5 rounded-lg border text-[10px] flex items-center justify-between transition-all ${idx === simState.qrPin ? 'bg-gold/15 border-gold text-white' : 'bg-white/[0.02] border-white/[0.07] text-gray-400 hover:text-white'}">
-                    <span>📍 ${p.name}</span>
-                    <span class="text-[9px] text-emeraldAccent">${p.scans}</span>
-                  </button>
-                `).join("")}
+                ${pins.map((p, idx) => `<button onclick="event.stopPropagation(); selectQrPin(${idx})" class="w-full text-left px-2.5 py-1.5 rounded-lg border text-[10px] flex items-center justify-between transition-all ${idx === simState.qrPin ? 'bg-gold/15 border-gold text-white' : 'bg-white/[0.02] border-white/[0.07] text-gray-400 hover:text-white'}"><span>📍 ${p.name}</span><span class="text-[9px] text-emeraldAccent">${p.scans}</span></button>`).join("")}
               </div>
-              <div class="col-span-6 p-2.5 rounded-lg bg-white/[0.025] border border-white/[0.07] text-[10px] space-y-1">
+              <div class="col-span-6 p-2.5 rounded-xl bg-white/[0.025] border border-white/[0.07] text-[10px] space-y-1">
                 <div class="text-gold font-semibold">${active.name}</div>
                 <div class="text-[9px] text-gray-300">Route: ${active.route}</div>
-                <div class="flex justify-between pt-1 border-t border-white/[0.06]">
-                  <span class="text-gray-400">Live CPL:</span>
-                  <span class="text-emeraldAccent font-bold">${active.cpl}</span>
-                </div>
-                <div class="text-[8.5px] text-gray-500">10:1 Print Size · A/B Split</div>
+                <div class="flex justify-between pt-1 border-t border-white/[0.06]"><span class="text-gray-400">Live CPL:</span><span class="text-emeraldAccent font-bold">${active.cpl}</span></div>
               </div>
             </div>
           </div>
         `;
       },
-
-      // 8. IG Viral Radar + 25+ Self-Hosted Docker Cloud & R2 Backups
       "ig-cloud-ops": () => {
         const mode = simState.cloudMode;
         return `
-          <div dir="ltr" class="mt-3 p-3.5 rounded-xl bg-obsidian/85 border border-white/[0.06] font-latin">
+          <div dir="ltr" class="mt-3 p-3.5 rounded-2xl bg-obsidian/85 border border-white/[0.06] font-latin">
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <span class="text-[10px] uppercase tracking-wider text-gray-400">Explore Operations Layer</span>
               <div class="flex gap-1.5">
-                <button onclick="event.stopPropagation(); setCloudMode('ig')" class="sim-btn px-2 py-0.5 rounded text-[9.5px] border ${mode==='ig'?'bg-pink-500/20 border-pink-400 text-pink-300':'border-white/10 text-gray-400'}">IG Viral Radar</button>
-                <button onclick="event.stopPropagation(); setCloudMode('docker')" class="sim-btn px-2 py-0.5 rounded text-[9.5px] border ${mode==='docker'?'bg-blue-500/20 border-blue-400 text-blue-300':'border-white/10 text-gray-400'}">25+ Docker & R2</button>
+                <button onclick="event.stopPropagation(); setCloudMode('ig')" class="px-2.5 py-0.5 rounded-full text-[9.5px] border ${mode==='ig'?'bg-pink-500/20 border-pink-400 text-pink-300':'border-white/10 text-gray-400'}">IG Radar</button>
+                <button onclick="event.stopPropagation(); setCloudMode('docker')" class="px-2.5 py-0.5 rounded-full text-[9.5px] border ${mode==='docker'?'bg-blue-500/20 border-blue-400 text-blue-300':'border-white/10 text-gray-400'}">25+ Docker & R2</button>
               </div>
             </div>
             ${mode === "ig" ? `
-              <svg viewBox="0 0 440 84" class="w-full h-auto">
-                <rect x="4" y="6" width="205" height="72" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)"/>
-                <line x1="14" y1="54" x2="198" y2="54" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3"/>
-                <path d="M 14 58 C 44 56, 72 52, 102 53 C 122 54, 134 44, 148 20 C 156 10, 168 32, 198 40" fill="none" stroke="#E4405F" stroke-width="2.2"/>
-                <circle cx="150" cy="18" r="4" fill="#D4AF37"/>
-                <text x="16" y="20" fill="#E4405F" font-size="7.5" font-family="Inter" font-weight="700">COMPETITOR SPIKE ▲</text>
-                <line x1="154" y1="18" x2="236" y2="24" stroke="#D4AF37" stroke-width="1.4" class="flow-line"/>
-                <rect x="236" y="8" width="200" height="30" rx="6" fill="rgba(212,175,55,0.1)" stroke="rgba(212,175,55,0.45)"/>
-                <text x="336" y="26" text-anchor="middle" fill="#fff" font-size="8" font-family="Inter" font-weight="600">AI Hook Breakdown → Telegram</text>
-                <rect x="236" y="46" width="200" height="30" rx="6" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.4)"/>
-                <text x="336" y="64" text-anchor="middle" fill="#6EE7B7" font-size="8" font-family="Inter" font-weight="600">🛡 Comment Spam Auto-Hidden</text>
+              <svg viewBox="0 0 440 80" class="w-full h-auto">
+                <rect x="4" y="4" width="205" height="72" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)"/>
+                <line x1="14" y1="52" x2="198" y2="52" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3"/>
+                <path d="M 14 56 C 44 54, 72 50, 102 51 C 122 52, 134 42, 148 18 C 156 8, 168 30, 198 38" fill="none" stroke="#E4405F" stroke-width="2.2"/>
+                <circle cx="150" cy="16" r="4" fill="#D4AF37"/>
+                <text x="16" y="18" fill="#E4405F" font-size="7.5" font-family="Gilroy" font-weight="700">COMPETITOR SPIKE ▲</text>
+                <line x1="154" y1="16" x2="236" y2="22" stroke="#D4AF37" stroke-width="1.4" class="flow-line"/>
+                <rect x="236" y="6" width="200" height="30" rx="7" fill="rgba(212,175,55,0.1)" stroke="rgba(212,175,55,0.45)"/>
+                <text x="336" y="24" text-anchor="middle" fill="#fff" font-size="8" font-family="Gilroy" font-weight="600">AI Viral Alert → Telegram</text>
+                <rect x="236" y="44" width="200" height="30" rx="7" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.4)"/>
+                <text x="336" y="62" text-anchor="middle" fill="#6EE7B7" font-size="8" font-family="Gilroy" font-weight="600">🛡 Comment Spam Auto-Hidden</text>
               </svg>
             ` : `
-              <svg viewBox="0 0 440 84" class="w-full h-auto">
-                <rect x="4" y="6" width="110" height="42" rx="7" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)"/>
-                <text x="59" y="24" text-anchor="middle" fill="#fff" font-size="8.5" font-family="Inter" font-weight="600">Traefik + MikroTik</text>
-                <text x="59" y="37" text-anchor="middle" fill="#10B981" font-size="7" font-family="Inter">SSL & Firewall</text>
-                <line x1="114" y1="27" x2="146" y2="27" stroke="#D4AF37" stroke-width="1.4" class="flow-line"/>
-                <rect x="146" y="6" width="290" height="42" rx="7" fill="rgba(36,150,237,0.09)" stroke="rgba(36,150,237,0.45)"/>
-                <text x="291" y="24" text-anchor="middle" fill="#60A5FA" font-size="8.5" font-family="Inter" font-weight="700">25+ Isolated Docker Containers (Coolify)</text>
-                <text x="291" y="37" text-anchor="middle" fill="#E5E7EB" font-size="7.2" font-family="Inter">Separate Bridges · Postgres · n8n · Uptime Kuma 24/7</text>
-                <rect x="4" y="56" width="432" height="22" rx="5" fill="rgba(243,128,32,0.1)" stroke="rgba(243,128,32,0.45)"/>
-                <text x="220" y="70" text-anchor="middle" fill="#FDBA74" font-size="7.8" font-family="Inter" font-weight="600">🔒 00:00 Zero-Knowledge Encrypted Backup → Cloudflare R2 + TG Health Report</text>
+              <svg viewBox="0 0 440 80" class="w-full h-auto">
+                <rect x="4" y="4" width="110" height="42" rx="7" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)"/>
+                <text x="59" y="22" text-anchor="middle" fill="#fff" font-size="8.5" font-family="Gilroy" font-weight="600">Traefik + MikroTik</text>
+                <text x="59" y="35" text-anchor="middle" fill="#10B981" font-size="7" font-family="Gilroy">SSL & Firewall</text>
+                <line x1="114" y1="25" x2="146" y2="25" stroke="#D4AF37" stroke-width="1.4" class="flow-line"/>
+                <rect x="146" y="4" width="290" height="42" rx="7" fill="rgba(36,150,237,0.09)" stroke="rgba(36,150,237,0.45)"/>
+                <text x="291" y="22" text-anchor="middle" fill="#60A5FA" font-size="8.5" font-family="Gilroy" font-weight="700">25+ Isolated Docker Containers (Coolify)</text>
+                <text x="291" y="35" text-anchor="middle" fill="#E5E7EB" font-size="7.2" font-family="Gilroy">Separate Bridges · Postgres · n8n · Uptime Kuma</text>
+                <rect x="4" y="54" width="432" height="22" rx="6" fill="rgba(243,128,32,0.1)" stroke="rgba(243,128,32,0.45)"/>
+                <text x="220" y="68" text-anchor="middle" fill="#FDBA74" font-size="7.8" font-family="Gilroy" font-weight="600">🔒 00:00 Zero-Knowledge Encrypted Backup → Cloudflare R2 + TG Alert</text>
               </svg>
             `}
           </div>
@@ -992,7 +1082,7 @@
 
     const CAPABILITY_CATEGORIES = [
       { id: "all", fa: "همه ۸ حوزه", en: "All 8 Domains", tr: "Tüm 8 Alan" },
-      { id: "enterprise", fa: "سازمانی و ساختمانی", en: "HR & Construction", tr: "İK & Şantiye" },
+      { id: "enterprise", fa: "ساختمان و HRIS", en: "Construction & HR", tr: "Şantiye & İK" },
       { id: "hospitality", fa: "کافه، POS و مانیتورینگ", en: "Hospitality & Walls", tr: "Kafe, POS & İzleme" },
       { id: "ai", fa: "هوش مصنوعی و ربات", en: "AI & Bots", tr: "Yapay Zeka & Bot" },
       { id: "infra", fa: "API، تبلیغات و ابر", en: "API, Ads & Cloud", tr: "API, Reklam & Bulut" }
@@ -1000,220 +1090,76 @@
 
     const CAPABILITIES = [
       {
-        id: "construction-tracker",
-        category: "enterprise",
-        icon: "building-2",
-        badge: { fa: "ساختمان و عمرانی", en: "Construction Tech", tr: "Şantiye Takip" },
-        title: {
-          fa: "سامانه بصری پیشرفت پروژه ساختمانی (نمای مقطعی)",
-          en: "Visual Construction Cross-Section & Defect Tracker",
-          tr: "Görsel Bina Kesitli Şantiye & Eksik Takip Sistemi"
-        },
-        tags: ["Building Cross-Section", "8 Trades", "Punch-List", "Daily Snapshots"],
-        problem: {
-          fa: "پیگیری پیشرفت ۸ ردیف کاری (برق، لوله‌کشی، نما و...) در چند بلوک و ده‌ها واحد با فایل اکسل باعث خطا و تاخیر می‌شد.",
-          en: "Tracking 8 construction trades and punch-list defects across multi-block buildings in spreadsheets caused blind spots.",
-          tr: "Çok bloklu şantiyelerde 8 imalat kalemini ve daire eksiklerini Excel'de takip etmek şeffaflık kaybına yol açıyordu."
-        },
-        solution: {
-          fa: "ساخت نمای مقطعی تعاملی تمام‌صفحه (از پشت‌بام تا طبقه همکف و باغ) روی موبایل و دسکتاپ با گزارش خودکار روزانه برای مالک پروژه.",
-          en: "Engineered a zero-scroll interactive building cross-section (roof to garden) with trade filters, defect tracking, and daily owner snapshots.",
-          tr: "Çatıdan bahçe katına tüm binayı tek ekranda gösteren interaktif kesit, 8 imalat filtresi, eksik listesi ve otomatik günlük rapor kuruldu."
-        },
-        impact: {
-          fa: "کنترل دقیق درصد پیشرفت هر واحد در یک نگاه روی گوشی مدیران و مهندسان.",
-          en: "Instant unit-level visibility for executives and site engineers from any phone.",
-          tr: "Yönetici ve saha mühendisleri için telefondan anlık daire bazlı %100 kontrol."
-        }
+        id: "construction-tracker", category: "enterprise", icon: "building-2", screenIndex: 0,
+        badge: { fa: "۳D · CAD · مقطع", en: "3D & CAD Site", tr: "3D & Şantiye" },
+        title: { fa: "سامانه ۳D، پلان CAD و مقطع پیشرفت پروژه ساختمانی", en: "3D Site Model, CAD Plan & Building Cross-Section", tr: "3D Model, CAD Plan & Bina Kesit Şantiye Takibi" },
+        tags: ["3D Model", "2D CAD", "8 Trades", "Defects"],
+        problem: { fa: "پیگیری پیشرفت ۸ ردیف کاری در ۱۰ بلوک و صدها واحد با اکسل باعث خطا و تاخیر می‌شد.", en: "Tracking 8 construction trades and defects across 10 blocks in spreadsheets caused blind spots.", tr: "10 blokluk şantiyede 8 imalat ve eksikleri Excel'de izlemek şeffaflık kaybı yaratıyordu." },
+        solution: { fa: "تلفیق مدل سه‌بعدی تعاملی، پلان CAD دو‌بعدی و نمای مقطعی بدون اسکرول هر بلوک با گزارش خودکار روزانه.", en: "Built a unified 3D model, interactive 2D CAD plan, and floor-by-floor cross-section with daily snapshots.", tr: "3D maket, 2D CAD vaziyet planı ve kat kesitini günlük otomatik raporlarla birleştiren sistem kuruldu." },
+        impact: { fa: "کنترل لحظه‌ای درصد پیشرفت هر واحد روی موبایل مدیران و مهندسان.", en: "Instant unit-level visibility from any executive phone.", tr: "Yönetici ve saha mühendisleri için anlık daire bazlı %100 kontrol." }
       },
       {
-        id: "hris-portal",
-        category: "enterprise",
-        icon: "users",
-        badge: { fa: "منابع انسانی و SOP", en: "Enterprise HRIS", tr: "Kurumsal İK" },
-        title: {
-          fa: "پورتال جامع منابع انسانی، تاییدیه ۳ مرحله‌ای و اموال",
-          en: "Enterprise HRIS, 3-Tier Approvals & Asset Portal",
-          tr: "Kurumsal İK, 3 Kademeli Onay & Zimmet Portalı"
-        },
-        tags: ["3-Tier Approvals", "Asset/Zimmet", "Routine SOP", "TR / EN / RU"],
-        problem: {
-          fa: "فرآیند مرخصی، اضافه‌کاری، تحویل تجهیزات به کارمندان و کارهای روتین تیم‌ها به‌صورت کاغذی یا در پیام‌رسان‌ها گم می‌شد.",
-          en: "Leave requests, equipment handovers, attendance, and routine SOP tasks were lost in paper forms and chat groups.",
-          tr: "İzin, mesai, personel zimmetleri ve rutin iş (SOP) onayları kağıt formlarda ve mesaj gruplarında kayboluyordu."
-        },
-        solution: {
-          fa: "توسعه پورتال چندزبانه منابع انسانی با تاییدیه سلسله‌مراتبی، امضای دیجیتال اموال، انبار، تابلوی کارهای روتین و دسترسی‌های دقیق.",
-          en: "Built a multilingual HRIS portal combining multi-tier approvals, digital asset handovers, warehouse logs, SOP routines, and RBAC audit trails.",
-          tr: "Çok kademeli onay, dijital zimmet/demirbaş, depo, rutin işler (SOP) ve denetim kayıtlarını birleştiren çok dilli portal geliştirildi."
-        },
-        impact: {
-          fa: "یکپارچه‌سازی عملیات روزانه ۵۰+ پرسنل با شفافیت کامل و صفر هزینه اشتراک ماهانه.",
-          en: "Centralized daily HR and asset operations for 50+ staff with zero per-seat SaaS fees.",
-          tr: "50+ personelin tüm İK ve zimmet süreçleri kullanıcı başı abonelik maliyeti olmadan tek platforma alındı."
-        }
+        id: "hris-portal", category: "enterprise", icon: "users", screenIndex: 6,
+        badge: { fa: "منابع انسانی و ۲FA", en: "HRIS & 4-Ch 2FA", tr: "İK & 4 Kanal 2FA" },
+        title: { fa: "پورتال منابع انسانی، ماتریس اعلان و ورود ۴ کاناله 2FA", en: "Enterprise HRIS, Routing Matrix & 4-Channel 2FA", tr: "Kurumsal İK, Bildirim Matrisi & 4 Kanallı 2FA" },
+        tags: ["4-Channel 2FA", "Routing Matrix", "SOP & Meetings", "TR / EN / RU"],
+        problem: { fa: "جلسات، تاییدیه‌های پرسنلی، اموال و اطلاع‌رسانی تیم‌ها در پیام‌رسان‌ها و اکسل گم می‌شد.", en: "Meetings, leave approvals, assets, and announcements were lost across chats and spreadsheets.", tr: "Toplantı kararları, onaylar, zimmetler ve duyurular mesaj gruplarında kayboluyordu." },
+        solution: { fa: "توسعه پورتال یکپارچه با ورود 2FA هم‌زمان (WA/TG/SMS/Mail)، ماتریس ۹ ماژوله اعلان و استودیوی ارسال گروهی.", en: "Built an all-in-one HRIS with simultaneous 4-channel 2FA, 9-module routing matrix, and omni-channel broadcasts.", tr: "4 kanallı 2FA giriş, 9 modüllü bildirim yönlendirme matrisi ve omni-channel duyuru stüdyosu geliştirildi." },
+        impact: { fa: "یکپارچه‌سازی عملیات روزانه ۵۰+ پرسنل بدون هزینه اشتراک ماهانه.", en: "Centralized 50+ staff operations with zero per-seat SaaS fees.", tr: "50+ personelin tüm süreçleri abonelik maliyeti olmadan tek platformda." }
       },
       {
-        id: "hospitality-loyalty",
-        category: "hospitality",
-        icon: "coffee",
+        id: "hospitality-loyalty", category: "hospitality", icon: "coffee", screenIndex: 7,
         badge: { fa: "کافه · Wallet · POS", en: "Hospitality & POS", tr: "Kafe & Sadakat" },
-        title: {
-          fa: "پنل مدیریت کافه متصل به باشگاه مشتریان ضدتقلب و POS",
-          en: "Cafe Admin Hub Connected to 30s Wallet Loyalty & POS",
-          tr: "Kafe Yönetim Paneli & Bağlı Kopyalanamaz POS Sadakat"
-        },
+        title: { fa: "پنل مدیریت کافه متصل به باشگاه مشتریان ۳۰ ثانیه و POS", en: "Cafe Admin Hub Connected to 30s Wallet Loyalty & POS", tr: "Kafe Yönetim Paneli & Bağlı 30sn POS Sadakat" },
         tags: ["30s TOTP QR", "Apple/Samsung Wallet", "GPS Geofence", "POS Sync"],
-        problem: {
-          fa: "کدهای تخفیف ثابت با اسکرین‌شات سوءاستفاده می‌شدند و سیستم وفاداری هیچ ارتباطی با صندوق فروش (POS) نداشت.",
-          en: "Static discounts were abused via screenshots and loyalty cards had zero connection to the cafe POS register.",
-          tr: "Sabit indirimler ekran görüntüsüyle kopyalanıyor, sadakat kartları kasa (POS) ve yönetim paneliyle konuşmuyordu."
-        },
-        solution: {
-          fa: "طراحی اکوسیستم دوگانه: استودیوی مدیریت کافه + کارت موبایل Apple/Samsung Wallet با QR کد ۳۰ ثانیه‌ای قفل‌شده روی دستگاه، Geofencing و اتصال به POS.",
-          en: "Connected a central cafe admin & design studio to an invite-only 30s TOTP Wallet pass with device lock, GPS geofencing, and live POS checkout sync.",
-          tr: "Merkezi kafe admin stüdyosu ile cihaz kilitli 30sn TOTP Wallet kartı, GPS bildirimi ve doğrudan POS kasa doğrulaması birbirine bağlandı."
-        },
-        impact: {
-          fa: "حذف کامل تقلب در تخفیف‌ها و ثبت دقیق رفتار خرید مشتریان وفادار همراه با گزارش Z.",
-          en: "Eliminated screenshot abuse completely while generating real POS-backed loyalty analytics.",
-          tr: "Ekran görüntüsü suiistimali sıfırlandı ve kasa verisiyle tam uyumlu Z-raporu/analitik elde edildi."
-        }
+        problem: { fa: "کدهای تخفیف ثابت با اسکرین‌شات سوءاستفاده می‌شدند و سیستم وفاداری به صندوق فروش متصل نبود.", en: "Static discounts were abused via screenshots and had zero POS integration.", tr: "Sabit indirimler ekran görüntüsüyle paylaşılıyor, kasayla entegre çalışmıyordu." },
+        solution: { fa: "اکوسیستم دوگانه: پنل مدیریت و تحلیل رضایت ۴.۸★ + کارت موبایل ۳۰ ثانیه‌ای قفل‌شده روی دستگاه متصل به POS.", en: "Connected cafe admin & 4.8★ satisfaction analytics to device-locked 30s TOTP Wallet cards synced with POS.", tr: "Kafe admin ve 4.8★ memnuniyet analizi, cihaz kilitli 30sn TOTP cüzdan kartları ve POS ile bağlandı." },
+        impact: { fa: "حذف کامل تقلب اسکرین‌شات و تحلیل دقیق مشتریان وفادار.", en: "Zero screenshot fraud and real POS-backed loyalty analytics.", tr: "Ekran görüntüsü suiistimali sıfırlandı ve gerçek kasa analitiği sağlandı." }
       },
       {
-        id: "executive-wall",
-        category: "hospitality",
-        icon: "monitor",
+        id: "executive-wall", category: "hospitality", icon: "monitor", screenIndex: 3,
         badge: { fa: "دیوار زنده ۱۶:۹", en: "Live Command Wall", tr: "Canlı İzleme Duvarı" },
-        title: {
-          fa: "دیوار مانیتورینگ زنده مدیریتی و خوش‌آمدگویی VIP",
-          en: "Live 16:9 Executive Command Wall & VIP Welcome",
-          tr: "Canlı 16:9 Yönetici Komuta Duvarı & VIP Karşılama"
-        },
-        tags: ["Zero-Scroll 16:9", "Realtime Stream", "VIP Overlay", "Telemetry"],
-        problem: {
-          fa: "داده‌های ترافیک، لیدهای فروش، وضعیت تیم و تعاملات اجتماعی در ۵ داشبورد مجزا پراکنده بودند.",
-          en: "Traffic, sales leads, HR/patrol health, and social pulse lived in five separate tools.",
-          tr: "Trafik, sıcak satış talepleri, ekip durumu ve sosyal medya akışı 5 farklı ekranda dağınıktı."
-        },
-        solution: {
-          fa: "طراحی نمایشگر زنده بدون اسکرول با ۴ ستون هم‌زمان (ترافیک، لید، عملیات، اجتماعی)، نرخ ارز و دمای لحظه‌ای + اعلان تمام‌صفحه مهمانان VIP.",
-          en: "Built a zero-scroll 4-column executive display streaming live web traffic, CRM leads, team status, FX/weather, and instant VIP welcome overlays.",
-          tr: "Trafik, CRM talepleri, ekip durumu, döviz/hava durumu ve anlık VIP karşılama ekranını tek 16:9 duvarda birleştiren canlı sistem kuruldu."
-        },
-        impact: {
-          fa: "تصمیم‌گیری سریع‌تر مدیریت با دید ۳۶۰ درجه و تجربه مدرن برای مهمانان VIP.",
-          en: "Single-glance 360° executive visibility plus a memorable live welcome for VIP guests.",
-          tr: "Yönetim için tek bakışta 360° canlı görünürlük ve VIP misafirler için etkileyici karşılama deneyimi."
-        }
+        title: { fa: "دیوار فرماندهی زنده، رادار لیدها و تله‌متری ۸ شهر", en: "16:9 Command Wall, Lead Radar & 8-City Telemetry", tr: "16:9 Komuta Duvarı, Lead Radarı & 8 Şehir Telemetri" },
+        tags: ["16:9 Command Wall", "Lead Radar Map", "Solar Telemetry", "VIP Overlay"],
+        problem: { fa: "داده‌های ترافیک WAF، لیدهای فروش بین‌المللی، سلامت سرور و وضعیت تیم در ابزارهای جداگانه پراکنده بودند.", en: "WAF traffic, international leads, server health, and team ops lived in separate tools.", tr: "WAF trafiği, uluslararası talepler, sunucu sağlığı ve ekip durumu dağınık ekranlardaydı." },
+        solution: { fa: "نمایشگر زنده بدون اسکرول با نقشه تاکتیکی لیدهای اروپا/اوراسیا، تله‌متری ۸ شهر و اعلان تمام‌صفحه مهمانان VIP.", en: "Zero-scroll command wall featuring Eurasia/Europe lead radar, 8-city solar telemetry, and VIP welcome overlays.", tr: "Avrasya/Avrupa lead radarı, 8 şehir güneş telemetrisi ve VIP karşılama ekranını birleştiren canlı duvar." },
+        impact: { fa: "دید ۳۶۰ درجه لحظه‌ای برای مدیریت و نظارت ۲۰/۲۰ سایت‌ها.", en: "Single-glance 360° clarity and 20/20 live platform monitoring.", tr: "Tek bakışta 360° yönetim görünürlüğü ve 20/20 canlı platform takibi." }
       },
       {
-        id: "wa-otp-gateway",
-        category: "infra",
-        icon: "shield-check",
+        id: "wa-otp-gateway", category: "infra", icon: "shield-check", screenIndex: 8,
         badge: { fa: "امنیت API · Zero-Trust", en: "API Security", tr: "Zero-Trust API" },
-        title: {
-          fa: "درگاه چندمستاجره ارسال کد تایید واتس‌اپ (WA-OTP)",
-          en: "Zero-Trust Multi-Tenant WhatsApp OTP Gateway",
-          tr: "Çok Kiracılı Zero-Trust WhatsApp OTP Gateway"
-        },
+        title: { fa: "درگاه چندمستاجره ارسال کد تایید واتس‌اپ (WA-OTP)", en: "Zero-Trust Multi-Tenant WhatsApp OTP Gateway", tr: "Çok Kiracılı Zero-Trust WhatsApp OTP Gateway" },
         tags: ["Zero-Trust", "Rate Limit 429", "HMAC-SHA256", "KVKK Masked Logs"],
-        problem: {
-          fa: "هزینه سرویس‌های پیامکی OTP بالا بود و استفاده مشترک چند پروژه از یک سرور واتس‌اپ ریسک امنیتی داشت.",
-          en: "Paid SMS OTP costs kept growing, and sharing one WhatsApp server across multiple apps created security risks.",
-          tr: "SMS OTP maliyetleri artıyordu ve birden fazla uygulamanın aynı WhatsApp sunucusunu paylaşması güvenlik riski doğuruyordu."
-        },
-        solution: {
-          fa: "پیاده‌سازی درگاه اختصاصی با ایزوله‌سازی کامل هر کلید API، سهمیه‌بندی اتمیک دیتابیس، سپر ضدحمله 429، لاگ‌های ماسک‌شده و لینک QR امن ۱۵ دقیقه‌ای.",
-          en: "Engineered a Zero-Trust gateway with single-instance API key isolation, atomic quota tracking, 429 brute-force protection, and masked privacy logs.",
-          tr: "Tekil API anahtarı izolasyonu, atomik kota takibi, 429 saldırı kalkanı, maskeli KVKK logları ve 15 dk imzalı QR bağlantısı geliştirildi."
-        },
-        impact: {
-          fa: "حذف قبض‌های ماهانه SMS و ارائه زیرساخت امن تایید هویت برای همه پروژه‌ها.",
-          en: "Replaced recurring SMS bills with an enterprise-grade, multi-app verification service.",
-          tr: "Tekrarlayan SMS faturaları yerine tüm uygulamalara hizmet veren kurumsal doğrulama altyapısı kuruldu."
-        }
+        problem: { fa: "هزینه سرویس‌های پیامکی OTP بالا بود و استفاده مشترک چند پروژه از یک سرور واتس‌اپ ریسک داشت.", en: "Paid SMS OTP costs kept rising and sharing one WhatsApp server lacked isolation.", tr: "SMS OTP maliyetleri artıyordu ve ortak sunucuda güvenlik izolasyonu gerekiyordu." },
+        solution: { fa: "درگاه اختصاصی با ایزوله‌سازی کلید API، سهمیه‌بندی اتمیک دیتابیس، سپر 429 و لاگ‌های ماسک‌شده KVKK.", en: "Zero-Trust gateway with single-instance API keys, atomic quotas, 429 brute-force shield, and masked privacy logs.", tr: "Tekil API anahtarı izolasyonu, atomik kota, 429 saldırı kalkanı ve maskeli KVKK loglama geliştirildi." },
+        impact: { fa: "حذف قبض‌های ماهانه SMS و سرویس تایید هویت امن برای همه پروژه‌ها.", en: "Replaced recurring SMS bills with an enterprise multi-app OTP layer.", tr: "Aylık SMS faturaları sıfırlandı, kurumsal çoklu uygulama doğrulama katmanı kuruldu." }
       },
       {
-        id: "ai-ocr-feedback",
-        category: "ai",
-        icon: "scan-line",
+        id: "ai-ocr-feedback", category: "ai", icon: "scan-line", screenIndex: null,
         badge: { fa: "هوش مصنوعی و تلگرام", en: "AI & Telegram", tr: "AI & Telegram" },
-        title: {
-          fa: "OCR خودکار پاسپورت (~۲,۰۰۰ سند) و نظرات گوگل ← تلگرام",
-          en: "AI Passport OCR (~2,000+ Docs) & Reviews → Telegram",
-          tr: "AI Pasaport OCR (~2.000+ Belge) & Yorumlar → Telegram"
-        },
+        title: { fa: "OCR خودکار پاسپورت (~۲,۰۰۰ سند) و نظرات گوگل ← تلگرام", en: "AI Passport OCR (~2,000+ Docs) & Reviews → Telegram", tr: "AI Pasaport OCR (~2.000+ Belge) & Yorumlar → Telegram" },
         tags: ["Vision OCR", "Auto-Rotate", "Reviews → TG", "RAG Assistant"],
-        problem: {
-          fa: "تایپ دستی هزاران مدرک شناسایی و پیگیری دیرهنگام نظرات منفی گوگل و باگ‌های اپلیکیشن وقت و مشتری را هدر می‌داد.",
-          en: "Manual passport transcription and slow reactions to Google reviews or app bug reports wasted time and hurt trust.",
-          tr: "Binlerce kimliğin elle girilmesi ile Google yorumları ve uygulama geri bildirimlerinin geç fark edilmesi zaman ve müşteri kaybettiriyordu."
-        },
-        solution: {
-          fa: "پایپ‌لاین OCR با چرخش خودکار، راستی‌آزمایی ریاضی و حلقه درخواست مجدد عکس + روتر هوشمند ارسال فوری نظرات و بازخوردها به تلگرام.",
-          en: "Built auto-rotating Vision OCR with math validation & resend loop, plus an AI router piping Google reviews and app feedback straight to Telegram.",
-          tr: "Otomatik döndürmeli ve doğrulamalı OCR hattı ile Google yorumlarını ve app geri bildirimlerini anında Telegram'a yönlendiren AI sistemi kuruldu."
-        },
-        impact: {
-          fa: "پردازش خودکار حدود ۲٬۰۰۰ مدرک در چند ثانیه و پاسخگویی آنی به بازخورد کاربران.",
-          en: "Automated ~2,000+ documents cleanly and cut user feedback triage from days to minutes.",
-          tr: "Yaklaşık 2.000+ belge otomatik işlendi, kullanıcı geri bildirimlerine yanıt süresi dakikalara indi."
-        }
+        problem: { fa: "تایپ دستی هزاران مدرک شناسایی و دیر دیدن نظرات منفی گوگل و باگ‌های اپ زمان و مشتری هدر می‌داد.", en: "Manual passport transcription and slow reactions to reviews/bugs wasted time and trust.", tr: "Elle belge girişi ve geç fark edilen olumsuz yorumlar zaman ve müşteri kaybettiriyordu." },
+        solution: { fa: "پایپ‌لاین OCR با چرخش خودکار، راستی‌آزمایی ریاضی و حلقه درخواست مجدد عکس + روتر فوری نظرات به تلگرام.", en: "Auto-rotating Vision OCR with checksum loop + AI sentiment router piping reviews & feedback to Telegram.", tr: "Otomatik döndürmeli OCR hattı ve yorum/feedbackleri anında Telegram'a yönlendiren AI sistemi kuruldu." },
+        impact: { fa: "پردازش خودکار حدود ۲٬۰۰۰ مدرک در ۳ ثانیه و پاسخگویی آنی.", en: "Automated ~2,000+ documents at 3s each and cut review response to minutes.", tr: "Yaklaşık 2.000+ belge 3 saniyede işlendi, yanıt süresi dakikalara indi." }
       },
       {
-        id: "qr-field-attribution",
-        category: "infra",
-        icon: "map-pin",
+        id: "qr-field-attribution", category: "infra", icon: "map-pin", screenIndex: 4,
         badge: { fa: "تبلیغات و نقشه QR", en: "MarTech & O2O", tr: "Saha QR & ROI" },
-        title: {
-          fa: "پلتفرم QR پویا، نقشه دارایی‌های میدانی و ROI تبلیغات",
-          en: "Dynamic QR Platform, Field GPS Map & Ad Attribution",
-          tr: "Dinamik QR, Saha Varlık Haritası & Reklam ROI"
-        },
+        title: { fa: "پلتفرم QR پویا، نقشه دارایی‌های میدانی و ROI تبلیغات", en: "Dynamic QR Platform, Field GPS Map & Ad Attribution", tr: "Dinamik QR, Saha Varlık Haritası & Reklam ROI" },
         tags: ["Dynamic QR", "GPS Asset Map", "7 Ad Channels", "GA4 + CRM ROI"],
-        problem: {
-          fa: "مشخص نبود کدام بیلبورد، کاتالوگ چاپی یا کمپین تبلیغاتی در ۷ پلتفرم مختلف واقعاً در CRM به فروش تبدیل می‌شود.",
-          en: "It was impossible to prove which physical billboard, catalog page, or ad network actually produced closed CRM deals.",
-          tr: "Hangi saha tabelası, basılı katalog veya reklam kanalının CRM'de gerçek satışa dönüştüğü ölçümlenemiyordu."
-        },
-        solution: {
-          fa: "ساخت کوتاه‌کننده لینک و QR پویا با مسیریابی بر اساس زبان/دستگاه، نقشه GPS تابلوها، محاسبه‌گر ابعاد چاپ و اتصال مستقیم به GA4 و CRM.",
-          en: "Built a multi-domain dynamic QR engine with OS/language routing, GPS field-asset map, print-size QA calculator, and closed-loop CRM ROI tracking.",
-          tr: "Dil/cihaz yönlendirmeli dinamik QR motoru, GPS saha haritası, baskı mesafe hesaplayıcı ve doğrudan GA4 + CRM ROI bağlantısı geliştirildi."
-        },
-        impact: {
-          fa: "شفافیت کامل در محاسبه هزینه به ازای هر سرنخ (CPL) برای تبلیغات آنلاین و محیطی.",
-          en: "Clear Cost-Per-Lead (CPL) across both physical placements and 7 digital ad channels.",
-          tr: "Hem fiziksel saha reklamları hem de 7 dijital kanal için net müşteri başı maliyet (CPL) görünürlüğü."
-        }
+        problem: { fa: "مشخص نبود کدام بیلبورد، کاتالوگ یا کمپین در ۷ پلتفرم مختلف واقعاً در CRM به فروش تبدیل می‌شود.", en: "Impossible to prove which physical billboard or ad channel closed real CRM deals.", tr: "Hangi saha tabelasının veya reklam kanalının CRM'de satış getirdiği ölçümlenemiyordu." },
+        solution: { fa: "کوتاه‌کننده لینک و QR پویا با مسیریابی زبان/دستگاه، نقشه GPS تابلوها و اتصال مستقیم به GA4 و CRM.", en: "Multi-domain dynamic QR engine with OS/language routing, GPS asset map, and closed-loop CRM ROI.", tr: "Dil/cihaz yönlendirmeli dinamik QR, GPS saha haritası ve kapalı döngü GA4 + CRM ROI bağlantısı." },
+        impact: { fa: "محاسبه دقیق هزینه هر سرنخ (CPL) برای تبلیغات آنلاین و محیطی.", en: "Clear Cost-Per-Lead (CPL) across physical placements and 7 digital channels.", tr: "Hem saha hem 7 dijital kanal için net müşteri başı maliyet (CPL) görünürlüğü." }
       },
       {
-        id: "ig-cloud-ops",
-        category: "ai",
-        icon: "server",
+        id: "ig-cloud-ops", category: "ai", icon: "server", screenIndex: 7,
         badge: { fa: "IG رادار · ابر ۲۵+", en: "IG & 25+ Cloud", tr: "IG & 25+ Bulut" },
-        title: {
-          fa: "رادار رشد اینستاگرام و زیرساخت ۲۵+ کانتینر با بکاپ R2",
-          en: "Instagram Viral Radar & 25+ Self-Hosted Docker Cloud",
-          tr: "Instagram Viral Radarı & 25+ Konteyner Bulut Altyapısı"
-        },
+        title: { fa: "رادار رشد اینستاگرام و زیرساخت ۲۵+ کانتینر با بکاپ R2", en: "Instagram Viral Radar & 25+ Self-Hosted Docker Cloud", tr: "Instagram Viral Radarı & 25+ Konteyner Bulut Altyapısı" },
         tags: ["IG Competitor Radar", "25+ Docker", "Traefik / MikroTik", "Encrypted R2"],
-        problem: {
-          fa: "رصد دستی پیج‌های رقبا و مدیریت ده‌ها سرویس روی سرور بدون ایزوله‌سازی و بکاپ رمزنگاری‌شده ریسک بالایی داشت.",
-          en: "Manual social tracking and running dozens of production apps without strict network isolation and encrypted backups created risk.",
-          tr: "Rakip sosyal medya takibinin elle yapılması ve onlarca servisin izole edilmeden, şifreli yedeksiz çalışması risk oluşturuyordu."
-        },
-        solution: {
-          fa: "رادار سری زمانی اینستاگرام + سپر خودکار کامنت اسپم در کنار میزبانی ۲۵+ کانتینر ایزوله با Traefik و بکاپ شبانه رمزنگاری‌شده روی Cloudflare R2.",
-          en: "Built a 24/7 IG spike radar & spam shield alongside 25+ isolated Docker containers behind Traefik with nightly encrypted Cloudflare R2 backups.",
-          tr: "7/24 IG viral radarı ve spam kalkanının yanında, Traefik arkasında 25+ izole konteyner ve gece şifreli Cloudflare R2 yedeklemesi kuruldu."
-        },
-        impact: {
-          fa: "پایداری ۲۴/۷ سرویس‌ها، بازیابی مطمئن و گزارش‌گیری کاملاً خودکار شبکه‌های اجتماعی.",
-          en: "24/7 uptime, automated disaster recovery, and hands-free weekly social growth intelligence.",
-          tr: "7/24 kesintisiz altyapı, otomatik felaket kurtarma ve el değmeden haftalık sosyal medya raporları."
-        }
+        problem: { fa: "رصد دستی رقبا و مدیریت ده‌ها سرویس روی سرور بدون ایزوله‌سازی و بکاپ رمزنگاری‌شده ریسک داشت.", en: "Manual social tracking and running dozens of services without isolation and encrypted backups created risk.", tr: "Elle rakip takibi ve onlarca servisin izole edilmeden, şifreli yedeksiz çalışması risk oluşturuyordu." },
+        solution: { fa: "رادار سری زمانی اینستاگرام + سپر اسپم در کنار ۲۵+ کانتینر ایزوله با Traefik و بکاپ شبانه رمزنگاری‌شده به R2.", en: "24/7 IG spike radar & spam shield alongside 25+ isolated Docker containers with nightly encrypted R2 backups.", tr: "7/24 IG viral radarı ve spam kalkanının yanında 25+ izole konteyner ve gece şifreli R2 yedeklemesi." },
+        impact: { fa: "پایداری ۲۴/۷ سرویس‌ها و بازیابی مطمئن همراه با گزارش خودکار.", en: "24/7 uptime, automated disaster recovery, and hands-free weekly growth reports.", tr: "7/24 kesintisiz altyapı, otomatik felaket kurtarma ve haftalık otomatik raporlar." }
       }
     ];
 
@@ -1238,21 +1184,21 @@
     const CHART_LEGEND_DATA = {
       fa: [
         { color: "#D4AF37", label: "اتوماسیون و هوش مصنوعی (۲۶٪)" },
-        { color: "#10B981", label: "نرم‌افزار، HRIS و شانتیه (۲۴٪)" },
+        { color: "#10B981", label: "نرم‌افزار، HRIS و ۳D شانتیه (۲۴٪)" },
         { color: "#3B82F6", label: "زیرساخت، شبکه و API (۲۰٪)" },
         { color: "#EC4899", label: "تبلیغات و QR میدانی (۱۶٪)" },
         { color: "#8B5CF6", label: "کافه، وفاداری و POS (۱۴٪)" }
       ],
       en: [
         { color: "#D4AF37", label: "AI & Automation (26%)" },
-        { color: "#10B981", label: "HRIS, Site & Apps (24%)" },
+        { color: "#10B981", label: "HRIS, 3D Site & Apps (24%)" },
         { color: "#3B82F6", label: "Cloud, Net & API (20%)" },
         { color: "#EC4899", label: "Ads & Field QR (16%)" },
         { color: "#8B5CF6", label: "Hospitality & POS (14%)" }
       ],
       tr: [
         { color: "#D4AF37", label: "Yapay Zeka & Otomasyon (%26)" },
-        { color: "#10B981", label: "İK, Şantiye & Yazılım (%24)" },
+        { color: "#10B981", label: "İK, 3D Şantiye & Yazılım (%24)" },
         { color: "#3B82F6", label: "Bulut, Ağ & API (%20)" },
         { color: "#EC4899", label: "Reklam & Saha QR (%16)" },
         { color: "#8B5CF6", label: "Kafe, Sadakat & POS (%14)" }
@@ -1292,62 +1238,26 @@
     ];
 
     let currentLang = "fa";
+    let currentGalFilter = "all";
     let currentCapFilter = "all";
     let currentStackFilter = "all";
     let activeModalId = null;
+    let activeLightboxIdx = null;
+    let annIdx = 0;
 
     // Interactive Simulator Actions
-    function advanceHris() {
-      simState.hrisStep = simState.hrisStep >= 4 ? 1 : simState.hrisStep + 1;
-      renderCapabilities();
-      lucide.createIcons();
-    }
-    function setSantiyeFilter(mode) {
-      simState.santiyeFilter = mode;
-      renderCapabilities();
-      lucide.createIcons();
-    }
-    function selectSantiyeFloor(id) {
-      simState.santiyeSelectedFloor = id;
-      renderCapabilities();
-      lucide.createIcons();
-    }
-    function simulatePosScan() {
-      simState.loyaltyStamps = simState.loyaltyStamps >= 6 ? 1 : simState.loyaltyStamps + 1;
-      simState.loyaltyStatus = "scanned";
-      renderCapabilities();
-      lucide.createIcons();
-    }
+    function advanceHris() { simState.hrisStep = simState.hrisStep >= 4 ? 1 : simState.hrisStep + 1; renderCapabilities(); lucide.createIcons(); }
+    function setSantiyeFilter(mode) { simState.santiyeFilter = mode; renderCapabilities(); lucide.createIcons(); }
+    function selectSantiyeFloor(id) { simState.santiyeSelectedFloor = id; renderCapabilities(); lucide.createIcons(); }
+    function simulatePosScan() { simState.loyaltyStamps = simState.loyaltyStamps >= 6 ? 1 : simState.loyaltyStamps + 1; simState.loyaltyStatus = "scanned"; renderCapabilities(); lucide.createIcons(); }
     function triggerVipOverlay() {
-      simState.wallVipActive = true;
-      renderCapabilities();
-      lucide.createIcons();
-      setTimeout(() => {
-        simState.wallVipActive = false;
-        renderCapabilities();
-        lucide.createIcons();
-      }, 3200);
+      simState.wallVipActive = true; renderCapabilities(); lucide.createIcons();
+      setTimeout(() => { simState.wallVipActive = false; renderCapabilities(); lucide.createIcons(); }, 3000);
     }
-    function setOtpMode(mode) {
-      simState.otpMode = mode;
-      renderCapabilities();
-      lucide.createIcons();
-    }
-    function setOcrMode(mode) {
-      simState.ocrMode = mode;
-      renderCapabilities();
-      lucide.createIcons();
-    }
-    function selectQrPin(idx) {
-      simState.qrPin = idx;
-      renderCapabilities();
-      lucide.createIcons();
-    }
-    function setCloudMode(mode) {
-      simState.cloudMode = mode;
-      renderCapabilities();
-      lucide.createIcons();
-    }
+    function setOtpMode(mode) { simState.otpMode = mode; renderCapabilities(); lucide.createIcons(); }
+    function setOcrMode(mode) { simState.ocrMode = mode; renderCapabilities(); lucide.createIcons(); }
+    function selectQrPin(idx) { simState.qrPin = idx; renderCapabilities(); lucide.createIcons(); }
+    function setCloudMode(mode) { simState.cloudMode = mode; renderCapabilities(); lucide.createIcons(); }
 
     function applyConfig(lang = currentLang) {
       const encodedMsg = encodeURIComponent(MESSAGE_TEMPLATES[lang] || MESSAGE_TEMPLATES.en);
@@ -1361,11 +1271,17 @@
       document.getElementById("icon-tg-btn").innerHTML = BRAND_ICONS.telegram;
     }
 
+    function renderAnnouncements() {
+      const msgs = ANNOUNCEMENTS[currentLang];
+      document.getElementById("announcementRotator").innerHTML = msgs.map((m, i) =>
+        `<div class="announcement-msg ${i === annIdx % msgs.length ? 'is-active' : ''}">${m}</div>`
+      ).join("");
+    }
+
     function renderHeroIconStrip() {
       document.getElementById("heroIconStrip").innerHTML = HERO_PLATFORMS.map((p) => `
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.025] border border-white/[0.07] text-xs text-gray-300 font-latin">
-          ${p.svg}
-          <span>${p.label}</span>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.025] border border-white/[0.07] text-xs text-gray-300 font-latin">
+          ${p.svg}<span>${p.label}</span>
         </div>
       `).join("");
     }
@@ -1379,8 +1295,8 @@
       ["fa", "en", "tr"].forEach((code) => {
         const btn = document.getElementById(`lang-btn-${code}`);
         btn.className = code === lang
-          ? "px-2.5 py-1 rounded-md transition-all font-medium bg-gold text-obsidian"
-          : "px-2.5 py-1 rounded-md transition-all font-medium text-gray-400 hover:text-white";
+          ? "px-2.5 py-1 rounded-full transition-all font-medium bg-gold text-obsidian"
+          : "px-2.5 py-1 rounded-full transition-all font-medium text-gray-400 hover:text-white";
       });
 
       const dict = TRANSLATIONS[lang];
@@ -1389,7 +1305,13 @@
         if (dict[key]) el.textContent = dict[key];
       });
 
-      renderResumePillars();
+      document.getElementById("heroHeadline").innerHTML = dict.heroHeadlineHtml;
+      document.getElementById("galHeading").innerHTML = dict.galHeadingHtml;
+      document.getElementById("flowsHeading").innerHTML = dict.flowsHeadingHtml;
+
+      renderAnnouncements();
+      renderGalleryTabs();
+      renderGallery();
       renderCapabilityTabs();
       renderCapabilities();
       renderCharts();
@@ -1397,22 +1319,80 @@
       renderStack();
       applyConfig(lang);
       if (activeModalId) openModal(activeModalId);
+      if (activeLightboxIdx !== null) openLightbox(activeLightboxIdx);
       lucide.createIcons();
     }
 
-    function renderResumePillars() {
-      document.getElementById("resumePillars").innerHTML = RESUME_PILLARS[currentLang].map((p) => `
-        <div class="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-          <div class="text-xs font-semibold text-white mb-0.5">${p.title}</div>
-          <div class="text-[11px] text-gray-400 leading-relaxed">${p.desc}</div>
-        </div>
+    function renderGalleryTabs() {
+      document.getElementById("galleryTabs").innerHTML = GALLERY_CATS.map((cat) => {
+        const active = cat.id === currentGalFilter;
+        return `<button onclick="setGalFilter('${cat.id}')" class="pill-btn px-3.5 py-1.5 text-xs font-medium border ${active ? "bg-gold/15 border-gold/50 text-gold" : "bg-white/[0.02] border-white/[0.08] text-gray-400 hover:text-white"}">${cat[currentLang]}</button>`;
+      }).join("");
+    }
+
+    function setGalFilter(catId) {
+      currentGalFilter = catId;
+      renderGalleryTabs();
+      renderGallery();
+      lucide.createIcons();
+    }
+
+    function renderGallery() {
+      const items = GALLERY_SCREENS.map((s, idx) => ({ ...s, idx }))
+        .filter((s) => currentGalFilter === "all" || s.cat === currentGalFilter);
+      const arrowIcon = currentLang === "fa" ? "arrow-up-left" : "arrow-up-right";
+
+      document.getElementById("galleryGrid").innerHTML = items.map((s) => `
+        <article onclick="openLightbox(${s.idx})" class="arch-card p-4 cursor-pointer group flex flex-col justify-between">
+          <div>
+            <div class="screen-frame mb-3.5 relative">
+              <img src="${s.src}" alt="${s.title[currentLang]}" loading="lazy" class="w-full h-48 object-cover object-top" />
+              <div class="absolute top-2.5 end-2.5 px-2.5 py-0.5 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/10 text-[10px] font-latin text-emeraldAccent">REAL UI</div>
+            </div>
+            <h3 class="text-sm sm:text-base font-semibold text-white group-hover:text-gold transition-colors mb-1.5">${s.title[currentLang]}</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">${s.desc[currentLang]}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between">
+            <span class="text-[11px] font-latin text-gray-500">Anonymized Live Proof</span>
+            <span class="circle-arrow text-gray-300"><i data-lucide="${arrowIcon}" class="w-4 h-4"></i></span>
+          </div>
+        </article>
       `).join("");
+    }
+
+    function openLightbox(idx) {
+      activeLightboxIdx = (idx + GALLERY_SCREENS.length) % GALLERY_SCREENS.length;
+      const s = GALLERY_SCREENS[activeLightboxIdx];
+      const cat = GALLERY_CATS.find((c) => c.id === s.cat);
+      document.getElementById("lbCategory").textContent = cat ? cat[currentLang] : "";
+      document.getElementById("lbTitle").textContent = s.title[currentLang];
+      document.getElementById("lbDesc").textContent = s.desc[currentLang];
+      document.getElementById("lbImg").src = s.src;
+      document.getElementById("lbImg").alt = s.title[currentLang];
+      const modal = document.getElementById("lightboxModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+    }
+
+    function stepLightbox(dir) {
+      if (activeLightboxIdx === null) return;
+      openLightbox(activeLightboxIdx + dir);
+    }
+
+    function closeLightbox() {
+      activeLightboxIdx = null;
+      const modal = document.getElementById("lightboxModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
     }
 
     function renderCapabilityTabs() {
       document.getElementById("capabilityTabs").innerHTML = CAPABILITY_CATEGORIES.map((cat) => {
         const active = cat.id === currentCapFilter;
-        return `<button onclick="setCapFilter('${cat.id}')" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${active ? "bg-gold/15 border-gold/50 text-gold" : "bg-white/[0.02] border-white/[0.08] text-gray-400 hover:text-white"}">${cat[currentLang]}</button>`;
+        return `<button onclick="setCapFilter('${cat.id}')" class="pill-btn px-3.5 py-1.5 text-xs font-medium border ${active ? "bg-gold/15 border-gold/50 text-gold" : "bg-white/[0.02] border-white/[0.08] text-gray-400 hover:text-white"}">${cat[currentLang]}</button>`;
       }).join("");
     }
 
@@ -1429,16 +1409,16 @@
       const arrowIcon = currentLang === "fa" ? "arrow-up-left" : "arrow-up-right";
 
       document.getElementById("capabilityGrid").innerHTML = items.map((item) => `
-        <article onclick="openModal('${item.id}')" class="card-fluid rounded-2xl p-5 cursor-pointer flex flex-col justify-between group">
+        <article onclick="openModal('${item.id}')" class="arch-card p-5 cursor-pointer flex flex-col justify-between group">
           <div>
             <div class="flex items-center justify-between gap-3 mb-2">
               <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-gold group-hover:border-gold/40">
+                <div class="w-9 h-9 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-gold group-hover:border-gold/40">
                   <i data-lucide="${item.icon}" class="w-4 h-4"></i>
                 </div>
                 <h3 class="text-sm sm:text-base font-semibold text-white group-hover:text-gold transition-colors">${item.title[currentLang]}</h3>
               </div>
-              <span class="text-[10.5px] font-medium px-2 py-0.5 rounded-md bg-emeraldAccent/10 border border-emeraldAccent/25 text-emeraldAccent shrink-0">${item.badge[currentLang]}</span>
+              <span class="text-[10.5px] font-medium px-2.5 py-0.5 rounded-full bg-emeraldAccent/10 border border-emeraldAccent/25 text-emeraldAccent shrink-0">${item.badge[currentLang]}</span>
             </div>
 
             ${INTERACTIVE_VISUALS[item.id]()}
@@ -1446,7 +1426,8 @@
 
           <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
             <div class="flex flex-wrap gap-1.5">
-              ${item.tags.slice(0, 3).map((t) => `<span class="font-latin text-[10px] px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.06] text-gray-400">${t}</span>`).join("")}
+              ${item.screenIndex !== null ? `<button onclick="event.stopPropagation(); openLightbox(${item.screenIndex})" class="pill-btn px-2.5 py-1 text-[10.5px] font-medium bg-gold/10 border border-gold/35 text-gold hover:bg-gold/20 flex items-center gap-1"><i data-lucide="image" class="w-3 h-3"></i>${dict.viewRealScreen}</button>` : ""}
+              ${item.tags.slice(0, 2).map((t) => `<span class="font-latin text-[10px] px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/[0.06] text-gray-400">${t}</span>`).join("")}
             </div>
             <span class="text-xs font-medium text-emeraldAccent flex items-center gap-1 shrink-0">
               ${dict.viewDetails}
@@ -1481,7 +1462,7 @@
     function renderStackTabs() {
       document.getElementById("stackTabs").innerHTML = STACK_CATEGORIES.map((cat) => {
         const active = cat.id === currentStackFilter;
-        return `<button onclick="setStackFilter('${cat.id}')" class="px-2.5 py-1 rounded-lg text-xs font-medium border transition-all ${active ? "bg-gold/15 border-gold/50 text-gold" : "bg-white/[0.02] border-white/[0.08] text-gray-400 hover:text-white"}">${cat[currentLang]}</button>`;
+        return `<button onclick="setStackFilter('${cat.id}')" class="pill-btn px-3 py-1 text-xs font-medium border ${active ? "bg-gold/15 border-gold/50 text-gold" : "bg-white/[0.02] border-white/[0.08] text-gray-400 hover:text-white"}">${cat[currentLang]}</button>`;
       }).join("");
     }
 
@@ -1497,7 +1478,7 @@
       document.getElementById("stackGrid").innerHTML = items.map((t) => {
         const iconHtml = t.icon ? t.icon : `<i data-lucide="${t.lucide}" class="w-4 h-4 text-gold"></i>`;
         return `
-          <div class="font-latin text-xs px-3 py-2.5 rounded-xl bg-white/[0.025] border border-white/[0.07] text-gray-300 hover:border-gold/40 hover:text-white transition-all flex items-center gap-2">
+          <div class="font-latin text-xs px-3.5 py-2.5 rounded-2xl bg-white/[0.025] border border-white/[0.07] text-gray-300 hover:border-gold/40 hover:text-white transition-all flex items-center gap-2">
             <span class="shrink-0">${iconHtml}</span>
             <span class="truncate">${t.name}</span>
           </div>
@@ -1513,11 +1494,18 @@
       document.getElementById("modalIconWrap").innerHTML = `<i data-lucide="${item.icon}" class="w-4 h-4"></i>`;
       document.getElementById("modalCategory").textContent = catObj ? catObj[currentLang] : "";
       document.getElementById("modalTitle").textContent = item.title[currentLang];
+      const screenWrap = document.getElementById("modalScreenWrap");
+      if (item.screenIndex !== null) {
+        const s = GALLERY_SCREENS[item.screenIndex];
+        screenWrap.innerHTML = `<div class="screen-frame cursor-pointer" onclick="closeModal(); openLightbox(${item.screenIndex});"><img src="${s.src}" alt="${s.title[currentLang]}" class="w-full h-48 object-cover object-top" /></div>`;
+      } else {
+        screenWrap.innerHTML = "";
+      }
       document.getElementById("modalProblem").textContent = item.problem[currentLang];
       document.getElementById("modalSolution").textContent = item.solution[currentLang];
       document.getElementById("modalImpact").textContent = item.impact[currentLang];
       document.getElementById("modalTags").innerHTML = item.tags.map((t) =>
-        `<span class="font-latin text-xs px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-gray-300">${t}</span>`
+        `<span class="font-latin text-xs px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-gray-300">${t}</span>`
       ).join("");
 
       const modal = document.getElementById("caseModal");
@@ -1535,9 +1523,7 @@
       document.body.style.overflow = "";
     }
 
-    function toggleMobileMenu() {
-      document.getElementById("mobileMenu").classList.toggle("hidden");
-    }
+    function toggleMobileMenu() { document.getElementById("mobileMenu").classList.toggle("hidden"); }
 
     function copyShareLink() {
       const url = window.location.href;
@@ -1564,13 +1550,16 @@
       toast.classList.remove("hidden");
       toast.classList.add("flex");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-        toast.classList.remove("flex");
-      }, 2600);
+      toastTimer = setTimeout(() => { toast.classList.add("hidden"); toast.classList.remove("flex"); }, 2600);
     }
 
-    // Live 30s TOTP ticker inside the Loyalty Wallet card
+    // Rotate top announcement bar smoothly
+    setInterval(() => {
+      annIdx++;
+      renderAnnouncements();
+    }, 4500);
+
+    // Live 30s TOTP ticker
     setInterval(() => {
       const sec = 30 - (Math.floor(Date.now() / 1000) % 30);
       const pct = (sec / 30) * 100;
@@ -1585,19 +1574,17 @@
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.06 });
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-    document.getElementById("caseModal").addEventListener("click", (e) => {
-      if (e.target.id === "caseModal") closeModal();
-    });
+    document.getElementById("caseModal").addEventListener("click", (e) => { if (e.target.id === "caseModal") closeModal(); });
+    document.getElementById("lightboxModal").addEventListener("click", (e) => { if (e.target.id === "lightboxModal") closeLightbox(); });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && activeModalId) closeModal();
+      if (e.key === "Escape") { if (activeLightboxIdx !== null) closeLightbox(); else if (activeModalId) closeModal(); }
+      if (activeLightboxIdx !== null && e.key === "ArrowRight") stepLightbox(1);
+      if (activeLightboxIdx !== null && e.key === "ArrowLeft") stepLightbox(-1);
     });
 
     renderHeroIconStrip();

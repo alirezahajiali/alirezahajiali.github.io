@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alireza Hajiali | علیرضا حاجی‌علی — Systematic & Algorithmic Solutions</title>
-  <meta name="description" content="طراحی سیستم‌های هوشمند، اتوماسیون، داشبوردهای مدیریتی، زیرساخت و دیجیتال مارکتینگ با تفکر الگوریتمی." />
+  <title>Alireza Hajiali — Systems Architect, AI Automation & Growth</title>
+  <meta name="description" content="Alireza Hajiali — Interactive Resume & Algorithmic Systems Architecture. IT Infrastructure, AI Automation, Custom Software & Growth." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,8 +16,8 @@
       theme: {
         extend: {
           colors: {
-            obsidian: '#0B0F17',
-            slateCard: '#111827',
+            obsidian: '#070A11',
+            surface: '#0D121D',
             gold: '#D4AF37',
             emeraldAccent: '#10B981',
           },
@@ -34,207 +34,313 @@
 
   <style>
     :root {
-      --bg-obsidian: #0B0F17;
-      --gold: #D4AF37;
-      --emerald: #10B981;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     body {
-      background-color: var(--bg-obsidian);
+      background-color: #070A11;
       color: #E5E7EB;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
     }
 
     html[dir="rtl"] body { font-family: 'Vazirmatn', system-ui, sans-serif; }
     html[dir="ltr"] body { font-family: 'Inter', system-ui, sans-serif; }
 
-    .glass-panel {
-      background: rgba(17, 24, 39, 0.62);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    /* Ambient Spotlight */
+    .ambient-glow {
+      background:
+        radial-gradient(60% 45% at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 70%),
+        radial-gradient(40% 35% at 85% 15%, rgba(16, 185, 129, 0.06) 0%, transparent 70%);
     }
 
-    .glass-card {
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    .nav-glass {
+      background: rgba(7, 10, 17, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .glass-card:hover {
-      background: rgba(255, 255, 255, 0.045);
-      border-color: rgba(212, 175, 55, 0.4);
-      transform: translateY(-2px);
+    .card-fluid {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.012) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.35s var(--ease-out-expo), border-color 0.35s ease, background 0.35s ease;
     }
 
-    .subtle-grid {
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 48px 48px;
+    .card-fluid:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 175, 55, 0.35);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.048) 0%, rgba(255, 255, 255, 0.018) 100%);
     }
 
-    @keyframes flowDash {
-      to { stroke-dashoffset: -24; }
+    /* Smooth Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
     }
-    .animate-flow {
-      stroke-dasharray: 4 4;
-      animation: flowDash 1.4s linear infinite;
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0B0F17; }
-    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.45); }
+    /* Animated SVG Flowchart Pulses */
+    @keyframes flowPulse {
+      to { stroke-dashoffset: -28; }
+    }
+    .flow-line {
+      stroke-dasharray: 5 5;
+      animation: flowPulse 1.8s linear infinite;
+    }
+
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .card-fluid { border: 1px solid #ddd !important; background: #fff !important; break-inside: avoid; }
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #070A11; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.5); }
   </style>
 </head>
-<body class="min-h-screen selection:bg-gold/25 selection:text-white">
+<body class="min-h-screen relative selection:bg-gold/25 selection:text-white">
+  <div class="fixed inset-0 ambient-glow pointer-events-none z-0"></div>
 
-  <!-- Sticky Glass Navbar -->
-  <header class="sticky top-0 z-40 glass-panel border-t-0 border-x-0">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-2.5 text-white font-semibold tracking-tight text-sm sm:text-base shrink-0">
-        <span class="w-2 h-2 rounded-full bg-gold inline-block"></span>
-        <span class="font-latin text-white">Alireza Hajiali</span>
-        <span class="hidden sm:inline text-white/30 font-light">|</span>
-        <span class="hidden sm:inline text-gray-300 text-sm">علیرضا حاجی‌علی</span>
+  <!-- Minimal Sticky Navbar -->
+  <header class="sticky top-0 z-40 nav-glass">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold/25 to-emeraldAccent/15 border border-gold/40 flex items-center justify-center text-gold font-latin font-bold text-xs">
+          AH
+        </div>
+        <div class="leading-tight">
+          <div class="font-latin font-semibold text-white text-sm sm:text-base tracking-tight group-hover:text-gold transition-colors">Alireza Hajiali</div>
+          <div class="text-[11px] text-gray-400 hidden sm:block" data-i18n="navRole">معماری سیستم‌ها · اتوماسیون · رشد</div>
+        </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm text-gray-400">
-        <a href="#algorithm" data-i18n="navAlgo" class="hover:text-white transition-colors">تفکر الگوریتمی</a>
-        <a href="#charts" data-i18n="navCharts" class="hover:text-white transition-colors">نمودار و دستاوردها</a>
-        <a href="#blueprints" data-i18n="navBlueprints" class="hover:text-white transition-colors">نمونه کارها</a>
-        <a href="#techstack" data-i18n="navStack" class="hover:text-white transition-colors">ابزارها</a>
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-gray-400">
+        <a href="#resume" data-i18n="navResume" class="hover:text-white transition-colors">رزومه و سوابق</a>
+        <a href="#flowcharts" data-i18n="navFlows" class="hover:text-white transition-colors">فلوچارت پروژه‌ها</a>
+        <a href="#metrics" data-i18n="navMetrics" class="hover:text-white transition-colors">نمودار دستاوردها</a>
+        <a href="#stack" data-i18n="navStack" class="hover:text-white transition-colors">پلتفرم‌ها</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <div class="flex items-center p-0.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs font-latin" role="group" aria-label="Language switcher">
-          <button onclick="setLanguage('fa')" id="lang-btn-fa" class="px-2.5 py-1 rounded-md transition-colors font-medium">FA</button>
-          <button onclick="setLanguage('en')" id="lang-btn-en" class="px-2.5 py-1 rounded-md transition-colors font-medium">EN</button>
-          <button onclick="setLanguage('tr')" id="lang-btn-tr" class="px-2.5 py-1 rounded-md transition-colors font-medium">TR</button>
+      <div class="flex items-center gap-2">
+        <div class="flex items-center p-0.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[11px] font-latin">
+          <button onclick="setLanguage('fa')" id="lang-btn-fa" class="px-2.5 py-1 rounded-md transition-all font-medium">FA</button>
+          <button onclick="setLanguage('en')" id="lang-btn-en" class="px-2.5 py-1 rounded-md transition-all font-medium">EN</button>
+          <button onclick="setLanguage('tr')" id="lang-btn-tr" class="px-2.5 py-1 rounded-md transition-all font-medium">TR</button>
         </div>
 
-        <a href="#contact" data-i18n="navCta" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-gold text-obsidian hover:bg-gold/90 transition-colors">
-          ارتباط مستقیم
+        <button onclick="window.print()" title="Print / Save PDF" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.04] border border-white/[0.08] text-gray-300 hover:text-white hover:border-white/20 transition-all">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span data-i18n="btnPdf">PDF</span>
+        </button>
+
+        <a href="#contact" data-i18n="navCta" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gold text-obsidian hover:bg-gold/90 transition-all">
+          ارتباط
         </a>
 
-        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-white/[0.08] text-gray-300 hover:text-white" aria-label="Toggle Menu">
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-white/[0.08] text-gray-300" aria-label="Menu">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
-    <div id="mobileMenu" class="hidden md:hidden border-t border-white/[0.08] bg-obsidian/95 px-4 py-4 space-y-3 text-sm">
-      <a href="#algorithm" onclick="toggleMobileMenu()" data-i18n="navAlgo" class="block text-gray-300 hover:text-white">تفکر الگوریتمی</a>
-      <a href="#charts" onclick="toggleMobileMenu()" data-i18n="navCharts" class="block text-gray-300 hover:text-white">نمودار و دستاوردها</a>
-      <a href="#blueprints" onclick="toggleMobileMenu()" data-i18n="navBlueprints" class="block text-gray-300 hover:text-white">نمونه کارها</a>
-      <a href="#techstack" onclick="toggleMobileMenu()" data-i18n="navStack" class="block text-gray-300 hover:text-white">ابزارها</a>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/[0.06] bg-obsidian/95 px-5 py-4 space-y-3 text-sm">
+      <a href="#resume" onclick="toggleMobileMenu()" data-i18n="navResume" class="block text-gray-300">رزومه و سوابق</a>
+      <a href="#flowcharts" onclick="toggleMobileMenu()" data-i18n="navFlows" class="block text-gray-300">فلوچارت پروژه‌ها</a>
+      <a href="#metrics" onclick="toggleMobileMenu()" data-i18n="navMetrics" class="block text-gray-300">نمودار دستاوردها</a>
+      <a href="#stack" onclick="toggleMobileMenu()" data-i18n="navStack" class="block text-gray-300">پلتفرم‌ها</a>
       <a href="#contact" onclick="toggleMobileMenu()" data-i18n="navCta" class="block text-gold font-medium">ارتباط مستقیم</a>
     </div>
   </header>
 
-  <main id="top" class="relative overflow-hidden">
-    <div class="absolute inset-x-0 top-0 h-[560px] subtle-grid pointer-events-none opacity-60 [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
 
-    <!-- Hero Section + Systematic 4-Step Loop -->
-    <section class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 sm:pt-18 sm:pb-16 border-b border-white/[0.06]">
-      <div class="max-w-3xl mb-9">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emeraldAccent/30 bg-emeraldAccent/10 text-emeraldAccent text-xs font-medium mb-5">
-          <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent animate-pulse"></span>
-          <span data-i18n="heroBadge">تفکر سیستماتیک و الگوریتمی · تبدیل ایده‌های پیچیده به سیستم‌های ساده</span>
-        </div>
-
-        <h1 data-i18n="heroTitle" class="text-2xl sm:text-4xl lg:text-[40px] font-bold text-white leading-[1.35] tracking-tight mb-4">
-          تبدیل کارهای پراکنده و دستی به جریان‌های هوشمند، خودکار و قابل اندازه‌گیری
-        </h1>
-
-        <p data-i18n="heroSubtitle" class="text-sm sm:text-base text-gray-400 leading-relaxed max-w-2xl">
-          من ابزارهای مختلف (تبلیغات، هوش مصنوعی، تلگرام، واتس‌اپ، نرم‌افزار و شبکه) را با منطق الگوریتمی به هم متصل می‌کنم تا کسب‌وکارها سریع‌تر، دقیق‌تر و با هزینه کمتر کار کنند.
-        </p>
-      </div>
-
-      <!-- Platform Icons Strip -->
-      <div class="flex flex-wrap items-center gap-2 mb-10" id="heroIconStrip"></div>
-
-      <!-- Systematic 4-Stage Static Logic Banner -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-10" id="methodBanner"></div>
-
-      <!-- Interactive Algorithmic Workflow Simulator -->
-      <div id="algorithm" class="glass-panel rounded-2xl p-5 sm:p-7">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-          <div>
-            <span data-i18n="algoEyebrow" class="text-[11px] font-medium uppercase tracking-widest text-gold">الگوریتم تصمیم‌گیری و اجرا (If → Then)</span>
-            <h2 data-i18n="algoTitle" class="text-lg sm:text-xl font-bold text-white mt-0.5">ببینید یک مسئله واقعی چطور به صورت الگوریتمی حل می‌شود</h2>
+    <!-- 1. Editorial Resume Hero -->
+    <section id="resume" class="pt-14 pb-16 sm:pt-20 sm:pb-20 border-b border-white/[0.06]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 reveal">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldAccent/10 border border-emeraldAccent/25 text-emeraldAccent text-xs font-medium mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent animate-pulse"></span>
+            <span data-i18n="heroBadge">رزومه تعاملی · تفکر سیستماتیک و الگوریتمی</span>
           </div>
-          <div id="flowSwitcher" class="flex flex-wrap gap-1.5"></div>
+
+          <h1 data-i18n="heroTitle" class="text-3xl sm:text-5xl font-bold text-white leading-[1.25] tracking-tight mb-5">
+            معماری سیستم‌های هوشمند، اتوماسیون و زیرساخت — به زبان ساده و قابل اندازه‌گیری
+          </h1>
+
+          <p data-i18n="heroSubtitle" class="text-sm sm:text-base text-gray-400 leading-relaxed max-w-2xl mb-8">
+            بیش از ۱۰ سال تجربه در شبکه، زیرساخت، نرم‌افزارهای اختصاصی، هوش مصنوعی و دیجیتال مارکتینگ. تخصص اصلی من دیدنِ تصویر بزرگ و طراحی الگوریتم‌هایی است که ابزارهای مختلف را به‌شکل خودکار و کم‌هزینه به هم متصل می‌کنند.
+          </p>
+
+          <!-- Clean Resume Highlights -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+            <div class="card-fluid rounded-xl p-3.5">
+              <div class="text-xl font-bold text-gold font-latin">10+ yrs</div>
+              <div data-i18n="kpi1" class="text-[11px] text-gray-400 mt-0.5">تجربه IT و شبکه</div>
+            </div>
+            <div class="card-fluid rounded-xl p-3.5">
+              <div class="text-xl font-bold text-emeraldAccent font-latin">25+</div>
+              <div data-i18n="kpi2" class="text-[11px] text-gray-400 mt-0.5">سرویس و کانتینر زنده</div>
+            </div>
+            <div class="card-fluid rounded-xl p-3.5">
+              <div class="text-xl font-bold text-gold font-latin">~2,000+</div>
+              <div data-i18n="kpi3" class="text-[11px] text-gray-400 mt-0.5">سند OCR خودکار</div>
+            </div>
+            <div class="card-fluid rounded-xl p-3.5">
+              <div class="text-xl font-bold text-emeraldAccent font-latin">4 Langs</div>
+              <div class="text-[11px] text-gray-400 mt-0.5">FA · TR · EN · DE</div>
+            </div>
+          </div>
+
+          <!-- Platform Icons Strip -->
+          <div class="flex flex-wrap items-center gap-2" id="heroIconStrip"></div>
         </div>
 
-        <div id="interactiveFlowCanvas" class="rounded-xl bg-obsidian/90 border border-white/[0.07] p-5 sm:p-6"></div>
+        <!-- Right Column: Algorithmic Mindset Card (Resume Career & Logic) -->
+        <div class="lg:col-span-5 reveal">
+          <div class="card-fluid rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-5">
+              <span data-i18n="mindsetEyebrow" class="text-xs font-semibold uppercase tracking-widest text-gold">الگوی ذهنی من در هر پروژه</span>
+              <span class="font-latin text-[11px] text-gray-500">Algorithmic Loop</span>
+            </div>
+
+            <!-- Vertical Clean SVG Flowchart -->
+            <div dir="ltr" class="bg-obsidian/70 rounded-xl p-4 border border-white/[0.06] mb-5">
+              <svg viewBox="0 0 340 210" class="w-full h-auto">
+                <defs>
+                  <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#D4AF37"/>
+                  </marker>
+                  <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+                  </marker>
+                </defs>
+
+                <!-- Node 1: Input -->
+                <rect x="95" y="6" width="150" height="32" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.18)"/>
+                <text x="170" y="26" text-anchor="middle" fill="#fff" font-size="11" font-family="Inter" font-weight="600">01 · Manual / Siloed Work</text>
+
+                <line x1="170" y1="38" x2="170" y2="62" stroke="#D4AF37" stroke-width="1.5" class="flow-line" marker-end="url(#arrowGold)"/>
+
+                <!-- Decision Diamond -->
+                <polygon points="170,66 242,98 170,130 98,98" fill="rgba(212,175,55,0.09)" stroke="#D4AF37" stroke-width="1.3"/>
+                <text x="170" y="96" text-anchor="middle" fill="#D4AF37" font-size="10" font-family="Inter" font-weight="600">Can AI + Rules</text>
+                <text x="170" y="108" text-anchor="middle" fill="#D4AF37" font-size="10" font-family="Inter" font-weight="600">Automate It?</text>
+
+                <!-- Branch YES (Right) -->
+                <path d="M 242 98 L 285 98 L 285 152" fill="none" stroke="#10B981" stroke-width="1.5" class="flow-line" marker-end="url(#arrowGreen)"/>
+                <text x="266" y="91" fill="#10B981" font-size="9" font-family="Inter" font-weight="700">YES</text>
+
+                <!-- Branch NO (Left) -->
+                <path d="M 98 98 L 55 98 L 55 152" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.3" stroke-dasharray="3 3"/>
+                <text x="64" y="91" fill="#9CA3AF" font-size="9" font-family="Inter" font-weight="600">CUSTOM</text>
+
+                <!-- Bottom Left: Custom App -->
+                <rect x="8" y="156" width="118" height="36" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.14)"/>
+                <text x="67" y="172" text-anchor="middle" fill="#E5E7EB" font-size="10" font-family="Inter" font-weight="600">Build Custom App</text>
+                <text x="67" y="184" text-anchor="middle" fill="#9CA3AF" font-size="8.5" font-family="Inter">Portal · Wall · Wallet</text>
+
+                <!-- Bottom Right: Automated Pipeline -->
+                <rect x="204" y="156" width="128" height="36" rx="8" fill="rgba(16,185,129,0.1)" stroke="#10B981"/>
+                <text x="268" y="172" text-anchor="middle" fill="#fff" font-size="10" font-family="Inter" font-weight="600">Auto Pipeline + Alert</text>
+                <text x="268" y="184" text-anchor="middle" fill="#10B981" font-size="8.5" font-family="Inter">n8n · Telegram · CRM</text>
+              </svg>
+            </div>
+
+            <!-- Experience Pillars (Resume Style) -->
+            <div id="resumePillars" class="space-y-2.5"></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Visual Charts & Impact Section -->
-    <section id="charts" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-b border-white/[0.06]">
-      <div class="mb-8">
-        <p data-i18n="chartsEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1">تحلیل عددی و نموداری</p>
-        <h2 data-i18n="chartsHeading" class="text-2xl sm:text-3xl font-bold text-white">تأثیر تفکر سیستماتیک در زمان، هزینه و بهره‌وری</h2>
+    <!-- 2. Every Project with a Real SVG Flowchart -->
+    <section id="flowcharts" class="py-16 sm:py-20 border-b border-white/[0.06]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <p data-i18n="flowsEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1.5">فلوچارت و منطق هر پروژه</p>
+          <h2 data-i18n="flowsHeading" class="text-2xl sm:text-3xl font-bold text-white">هر پروژه، یک الگوریتم واقعی (با فلوچارت اختصاصی)</h2>
+        </div>
+        <div id="capabilityTabs" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <!-- Chart 1: Speed & Time Saved -->
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+      <div id="capabilityGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- 3. Visual Charts & Measurable Impact -->
+    <section id="metrics" class="py-16 sm:py-20 border-b border-white/[0.06]">
+      <div class="mb-10 reveal">
+        <p data-i18n="chartsEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1.5">نمودارهای مقایسه و بهره‌وری</p>
+        <h2 data-i18n="chartsHeading" class="text-2xl sm:text-3xl font-bold text-white">چرا تفکر سیستماتیک هزینه و زمان را کاهش می‌دهد؟</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 reveal">
+        <!-- Chart 1: Speed Bars -->
+        <div class="card-fluid rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <h3 data-i18n="chart1Title" class="text-sm font-semibold text-white">سرعت انجام کار (دستی vs خودکار)</h3>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-emeraldAccent/15 text-emeraldAccent font-latin">-90% Time</span>
+            <div class="flex items-center justify-between mb-5">
+              <h3 data-i18n="chart1Title" class="text-sm font-semibold text-white">زمان انجام کار (دستی در برابر خودکار)</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-emeraldAccent/15 text-emeraldAccent font-latin">-92% Time</span>
             </div>
             <div id="chartSpeedBars" class="space-y-4"></div>
           </div>
-          <p data-i18n="chart1Note" class="text-[11px] text-gray-400 mt-5 pt-3 border-t border-white/[0.06]">
-            جایگزینی ورود دستی اطلاعات و گزارش‌گیری با پایپ‌لاین‌های خودکار.
+          <p data-i18n="chart1Note" class="text-[11px] text-gray-400 mt-6 pt-3 border-t border-white/[0.06]">
+            حذف کارهای تکراری و خطای انسانی در ثبت و گزارش‌گیری.
           </p>
         </div>
 
-        <!-- Chart 2: Cost Reduction Curve (SVG Area Chart) -->
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+        <!-- Chart 2: Smooth Cost Area Chart -->
+        <div class="card-fluid rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <h3 data-i18n="chart2Title" class="text-sm font-semibold text-white">هزینه اشتراک‌های ماهانه (SaaS vs اختصاصی)</h3>
+            <div class="flex items-center justify-between mb-5">
+              <h3 data-i18n="chart2Title" class="text-sm font-semibold text-white">هزینه ماهانه با رشد تیم</h3>
               <span class="text-[11px] px-2 py-0.5 rounded bg-gold/15 text-gold font-latin">Cost Curve</span>
             </div>
             <div dir="ltr" class="bg-obsidian/70 rounded-xl p-3 border border-white/[0.05]">
-              <svg viewBox="0 0 280 120" class="w-full h-32 overflow-visible">
-                <!-- Grid lines -->
-                <line x1="20" y1="20" x2="270" y2="20" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
-                <line x1="20" y1="60" x2="270" y2="60" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
-                <line x1="20" y1="100" x2="270" y2="100" stroke="rgba(255,255,255,0.1)"/>
-                <!-- Rising SaaS Cost Line -->
-                <path d="M 20 88 Q 100 68, 170 46 T 270 18" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="270" cy="18" r="3.5" fill="#F59E0B"/>
-                <text x="175" y="16" fill="#F59E0B" font-size="9" font-family="Inter">SaaS Subscriptions ↑</text>
-                <!-- Flat Self-Hosted Line -->
-                <path d="M 20 92 Q 110 88, 180 86 T 270 84" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="270" cy="84" r="3.5" fill="#10B981"/>
-                <text x="155" y="76" fill="#10B981" font-size="9" font-family="Inter">Self-Hosted Architecture</text>
+              <svg viewBox="0 0 280 125" class="w-full h-32 overflow-visible">
+                <defs>
+                  <linearGradient id="gradGreen" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10B981" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="15" y1="22" x2="268" y2="22" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
+                <line x1="15" y1="62" x2="268" y2="62" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
+                <line x1="15" y1="102" x2="268" y2="102" stroke="rgba(255,255,255,0.1)"/>
+
+                <path d="M 15 90 C 90 78, 175 48, 268 16" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="268" cy="16" r="3.5" fill="#F59E0B"/>
+                <text x="160" y="14" fill="#F59E0B" font-size="9" font-family="Inter">SaaS Per-User Cost ↑</text>
+
+                <path d="M 15 92 C 95 88, 175 86, 268 84 L 268 102 L 15 102 Z" fill="url(#gradGreen)"/>
+                <path d="M 15 92 C 95 88, 175 86, 268 84" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="268" cy="84" r="3.5" fill="#10B981"/>
+                <text x="150" y="76" fill="#10B981" font-size="9" font-family="Inter">Self-Hosted Systems</text>
               </svg>
             </div>
           </div>
-          <p data-i18n="chart2Note" class="text-[11px] text-gray-400 mt-5 pt-3 border-t border-white/[0.06]">
-            با رشد تیم و تعداد کاربران، هزینه ابزارهای خودمیزبان ثابت می‌ماند.
+          <p data-i18n="chart2Note" class="text-[11px] text-gray-400 mt-6 pt-3 border-t border-white/[0.06]">
+            جایگزینی ابزارهای اشتراکی گران با زیرساخت اختصاصی و ثابت.
           </p>
         </div>
 
-        <!-- Chart 3: Multi-Disciplinary Balance (SVG Radar / Donut) -->
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+        <!-- Chart 3: 5-Pillar Donut -->
+        <div class="card-fluid rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <h3 data-i18n="chart3Title" class="text-sm font-semibold text-white">ترکیب حوزه‌های تخصصی در پروژه‌ها</h3>
+            <div class="flex items-center justify-between mb-5">
+              <h3 data-i18n="chart3Title" class="text-sm font-semibold text-white">توازن تخصص‌ها در پروژه‌ها</h3>
               <span class="text-[11px] px-2 py-0.5 rounded bg-white/[0.06] text-gray-300 font-latin">5 Pillars</span>
             </div>
             <div class="flex items-center gap-4">
               <svg viewBox="0 0 120 120" class="w-28 h-28 shrink-0 -rotate-90">
                 <circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="14"/>
-                <!-- Segments -->
                 <circle cx="60" cy="60" r="44" fill="none" stroke="#D4AF37" stroke-width="14" stroke-dasharray="72 276" stroke-dashoffset="0"/>
                 <circle cx="60" cy="60" r="44" fill="none" stroke="#10B981" stroke-width="14" stroke-dasharray="65 276" stroke-dashoffset="-72"/>
                 <circle cx="60" cy="60" r="44" fill="none" stroke="#3B82F6" stroke-width="14" stroke-dasharray="55 276" stroke-dashoffset="-137"/>
@@ -244,84 +350,74 @@
               <div id="chartLegend" class="space-y-1.5 text-[11px]"></div>
             </div>
           </div>
-          <p data-i18n="chart3Note" class="text-[11px] text-gray-400 mt-5 pt-3 border-t border-white/[0.06]">
-            هم‌افزایی شبکه، نرم‌افزار، هوش مصنوعی و مارکتینگ در یک نگاه.
+          <p data-i18n="chart3Note" class="text-[11px] text-gray-400 mt-6 pt-3 border-t border-white/[0.06]">
+            ترکیب شبکه، کدنویسی، هوش مصنوعی و مارکتینگ زیر یک سقف فکری.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Static Schematics & Creative Projects Grid -->
-    <section id="blueprints" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 border-b border-white/[0.06]">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <!-- 4. Platforms & Infrastructure Matrix -->
+    <section id="stack" class="py-16 sm:py-20 border-b border-white/[0.06] reveal">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
-          <p data-i18n="bpEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1.5">شمانتیک‌های ثابت و نمونه‌کارها</p>
-          <h2 data-i18n="bpHeading" class="text-2xl sm:text-3xl font-bold text-white">چند مثال واقعی از ایده‌ها و اجراها (به زبان ساده)</h2>
-        </div>
-        <div id="capabilityTabs" class="flex flex-wrap gap-1.5"></div>
-      </div>
-
-      <div id="capabilityGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-    </section>
-
-    <!-- Platforms & Infrastructure Icon Matrix -->
-    <section id="techstack" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-b border-white/[0.06]">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-        <div>
-          <p data-i18n="stackEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1">اکوسیستم ابزارها</p>
-          <h2 data-i18n="stackHeading" class="text-xl sm:text-2xl font-bold text-white">پلتفرم‌ها، اپلیکیشن‌ها و زیرساخت‌ها</h2>
+          <p data-i18n="stackEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1">پلتفرم‌ها و ابزارها</p>
+          <h2 data-i18n="stackHeading" class="text-xl sm:text-2xl font-bold text-white">ابزارهایی که روزانه با آن‌ها سیستم می‌سازم</h2>
         </div>
         <div id="stackTabs" class="flex flex-wrap gap-1.5"></div>
       </div>
       <div id="stackGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
     </section>
 
-    <!-- Contact & Share Footer -->
-    <footer id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-      <div class="glass-panel rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div>
-          <h2 data-i18n="contactHeading" class="text-xl sm:text-2xl font-bold text-white mb-2">ایده‌ای برای اتوماسیون یا اتصال سیستم‌ها دارید؟</h2>
-          <p data-i18n="contactSub" class="text-sm text-gray-400">مستقیماً در ارتباط باشید تا راه‌حل مناسب را طراحی و اجرا کنیم.</p>
+    <!-- 5. Executive Contact & Share Footer -->
+    <footer id="contact" class="py-16 sm:py-20 reveal">
+      <div class="card-fluid rounded-2xl p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="max-w-lg">
+          <p data-i18n="contactEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-2">ارتباط مستقیم</p>
+          <h2 data-i18n="contactHeading" class="text-2xl sm:text-3xl font-bold text-white mb-2.5">آماده گفتگو درباره پروژه یا همکاری هستم</h2>
+          <p data-i18n="contactSub" class="text-sm text-gray-400 leading-relaxed">
+            با کلیک روی واتس‌اپ یا تلگرام، پیام آماده به زبان انتخابی شما باز می‌شود.
+          </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-          <a id="link-phone" href="tel:+905522799007" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium transition-colors">
+          <a id="link-phone" href="tel:+905522799007" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium transition-all">
             <i data-lucide="phone" class="w-4 h-4 text-gold"></i>
             <span class="font-latin" dir="ltr">+90 552 279 90 07</span>
           </a>
-          <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emeraldAccent/15 border border-emeraldAccent/30 text-emeraldAccent hover:bg-emeraldAccent/25 text-sm font-medium transition-colors">
+          <a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emeraldAccent/15 border border-emeraldAccent/30 text-emeraldAccent hover:bg-emeraldAccent/25 text-sm font-medium transition-all">
             <span id="icon-wa-btn"></span>
             <span data-i18n="btnWhatsapp">واتس‌اپ</span>
           </a>
-          <a id="link-telegram" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium transition-colors">
+          <a id="link-telegram" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium transition-all">
             <span id="icon-tg-btn"></span>
             <span data-i18n="btnTelegram">تلگرام</span>
           </a>
-          <a id="link-email" href="#" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium transition-colors">
+          <a id="link-email" href="#" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium transition-all">
             <i data-lucide="mail" class="w-4 h-4"></i>
             <span data-i18n="btnEmail">ایمیل</span>
           </a>
-          <a id="link-linkedin" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium transition-colors">
+          <a id="link-linkedin" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-gray-200 hover:border-gold/40 text-sm font-medium transition-all">
             <i data-lucide="linkedin" class="w-4 h-4"></i>
             <span class="font-latin">LinkedIn</span>
           </a>
-          <button onclick="copyShareLink()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold text-obsidian hover:bg-gold/90 text-sm font-medium transition-colors">
+          <button onclick="copyShareLink()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold text-obsidian hover:bg-gold/90 text-sm font-semibold transition-all">
             <i data-lucide="share-2" class="w-4 h-4"></i>
-            <span data-i18n="btnCopyLink">کپی لینک معرفی</span>
+            <span data-i18n="btnCopyLink">کپی لینک رزومه</span>
           </button>
         </div>
       </div>
 
       <div class="mt-8 pt-5 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
-        <span data-i18n="footerCopy">© ۱۴۰۵ Alireza Hajiali — تفکر سیستماتیک، اتوماسیون و مهندسی خلاقانه</span>
+        <span data-i18n="footerCopy">© ۱۴۰۵ Alireza Hajiali — رزومه تعاملی و معماری سیستم‌ها</span>
         <span class="font-latin text-gray-600">Systematic · Algorithmic · End-to-End</span>
       </div>
     </footer>
   </main>
 
-  <!-- Case Study Modal -->
-  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true">
-    <div class="glass-panel bg-[#0F1521] w-full max-w-2xl rounded-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto border border-white/10">
+  <!-- Project Detail Modal -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="card-fluid bg-[#0D121D] w-full max-w-2xl rounded-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto border border-white/15">
       <button onclick="closeModal()" class="absolute top-5 end-5 p-2 rounded-lg border border-white/[0.08] text-gray-400 hover:text-white" aria-label="Close modal">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
@@ -329,18 +425,19 @@
         <div id="modalIconWrap" class="w-9 h-9 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold shrink-0"></div>
         <span id="modalCategory" class="text-xs font-medium text-gold uppercase tracking-wider"></span>
       </div>
-      <h3 id="modalTitle" class="text-xl font-bold text-white mb-5"></h3>
-      <div class="space-y-3.5">
+      <h3 id="modalTitle" class="text-xl font-bold text-white mb-4"></h3>
+      <div id="modalFlowWrap" class="mb-5"></div>
+      <div class="space-y-3">
         <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-          <div class="text-xs font-semibold text-amber-400 mb-1" data-i18n="modalProblemLabel">مسئله به زبان ساده</div>
+          <div class="text-xs font-semibold text-amber-400 mb-1" data-i18n="modalProblemLabel">مسئله</div>
           <p id="modalProblem" class="text-sm text-gray-300 leading-relaxed"></p>
         </div>
         <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-          <div class="text-xs font-semibold text-gold mb-1" data-i18n="modalSolutionLabel">الگوریتم و منطق حل مسئله</div>
+          <div class="text-xs font-semibold text-gold mb-1" data-i18n="modalSolutionLabel">منطق و الگوریتم اجرا</div>
           <p id="modalSolution" class="text-sm text-gray-300 leading-relaxed"></p>
         </div>
         <div class="p-4 rounded-xl bg-emeraldAccent/[0.06] border border-emeraldAccent/25">
-          <div class="text-xs font-semibold text-emeraldAccent mb-1" data-i18n="modalImpactLabel">نتیجه واقعی برای کسب‌وکار</div>
+          <div class="text-xs font-semibold text-emeraldAccent mb-1" data-i18n="modalImpactLabel">دستاورد واقعی</div>
           <p id="modalImpact" class="text-sm text-gray-200 leading-relaxed"></p>
         </div>
       </div>
@@ -351,12 +448,12 @@
   <!-- Toast -->
   <div id="toast" class="fixed bottom-6 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-emeraldAccent text-obsidian text-xs sm:text-sm font-semibold shadow-lg">
     <i data-lucide="check" class="w-4 h-4"></i>
-    <span data-i18n="toastCopied">لینک معرفی با موفقیت کپی شد</span>
+    <span data-i18n="toastCopied">لینک رزومه کپی شد</span>
   </div>
 
   <script>
     // =========================================================================
-    // EASY CONFIGURATION BLOCK — Update your contact links here
+    // CONTACT & MESSAGE TEMPLATES
     // =========================================================================
     const SITE_CONFIG = {
       phone: "+905522799007",
@@ -367,15 +464,15 @@
     };
 
     const MESSAGE_TEMPLATES = {
-      fa: "سلام علیرضا جان، صفحه پورتفولیو و سیستم‌های شما را دیدم و در مورد یک پروژه / همکاری با شما پیام می‌دهم.",
-      en: "Hi Alireza, I reviewed your portfolio and systems architecture and would like to discuss a project or collaboration.",
-      tr: "Merhaba Alireza Bey, portföyünüzü ve sistem mimarilerinizi inceledim; bir proje veya iş birliği hakkında görüşmek istiyorum."
+      fa: "سلام علیرضا جان، رزومه و فلوچارت‌های کاری شما را دیدم و برای همکاری یا مشاوره پیام می‌دهم.",
+      en: "Hi Alireza, I reviewed your interactive resume and system flowcharts and would like to discuss a collaboration.",
+      tr: "Merhaba Alireza Bey, interaktif özgeçmişinizi ve algoritma akışlarınızı inceledim; bir proje veya iş birliği için yazıyorum."
     };
 
     const EMAIL_SUBJECTS = {
-      fa: "درخواست مشاوره / همکاری پروژه",
-      en: "Project & Collaboration Inquiry",
-      tr: "Proje ve İş Birliği Talebi"
+      fa: "دعوت به همکاری / مشاوره پروژه",
+      en: "Collaboration & Project Inquiry",
+      tr: "İş Birliği ve Proje Talebi"
     };
 
     const BRAND_ICONS = {
@@ -395,113 +492,146 @@
 
     const TRANSLATIONS = {
       fa: {
-        navAlgo: "تفکر الگوریتمی",
-        navCharts: "نمودار و دستاوردها",
-        navBlueprints: "نمونه کارها",
-        navStack: "ابزارها",
-        navCta: "ارتباط مستقیم",
-        heroBadge: "تفکر سیستماتیک و الگوریتمی · تبدیل ایده‌های پیچیده به سیستم‌های ساده",
-        heroTitle: "تبدیل کارهای پراکنده و دستی به جریان‌های هوشمند، خودکار و قابل اندازه‌گیری",
-        heroSubtitle: "من ابزارهای مختلف (تبلیغات، هوش مصنوعی، تلگرام، واتس‌اپ، نرم‌افزار و شبکه) را با منطق الگوریتمی به هم متصل می‌کنم تا کسب‌وکارها سریع‌تر، دقیق‌تر و با هزینه کمتر کار کنند.",
-        algoEyebrow: "الگوریتم تصمیم‌گیری و اجرا (If → Then)",
-        algoTitle: "ببینید یک مسئله واقعی چطور به صورت الگوریتمی حل می‌شود",
-        chartsEyebrow: "تحلیل عددی و نموداری",
-        chartsHeading: "تأثیر تفکر سیستماتیک در زمان، هزینه و بهره‌وری",
-        chart1Title: "سرعت انجام کار (دستی vs خودکار)",
-        chart1Note: "جایگزینی ورود دستی اطلاعات و گزارش‌گیری با پایپ‌لاین‌های خودکار.",
-        chart2Title: "هزینه اشتراک‌های ماهانه (SaaS vs اختصاصی)",
-        chart2Note: "با رشد تیم و تعداد کاربران، هزینه ابزارهای خودمیزبان ثابت می‌ماند.",
-        chart3Title: "ترکیب حوزه‌های تخصصی در پروژه‌ها",
-        chart3Note: "هم‌افزایی شبکه، نرم‌افزار، هوش مصنوعی و مارکتینگ در یک نگاه.",
-        bpEyebrow: "شمانتیک‌های ثابت و نمونه‌کارها",
-        bpHeading: "چند مثال واقعی از ایده‌ها و اجراها (به زبان ساده)",
-        viewDetails: "مشاهده منطق و نتیجه",
-        modalProblemLabel: "مسئله به زبان ساده",
-        modalSolutionLabel: "الگوریتم و منطق حل مسئله",
-        modalImpactLabel: "نتیجه واقعی برای کسب‌وکار",
-        stackEyebrow: "اکوسیستم ابزارها",
-        stackHeading: "پلتفرم‌ها، اپلیکیشن‌ها و زیرساخت‌ها",
-        contactHeading: "ایده‌ای برای اتوماسیون یا اتصال سیستم‌ها دارید؟",
-        contactSub: "مستقیماً در ارتباط باشید تا راه‌حل مناسب را طراحی و اجرا کنیم.",
+        navRole: "معماری سیستم‌ها · اتوماسیون · رشد",
+        navResume: "رزومه و سوابق",
+        navFlows: "فلوچارت پروژه‌ها",
+        navMetrics: "نمودار دستاوردها",
+        navStack: "پلتفرم‌ها",
+        navCta: "ارتباط",
+        btnPdf: "PDF",
+        heroBadge: "رزومه تعاملی · تفکر سیستماتیک و الگوریتمی",
+        heroTitle: "معماری سیستم‌های هوشمند، اتوماسیون و زیرساخت — به زبان ساده و قابل اندازه‌گیری",
+        heroSubtitle: "بیش از ۱۰ سال تجربه در شبکه، زیرساخت، نرم‌افزارهای اختصاصی، هوش مصنوعی و دیجیتال مارکتینگ. تخصص اصلی من دیدنِ تصویر بزرگ و طراحی الگوریتم‌هایی است که ابزارهای مختلف را به‌شکل خودکار و کم‌هزینه به هم متصل می‌کنند.",
+        kpi1: "تجربه IT و شبکه",
+        kpi2: "سرویس و کانتینر زنده",
+        kpi3: "سند OCR خودکار",
+        mindsetEyebrow: "الگوی ذهنی من در هر پروژه",
+        flowsEyebrow: "فلوچارت و منطق هر پروژه",
+        flowsHeading: "هر پروژه، یک الگوریتم واقعی (با فلوچارت اختصاصی)",
+        viewDetails: "جزئیات کامل",
+        chartsEyebrow: "نمودارهای مقایسه و بهره‌وری",
+        chartsHeading: "چرا تفکر سیستماتیک هزینه و زمان را کاهش می‌دهد؟",
+        chart1Title: "زمان انجام کار (دستی در برابر خودکار)",
+        chart1Note: "حذف کارهای تکراری و خطای انسانی در ثبت و گزارش‌گیری.",
+        chart2Title: "هزینه ماهانه با رشد تیم",
+        chart2Note: "جایگزینی ابزارهای اشتراکی گران با زیرساخت اختصاصی و ثابت.",
+        chart3Title: "توازن تخصص‌ها در پروژه‌ها",
+        chart3Note: "ترکیب شبکه، کدنویسی، هوش مصنوعی و مارکتینگ زیر یک سقف فکری.",
+        stackEyebrow: "پلتفرم‌ها و ابزارها",
+        stackHeading: "ابزارهایی که روزانه با آن‌ها سیستم می‌سازم",
+        contactEyebrow: "ارتباط مستقیم",
+        contactHeading: "آماده گفتگو درباره پروژه یا همکاری هستم",
+        contactSub: "با کلیک روی واتس‌اپ یا تلگرام، پیام آماده به زبان انتخابی شما باز می‌شود.",
         btnWhatsapp: "واتس‌اپ",
         btnTelegram: "تلگرام",
         btnEmail: "ایمیل",
-        btnCopyLink: "کپی لینک معرفی",
-        toastCopied: "لینک معرفی با موفقیت کپی شد",
-        footerCopy: "© ۱۴۰۵ Alireza Hajiali — تفکر سیستماتیک، اتوماسیون و مهندسی خلاقانه"
+        btnCopyLink: "کپی لینک رزومه",
+        toastCopied: "لینک رزومه کپی شد",
+        modalProblemLabel: "مسئله",
+        modalSolutionLabel: "منطق و الگوریتم اجرا",
+        modalImpactLabel: "دستاورد واقعی",
+        footerCopy: "© ۱۴۰۵ Alireza Hajiali — رزومه تعاملی و معماری سیستم‌ها"
       },
       en: {
-        navAlgo: "Algorithmic Thinking",
-        navCharts: "Charts & Impact",
-        navBlueprints: "Examples",
-        navStack: "Tools",
-        navCta: "Direct Contact",
-        heroBadge: "Systematic & Algorithmic Thinking · Turning Complexity into Clarity",
-        heroTitle: "Turning Scattered Manual Tasks into Smart, Automated & Measurable Systems",
-        heroSubtitle: "I connect everyday platforms (Ads, AI, Telegram, WhatsApp, custom apps, and networks) using algorithmic logic so businesses run faster, cleaner, and at lower cost.",
-        algoEyebrow: "Decision & Execution Algorithm (If → Then)",
-        algoTitle: "See how a real business problem is solved step-by-step",
-        chartsEyebrow: "Visual Impact & Metrics",
-        chartsHeading: "How Systematic Architecture Impacts Time & Cost",
+        navRole: "Systems Architect · Automation · Growth",
+        navResume: "Resume",
+        navFlows: "Project Flowcharts",
+        navMetrics: "Impact Charts",
+        navStack: "Platforms",
+        navCta: "Contact",
+        btnPdf: "PDF",
+        heroBadge: "Interactive Resume · Systematic & Algorithmic Thinking",
+        heroTitle: "Designing Smart Systems, Automation & Infrastructure — Clear, Measurable, End-to-End",
+        heroSubtitle: "10+ years across networking, custom software, AI automation, and digital marketing. My strength is seeing the big picture and building algorithmic workflows that connect everyday tools seamlessly.",
+        kpi1: "IT & Network Exp.",
+        kpi2: "Live Containers",
+        kpi3: "OCR Docs Auto",
+        mindsetEyebrow: "My Algorithmic Approach",
+        flowsEyebrow: "Flowchart & Logic Per Project",
+        flowsHeading: "Every Project, Backed by a Real Flowchart",
+        viewDetails: "Full Case Study",
+        chartsEyebrow: "Visual Impact & Efficiency",
+        chartsHeading: "How Systematic Thinking Cuts Time & Cost",
         chart1Title: "Task Speed (Manual vs. Automated)",
-        chart1Note: "Replacing manual data entry and reporting with automated pipelines.",
-        chart2Title: "Monthly Cost Curve (SaaS vs. Self-Hosted)",
-        chart2Note: "As your team grows, self-hosted infrastructure keeps recurring bills flat.",
-        chart3Title: "5-Pillar Capability Distribution",
-        chart3Note: "Networking, software, AI, and marketing working together.",
-        bpEyebrow: "Static Schematics & Real Examples",
-        bpHeading: "Real Solutions Explained Simply",
-        viewDetails: "See Logic & Result",
-        modalProblemLabel: "The Problem (In Plain Words)",
-        modalSolutionLabel: "The Algorithmic Solution",
-        modalImpactLabel: "Real Business Result",
-        stackEyebrow: "Tools Ecosystem",
-        stackHeading: "Platforms, Apps & Infrastructure",
-        contactHeading: "Have a workflow or system idea in mind?",
-        contactSub: "Reach out directly to design and build the right solution.",
+        chart1Note: "Eliminating repetitive manual entry and human error.",
+        chart2Title: "Monthly Cost as Team Grows",
+        chart2Note: "Replacing stacking SaaS bills with flat self-hosted tools.",
+        chart3Title: "5-Pillar Expertise Balance",
+        chart3Note: "Network, code, AI, and marketing working as one.",
+        stackEyebrow: "Platforms & Infrastructure",
+        stackHeading: "Tools I Connect & Build With Daily",
+        contactEyebrow: "Direct Contact",
+        contactHeading: "Ready to discuss a project or role",
+        contactSub: "Clicking WhatsApp or Telegram opens a ready-to-send message in your selected language.",
         btnWhatsapp: "WhatsApp",
         btnTelegram: "Telegram",
         btnEmail: "Email",
-        btnCopyLink: "Copy Share Link",
-        toastCopied: "Link copied to clipboard",
-        footerCopy: "© 2026 Alireza Hajiali — Systematic & Algorithmic Engineering"
+        btnCopyLink: "Copy Resume Link",
+        toastCopied: "Resume link copied",
+        modalProblemLabel: "Problem",
+        modalSolutionLabel: "Algorithmic Solution",
+        modalImpactLabel: "Real-World Impact",
+        footerCopy: "© 2026 Alireza Hajiali — Interactive Resume & Systems Architecture"
       },
       tr: {
-        navAlgo: "Algoritmik Düşünce",
-        navCharts: "Grafikler & Etki",
-        navBlueprints: "Örnek Projeler",
-        navStack: "Araçlar",
-        navCta: "Doğrudan İletişim",
-        heroBadge: "Sistematik & Algoritmik Bakış · Karmaşayı Netliğe Dönüştürme",
-        heroTitle: "Dağınık ve Manuel İşleri Akıllı, Otomatik ve Ölçülebilir Sistemlere Dönüştürüyorum",
-        heroSubtitle: "Reklam, yapay zeka, Telegram, WhatsApp, özel yazılım ve ağ altyapılarını algoritmik mantıkla birbirine bağlayarak işletmelerin daha hızlı ve düşük maliyetle çalışmasını sağlıyorum.",
-        algoEyebrow: "Karar ve Uygulama Algoritması (Eğer → O Zaman)",
-        algoTitle: "Gerçek bir iş probleminin adım adım nasıl çözüldüğünü görün",
-        chartsEyebrow: "Görsel Analiz & Grafikler",
-        chartsHeading: "Sistematik Yaklaşımın Zaman ve Maliyete Etkisi",
-        chart1Title: "İşlem Hızı (Manuel vs. Otomatik)",
-        chart1Note: "Elle veri girişi ve raporlamanın otomatik akışlarla değiştirilmesi.",
-        chart2Title: "Aylık Maliyet Eğrisi (SaaS vs. Özel Altyapı)",
-        chart2Note: "Ekip büyüdükçe kendi sunucunuzdaki sistemlerin aylık maliyeti sabit kalır.",
-        chart3Title: "Projelerdeki 5 Uzmanlık Alanı Dağılımı",
+        navRole: "Sistem Mimarisi · Otomasyon · Büyüme",
+        navResume: "Özgeçmiş",
+        navFlows: "Proje Akış Şemaları",
+        navMetrics: "Etki Grafikleri",
+        navStack: "Platformlar",
+        navCta: "İletişim",
+        btnPdf: "PDF",
+        heroBadge: "İnteraktif Özgeçmiş · Sistematik & Algoritmik Bakış",
+        heroTitle: "Akıllı Sistemler, Otomasyon ve Altyapı Tasarlıyorum — Yalın, Ölçülebilir ve Uçtan Uca",
+        heroSubtitle: "Ağ ve altyapı mühendisliği, özel yazılım, yapay zeka otomasyonu ve dijital pazarlamada 10+ yıl deneyim. Gücüm; büyük resmi görüp farklı araçları algoritmik mantıkla birbirine bağlamaktır.",
+        kpi1: "BT & Ağ Deneyimi",
+        kpi2: "Aktif Konteyner",
+        kpi3: "Otomatik OCR",
+        mindsetEyebrow: "Her Projeye Yaklaşımım",
+        flowsEyebrow: "Her Proje İçin Gerçek Akış Şeması",
+        flowsHeading: "Her Projenin Arkasındaki Algoritma ve Akış Şeması",
+        viewDetails: "Detayları İncele",
+        chartsEyebrow: "Görsel Etki & Verimlilik",
+        chartsHeading: "Sistematik Bakış Zamanı ve Maliyeti Nasıl Düşürür?",
+        chart1Title: "İşlem Süresi (Manuel vs. Otomatik)",
+        chart1Note: "Tekrarlayan manuel işlerin ve insan hatasının sıfırlanması.",
+        chart2Title: "Ekip Büyüdükçe Aylık Maliyet",
+        chart2Note: "Artan SaaS abonelikleri yerine sabit maliyetli özel altyapı.",
+        chart3Title: "Projelerdeki 5 Uzmanlık Dengesi",
         chart3Note: "Ağ, yazılım, yapay zeka ve pazarlamanın uyumlu birleşimi.",
-        bpEyebrow: "Sabit Şemalar & Gerçek Örnekler",
-        bpHeading: "Herkesin Anlayabileceği Dilde Gerçek Çözümler",
-        viewDetails: "Mantığı ve Sonucu Gör",
-        modalProblemLabel: "Sorun (Yalın Anlatım)",
-        modalSolutionLabel: "Algoritmik Çözüm Mantığı",
-        modalImpactLabel: "İşletmeye Gerçek Katkısı",
-        stackEyebrow: "Araç Ekosistemi",
-        stackHeading: "Kullandığım Platformlar, Uygulamalar ve Altyapılar",
-        contactHeading: "Otomasyon veya sistem entegrasyonu fikriniz mi var?",
-        contactSub: "Doğru çözümü tasarlayıp hayata geçirmek için doğrudan ulaşın.",
+        stackEyebrow: "Platformlar & Altyapılar",
+        stackHeading: "Günlük Kullandığım Araç ve Ekosistem",
+        contactEyebrow: "Doğrudan İletişim",
+        contactHeading: "Proje veya iş birliği için görüşmeye hazırım",
+        contactSub: "WhatsApp veya Telegram'a tıkladığınızda seçtiğiniz dilde hazır mesaj açılır.",
         btnWhatsapp: "WhatsApp",
         btnTelegram: "Telegram",
         btnEmail: "E-posta",
-        btnCopyLink: "Linki Kopyala",
-        toastCopied: "Bağlantı kopyalandı",
-        footerCopy: "© 2026 Alireza Hajiali — Sistematik & Algoritmik Mühendislik"
+        btnCopyLink: "Özgeçmiş Linkini Kopyala",
+        toastCopied: "Özgeçmiş bağlantısı kopyalandı",
+        modalProblemLabel: "Sorun",
+        modalSolutionLabel: "Algoritmik Çözüm Mantığı",
+        modalImpactLabel: "Gerçek Katkı",
+        footerCopy: "© 2026 Alireza Hajiali — İnteraktif Özgeçmiş ve Sistem Mimarisi"
       }
+    };
+
+    const RESUME_PILLARS = {
+      fa: [
+        { title: "زیرساخت و شبکه (۱۰+ سال)", desc: "MikroTik، Cisco، WatchGuard، لینوکس، Docker و بکاپ رمزنگاری‌شده" },
+        { title: "اتوماسیون و هوش مصنوعی", desc: "n8n، OCR مدارک، ربات‌های تلگرام/واتس‌اپ و دستیارهای دانش" },
+        { title: "نرم‌افزار، داشبورد و رشد", desc: "پورتال‌های داخلی، دیوار مانیتورینگ زنده و ردیابی تبلیغات" }
+      ],
+      en: [
+        { title: "IT & Network Engineering (10+ yrs)", desc: "MikroTik, Cisco, WatchGuard, Linux, Docker & encrypted backups" },
+        { title: "AI & Workflow Automation", desc: "n8n pipelines, Document OCR, Telegram/WhatsApp bots & RAG" },
+        { title: "Custom Apps, Walls & Growth", desc: "Internal portals, live monitoring walls & ad-to-CRM attribution" }
+      ],
+      tr: [
+        { title: "BT & Ağ Mühendisliği (10+ Yıl)", desc: "MikroTik, Cisco, WatchGuard, Linux, Docker ve şifreli yedekleme" },
+        { title: "Yapay Zeka & Otomasyon", desc: "n8n akışları, Belge OCR, Telegram/WhatsApp botları ve RAG" },
+        { title: "Özel Yazılım, İzleme & Büyüme", desc: "İç portallar, canlı izleme duvarları ve reklam-CRM ölçümleme" }
+      ]
     };
 
     const HERO_PLATFORMS = [
@@ -518,78 +648,278 @@
       { label: "Apple Wallet", svg: BRAND_ICONS.apple }
     ];
 
-    const METHOD_STEPS = {
-      fa: [
-        { num: "01", title: "ورودی (Input)", desc: "جمع‌آوری خودکار داده از پیام، فرم، تبلیغ یا دوربین" },
-        { num: "02", title: "شرط و منطق (If / Else)", desc: "تشخیص خطا، حذف تکرار، اولویت‌بندی با هوش مصنوعی" },
-        { num: "03", title: "اجرا (Action)", desc: "ارسال به تلگرام، ثبت در اکسل/CRM یا صدور کارت" },
-        { num: "04", title: "پایش (Monitor)", desc: "نمایش زنده در داشبورد و بکاپ خودکار" }
-      ],
-      en: [
-        { num: "01", title: "Input", desc: "Capture data automatically from messages, forms, ads, or cameras" },
-        { num: "02", title: "Logic (If / Else)", desc: "AI checks quality, removes duplicates, and sets priority" },
-        { num: "03", title: "Action", desc: "Alerts Telegram, updates CRM/Sheets, or issues digital passes" },
-        { num: "04", title: "Monitor", desc: "Streams live on executive screens with automated backups" }
-      ],
-      tr: [
-        { num: "01", title: "Girdi (Input)", desc: "Mesaj, form, reklam veya kameradan otomatik veri toplama" },
-        { num: "02", title: "Mantık (Eğer/Değilse)", desc: "Yapay zeka ile hata kontrolü, tekilleştirme ve önceliklendirme" },
-        { num: "03", title: "Aksiyon (Action)", desc: "Telegram uyarısı, CRM/Excel kaydı veya dijital kart üretimi" },
-        { num: "04", title: "İzleme (Monitor)", desc: "Canlı yönetici ekranında gösterim ve otomatik yedekleme" }
-      ]
-    };
+    // Real SVG Flowchart Generator for EVERY project!
+    function renderFlowchartSVG(flow) {
+      return `
+        <div dir="ltr" class="mt-3 p-2.5 rounded-xl bg-obsidian/80 border border-white/[0.06]">
+          <svg viewBox="0 0 460 128" class="w-full h-auto">
+            <!-- Input Node -->
+            <rect x="4" y="46" width="96" height="36" rx="18" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.2)"/>
+            <text x="52" y="62" text-anchor="middle" fill="#fff" font-size="9.5" font-family="Inter" font-weight="600">${flow.inTop}</text>
+            <text x="52" y="74" text-anchor="middle" fill="#9CA3AF" font-size="8" font-family="Inter">${flow.inBot}</text>
 
-    // Interactive Algorithmic Decision Trees
-    const ALGO_FLOWS = [
+            <line x1="100" y1="64" x2="128" y2="64" stroke="#D4AF37" stroke-width="1.4" class="flow-line"/>
+
+            <!-- Process Node -->
+            <rect x="128" y="46" width="92" height="36" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)"/>
+            <text x="174" y="62" text-anchor="middle" fill="#E5E7EB" font-size="9.5" font-family="Inter" font-weight="600">${flow.procTop}</text>
+            <text x="174" y="74" text-anchor="middle" fill="#D4AF37" font-size="8" font-family="Inter">${flow.procBot}</text>
+
+            <line x1="220" y1="64" x2="246" y2="64" stroke="#D4AF37" stroke-width="1.4" class="flow-line"/>
+
+            <!-- Diamond Decision Gate -->
+            <polygon points="286,32 326,64 286,96 246,64" fill="rgba(212,175,55,0.1)" stroke="#D4AF37" stroke-width="1.3"/>
+            <text x="286" y="62" text-anchor="middle" fill="#D4AF37" font-size="8.5" font-family="Inter" font-weight="700">${flow.gateTop}</text>
+            <text x="286" y="72" text-anchor="middle" fill="#D4AF37" font-size="8" font-family="Inter">${flow.gateBot}</text>
+
+            <!-- YES Branch (Top) -->
+            <path d="M 326 64 C 344 64, 344 28, 364 28" fill="none" stroke="#10B981" stroke-width="1.5" class="flow-line"/>
+            <text x="342" y="23" fill="#10B981" font-size="8" font-family="Inter" font-weight="700">YES</text>
+            <rect x="364" y="10" width="92" height="36" rx="8" fill="rgba(16,185,129,0.12)" stroke="#10B981"/>
+            <text x="410" y="26" text-anchor="middle" fill="#fff" font-size="9" font-family="Inter" font-weight="600">${flow.yesTop}</text>
+            <text x="410" y="38" text-anchor="middle" fill="#10B981" font-size="8" font-family="Inter">${flow.yesBot}</text>
+
+            <!-- NO Branch (Bottom) -->
+            <path d="M 326 64 C 344 64, 344 100, 364 100" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <text x="342" y="114" fill="#9CA3AF" font-size="8" font-family="Inter" font-weight="600">NO</text>
+            <rect x="364" y="82" width="92" height="36" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)"/>
+            <text x="410" y="98" text-anchor="middle" fill="#E5E7EB" font-size="9" font-family="Inter" font-weight="600">${flow.noTop}</text>
+            <text x="410" y="110" text-anchor="middle" fill="#9CA3AF" font-size="8" font-family="Inter">${flow.noBot}</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    const CAPABILITY_CATEGORIES = [
+      { id: "all", fa: "همه پروژه‌ها", en: "All Projects", tr: "Tüm Projeler" },
+      { id: "automation", fa: "اتوماسیون و AI", en: "AI & Automation", tr: "Yapay Zeka" },
+      { id: "monitoring", fa: "مانیتورینگ و داشبورد", en: "Monitoring", tr: "İzleme" },
+      { id: "loyalty", fa: "باشگاه مشتریان و QR", en: "Loyalty & QR", tr: "Sadakat & QR" },
+      { id: "infra", fa: "زیرساخت و امنیت", en: "Infrastructure", tr: "Altyapı" }
+    ];
+
+    const CAPABILITIES = [
       {
-        id: "feedback",
-        tab: { fa: "۱. نظرات گوگل و بازخورد اپ", en: "1. Reviews & App Feedback", tr: "1. Yorum & App Feedback" },
-        trigger: { fa: "کاربر در گوگل نظر می‌گذارد یا در اپ بازخورد می‌دهد", en: "User posts a Google review or in-app feedback", tr: "Kullanıcı Google yorumu veya uygulama içi bildirim yazar" },
-        condition: { fa: "هوش مصنوعی لحن را می‌سنجد: آیا منفی یا فوری است؟", en: "AI checks mood: Is it negative or urgent?", tr: "Yapay zeka tonu ölçer: Olumsuz veya acil mi?" },
-        branchYes: { fa: "بله ← هشدار فوری در تلگرام مدیر + پیش‌نویس پاسخ", en: "YES → Instant Telegram alert to manager + draft reply", tr: "EVET → Yönetici Telegram'ına anlık uyarı + taslak yanıt" },
-        branchNo: { fa: "خیر ← ثبت خودکار در گزارش رضایت + تشکر", en: "NO → Auto-log to satisfaction sheet + thank you", tr: "HAYIR → Memnuniyet tablosuna kayıt + teşekkür" }
+        id: "reviews-feedback-tg",
+        category: "automation",
+        icon: "message-square-dot",
+        badge: { fa: "هوشمند · آنی", en: "Real-Time", tr: "Anlık" },
+        title: {
+          fa: "نظرات گوگل و بازخوردهای اپ ← تلگرام",
+          en: "Google Reviews & App Feedback → Telegram",
+          tr: "Google Yorum & App Feedback → Telegram"
+        },
+        flow: {
+          inTop: "Reviews / App", inBot: "New Feedback",
+          procTop: "AI Mood Check", procBot: "Score & Topic",
+          gateTop: "Negative /", gateBot: "Urgent?",
+          yesTop: "Alert Manager", yesBot: "Telegram + Draft",
+          noTop: "Log Report", noBot: "Auto Thank You"
+        },
+        tags: ["Google Business", "App Feedback", "AI Triage", "Telegram"],
+        problem: {
+          fa: "نظرات مشتریان در گوگل یا گزارش خرابی در اپلیکیشن دیر دیده می‌شدند.",
+          en: "Customer reviews and in-app bug reports sat unread in dashboards for days.",
+          tr: "Müşteri yorumları ve uygulama içi hata bildirimleri günlerce fark edilmiyordu."
+        },
+        solution: {
+          fa: "الگوریتم هوشمند لحن پیام را می‌سنجد؛ موارد منفی یا فوری را بلافاصله با پیش‌نویس پاسخ به تلگرام مدیر می‌فرستد.",
+          en: "An AI decision gate scores sentiment; urgent/negative items trigger instant Telegram alerts with a draft reply.",
+          tr: "Yapay zeka tonu ölçer; olumsuz veya acil durumları taslak yanıtla birlikte anında yönetici Telegram'ına iletir."
+        },
+        impact: {
+          fa: "کاهش زمان پاسخگویی از چند روز به چند دقیقه.",
+          en: "Response time cut from days to minutes.",
+          tr: "Yanıt süresi günlerden dakikalara düştü."
+        }
       },
       {
-        id: "ocr",
-        tab: { fa: "۲. خواندن خودکار پاسپورت و مدارک", en: "2. Auto Passport & ID Reader", tr: "2. Otomatik Pasaport/Kimlik Okuma" },
-        trigger: { fa: "عکس مدرک در تلگرام یا فرم وب ارسال می‌شود", en: "ID/Passport photo sent via Telegram or web form", tr: "Telegram veya webden kimlik/pasaport fotoğrafı gelir" },
-        condition: { fa: "چرخش خودکار + بررسی ریاضی کدها: آیا تکراری یا ناخوانا است؟", en: "Auto-rotate + math check: Is it duplicate or blurry?", tr: "Otomatik döndür + doğrula: Mükerrer veya bulanık mı?" },
-        branchYes: { fa: "بله ← اطلاع‌رسانی به فرستنده برای عکس واضح‌تر", en: "YES → Ask sender for clearer photo / flag duplicate", tr: "EVET → Gönderene net fotoğraf uyarısı / mükerrer bildirimi" },
-        branchNo: { fa: "خیر ← ثبت تمیز و بدون خطا در Google Sheets", en: "NO → Cleanly saved to Google Sheets & Drive", tr: "HAYIR → Hatasız şekilde Google Sheets ve Drive'a işlenir" }
+        id: "ocr-rag-suite",
+        category: "automation",
+        icon: "scan-line",
+        badge: { fa: "~۲,۰۰۰+ سند", en: "~2,000+ Docs", tr: "~2.000+ Belge" },
+        title: {
+          fa: "خواندن خودکار مدارک (OCR) و راستی‌آزمایی",
+          en: "Auto Passport & ID Reader (OCR)",
+          tr: "Otomatik Pasaport & Kimlik Okuma (OCR)"
+        },
+        flow: {
+          inTop: "TG / Web", inBot: "Photo Input",
+          procTop: "Auto-Rotate", procBot: "Vision OCR",
+          gateTop: "Valid &", gateBot: "Unique?",
+          yesTop: "Save Clean Row", yesBot: "Sheets & Drive",
+          noTop: "Ask Resend", noBot: "Flag Duplicate"
+        },
+        tags: ["Vision OCR", "Auto-Rotate", "Deduplication", "Google Sheets"],
+        problem: {
+          fa: "تایپ دستی هزاران پاسپورت و مدرک زمان‌بر و پرخطا بود.",
+          en: "Manual entry of thousands of passports caused bottlenecks and typos.",
+          tr: "Binlerce pasaportun elle girilmesi zaman kaybı ve yazım hatası yaratıyordu."
+        },
+        solution: {
+          fa: "عکس به‌صورت خودکار صاف می‌شود، کدها با فرمول ریاضی چک می‌شوند و در صورت تکراری نبودن در شیت ذخیره می‌گردد.",
+          en: "Auto-rotates images, validates checksums, deduplicates, and writes clean rows to Google Sheets.",
+          tr: "Görseli otomatik döndürür, kodları doğrular, mükerreri eler ve temiz satır olarak Google Sheets'e işler."
+        },
+        impact: {
+          fa: "پردازش خودکار حدود ۲٬۰۰۰ سند در چند ثانیه به جای ساعت‌ها تایپ.",
+          en: "Automated ~2,000+ documents in seconds instead of hours.",
+          tr: "Yaklaşık 2.000+ belge saatler yerine saniyeler içinde işlendi."
+        }
       },
       {
-        id: "ig",
-        tab: { fa: "۳. پایش پیج اینستاگرام و رقبا", en: "3. IG Growth & Competitor Radar", tr: "3. IG Takip & Rakip Radarı" },
-        trigger: { fa: "سیستم روزانه آمار پیج‌ها و ریلزهای رقبا را می‌خواند", en: "System reads daily IG page stats & competitor Reels", tr: "Sistem günlük IG istatistiklerini ve rakipleri tarar" },
-        condition: { fa: "مقایسه با میانگین: آیا رشد ناگهانی یا کامنت اسپم هست؟", en: "Compare vs. baseline: Viral spike or spam comment?", tr: "Ortalamayla kıyasla: Viral sıçrama veya spam yorum var mı?" },
-        branchYes: { fa: "بله ← حذف اسپم یا ارسال تحلیل وایرال به تلگرام", en: "YES → Auto-hide spam or send viral alert to Telegram", tr: "EVET → Spamı gizle veya viral analizini Telegram'a at" },
-        branchNo: { fa: "خیر ← ذخیره در نمودار رشد هفتگی و ماهانه", en: "NO → Store in weekly/monthly growth chart", tr: "HAYIR → Haftalık/aylık büyüme grafiğine kaydet" }
+        id: "ig-tracker",
+        category: "automation",
+        icon: "trending-up",
+        badge: { fa: "رصد پیج‌ها", en: "IG Radar", tr: "IG Takip" },
+        title: {
+          fa: "پایش رشد اینستاگرام، رقبا و کامنت‌ها",
+          en: "Instagram Growth, Competitors & Moderation",
+          tr: "Instagram Büyüme, Rakip & Yorum Takibi"
+        },
+        flow: {
+          inTop: "IG Pages", inBot: "Daily Fetch",
+          procTop: "Compare Stats", procBot: "vs. Baseline",
+          gateTop: "Viral or", gateBot: "Spam?",
+          yesTop: "TG Viral Alert", yesBot: "Hide Spam",
+          noTop: "Growth Log", noBot: "Weekly Chart"
+        },
+        tags: ["Instagram", "Competitor Radar", "Auto Moderation", "Analytics"],
+        problem: {
+          fa: "بررسی دستی آمار پیج‌ها، پست‌های موفق رقبا و کامنت‌های اسپم وقت زیادی می‌گرفت.",
+          en: "Manually tracking page growth, competitor hits, and spam comments wasted hours.",
+          tr: "Sayfa istatistiklerini, rakip içeriklerini ve spam yorumları elle izlemek saatler alıyordu."
+        },
+        solution: {
+          fa: "رصد ۲۴ ساعته آمار؛ در صورت رشد ناگهانی رقیب تحلیل را به تلگرام می‌فرستد و کامنت‌های مزاحم را مخفی می‌کند.",
+          en: "24/7 tracker that flags competitor viral spikes to Telegram and auto-hides spam comments.",
+          tr: "7/24 izleme yaparak rakip viral sıçramalarını Telegram'a bildirir ve spam yorumları otomatik gizler."
+        },
+        impact: {
+          fa: "تصمیم‌گیری سریع‌تر تیم محتوا با گزارش‌های خودکار هفتگی.",
+          en: "Automated weekly reports with zero manual spreadsheet tracking.",
+          tr: "Manuel takip olmadan otomatik haftalık büyüme raporları."
+        }
       },
       {
-        id: "qr",
-        tab: { fa: "۴. تخفیف و QR ضدتقلب", en: "4. Anti-Fraud QR Loyalty", tr: "4. Kopyalanamaz QR Sadakat" },
-        trigger: { fa: "مشتری کارت موبایل (Wallet) را به صندوق نشان می‌دهد", en: "Customer scans Wallet QR pass at the counter", tr: "Müşteri kasada mobil cüzdan QR kodunu okutur" },
-        condition: { fa: "بررسی کد ۳۰ ثانیه‌ای + قفل دستگاه: آیا معتبر است؟", en: "Check 30s rotating code + device lock: Is it valid?", tr: "30sn değişen kod + cihaz kilidi kontrolü: Geçerli mi?" },
-        branchYes: { fa: "بله ← اعمال تخفیف/امتیاز در صندوق + ثبت در تاریخچه", en: "YES → Apply discount/stamp in POS + log visit", tr: "EVET → Kasada indirim/puan uygula + ziyareti kaydet" },
-        branchNo: { fa: "خیر ← مسدودسازی اسکرین‌شات تکراری", en: "NO → Block reused screenshot automatically", tr: "HAYIR → Kopyalanmış ekran görüntüsünü engelle" }
+        id: "smart-monitoring",
+        category: "monitoring",
+        icon: "monitor",
+        badge: { fa: "مانیتورینگ زنده", en: "Smart Wall", tr: "Akıllı Ekran" },
+        title: {
+          fa: "دیوار مانیتورینگ هوشمند (Smart Command Wall)",
+          en: "Smart Live Executive Monitoring Wall",
+          tr: "Akıllı Canlı Yönetici İzleme Duvarı"
+        },
+        flow: {
+          inTop: "Site / CRM", inBot: "Live Events",
+          procTop: "Stream Engine", procBot: "16:9 Kiosk",
+          gateTop: "VIP or", gateBot: "Hot Lead?",
+          yesTop: "Screen Popup", yesBot: "Highlight Row",
+          noTop: "Live Feed", noBot: "Update Metrics"
+        },
+        tags: ["Live Wall", "Zero-Scroll", "VIP Alerts", "Team Ops"],
+        problem: {
+          fa: "مدیران برای دیدن نبض روزانه کسب‌وکار مجبور به چک کردن چند برنامه جداگانه بودند.",
+          en: "Managers had to open 5 separate apps to see daily traffic, leads, and team status.",
+          tr: "Yöneticiler günlük trafik, talep ve ekip durumunu görmek için 5 ayrı uygulamaya bakıyordu."
+        },
+        solution: {
+          fa: "یک دیوار نمایش زنده که رویدادهای سایت، فروش و حضور تیم را یکجا و با هشدارهای لحظه‌ای نمایش می‌دهد.",
+          en: "A zero-scroll 16:9 live wall unifying traffic, leads, team status, and instant VIP arrival alerts.",
+          tr: "Trafik, satış talepleri, ekip durumu ve anlık VIP uyarılarını tek 16:9 ekranda birleştiren canlı duvar."
+        },
+        impact: {
+          fa: "دید ۳۶۰ درجه و لحظه‌ای برای مدیریت بدون نیاز به گزارش دستی.",
+          en: "Instant single-glance clarity across the whole operation.",
+          tr: "Tüm operasyon için tek bakışta anlık görünürlük."
+        }
+      },
+      {
+        id: "totp-qr-attribution",
+        category: "loyalty",
+        icon: "qr-code",
+        badge: { fa: "ضدتقلب + QR", en: "Anti-Fraud", tr: "Dinamik QR" },
+        title: {
+          fa: "کارت وفاداری ۳۰ ثانیه‌ای و ردیابی QR تبلیغات",
+          en: "30s Anti-Fraud Loyalty & Offline QR Tracking",
+          tr: "30sn Kopyalanamaz Sadakat & Saha QR Ölçümleme"
+        },
+        flow: {
+          inTop: "Wallet / QR", inBot: "Scan at POS",
+          procTop: "Verify Token", procBot: "Device + 30s",
+          gateTop: "Valid", gateBot: "Session?",
+          yesTop: "Apply Discount", yesBot: "Sync POS + CRM",
+          noTop: "Block Reuse", noBot: "Screenshot Deny"
+        },
+        tags: ["30s TOTP", "Apple/Samsung Wallet", "POS Sync", "Ad ROI"],
+        problem: {
+          fa: "کدهای تخفیف با اسکرین‌شات پخش می‌شدند و تبلیغات محیطی قابل اندازه‌گیری نبودند.",
+          en: "Discount codes were abused via screenshots, and physical ads lacked ROI tracking.",
+          tr: "İndirim kodları ekran görüntüsüyle paylaşılıyor, saha reklamları ölçülemiyordu."
+        },
+        solution: {
+          fa: "کد هر ۳۰ ثانیه تغییر می‌کند و روی گوشی کاربر قفل است؛ اسکن‌های محیطی هم مستقیم به CRM وصل می‌شوند.",
+          en: "Device-locked 30s rotating Wallet codes synced with POS, plus dynamic QR tracking for billboards.",
+          tr: "Cihaz kilitli 30sn değişen cüzdan kodları POS ile, saha QR taramaları ise doğrudan CRM ile eşleşir."
+        },
+        impact: {
+          fa: "حذف ۱۰۰٪ سوءاستفاده از اسکرین‌شات و سنجش دقیق ROI تبلیغات آفلاین.",
+          en: "Zero screenshot fraud and clear Cost-Per-Lead from offline ads.",
+          tr: "Ekran görüntüsü suiistimali sıfırlandı ve saha reklam ROI'si netleşti."
+        }
+      },
+      {
+        id: "infra-wa-gateway",
+        category: "infra",
+        icon: "server",
+        badge: { fa: "کاهش هزینه SaaS", en: "Self-Hosted", tr: "Düşük Maliyet" },
+        title: {
+          fa: "ارسال اختصاصی کد تایید واتس‌اپ و سرور امن",
+          en: "Private WhatsApp OTP & Encrypted Cloud",
+          tr: "Özel WhatsApp Doğrulama & Güvenli Altyapı"
+        },
+        flow: {
+          inTop: "App Request", inBot: "Send OTP",
+          procTop: "Quota & Rate", procBot: "Security Gate",
+          gateTop: "Within", gateBot: "Limits?",
+          yesTop: "Send via WA", yesBot: "Mask Log + R2",
+          noTop: "Block Abuse", noBot: "Return 429"
+        },
+        tags: ["Docker", "WhatsApp OTP", "Rate Limiting", "Encrypted Backup"],
+        problem: {
+          fa: "هزینه‌های ماهانه سرویس‌های پیامکی بالا بود و نیاز به زیرساخت ایزوله با بکاپ مطمئن وجود داشت.",
+          en: "Recurring third-party OTP bills were high and systems needed isolated backups.",
+          tr: "Üçüncü parti doğrulama maliyetleri yüksekti ve izole, yedekli altyapı gerekiyordu."
+        },
+        solution: {
+          fa: "ساخت درگاه اختصاصی واتس‌اپ با کنترل ترافیک و ثبت امن لاگ‌ها، همراه با بکاپ رمزنگاری‌شده شبانه.",
+          en: "Built a private WhatsApp OTP gateway with rate limits and automated nightly encrypted cloud backups.",
+          tr: "Hız sınırlı özel WhatsApp OTP kapısı ve gece otomatik şifreli bulut yedeklemesi kuruldu."
+        },
+        impact: {
+          fa: "حذف قبض‌های ماهانه سرویس‌های ثالث و پایداری کامل سرورها.",
+          en: "Eliminated recurring OTP SaaS fees with 24/7 disaster recovery.",
+          tr: "Aylık OTP faturaları sıfırlandı ve 7/24 kesintisiz yedekli yapı sağlandı."
+        }
       }
     ];
 
     const CHART_SPEED_DATA = {
       fa: [
-        { label: "ثبت اطلاعات پاسپورت و مدرک", before: "۵ دقیقه (دستی)", after: "۳ ثانیه", pct: 95 },
+        { label: "ثبت اطلاعات پاسپورت و مدرک", before: "۵ دقیقه", after: "۳ ثانیه", pct: 95 },
         { label: "اطلاع از نظر منفی یا باگ اپ", before: "چند روز", after: "آنی (تلگرام)", pct: 92 },
-        { label: "گزارش وضعیت فروش و ترافیک", before: "اکسل هفتگی", after: "داشبورد زنده ۲۴/۷", pct: 90 }
+        { label: "گزارش وضعیت فروش و ترافیک", before: "اکسل هفتگی", after: "داشبورد زنده", pct: 90 }
       ],
       en: [
-        { label: "ID & Passport Data Entry", before: "5 min (Manual)", after: "3 seconds", pct: 95 },
-        { label: "Negative Review / Bug Alert", before: "Days", after: "Instant (TG)", pct: 92 },
-        { label: "Traffic & Sales Reporting", before: "Weekly Excel", after: "24/7 Live Wall", pct: 90 }
+        { label: "ID & Passport Data Entry", before: "5 min", after: "3 sec", pct: 95 },
+        { label: "Negative Review / Bug Alert", before: "Days", after: "Instant", pct: 92 },
+        { label: "Sales & Traffic Reporting", before: "Weekly", after: "Live 24/7", pct: 90 }
       ],
       tr: [
-        { label: "Kimlik & Pasaport Veri Girişi", before: "5 dk (Elle)", after: "3 saniye", pct: 95 },
-        { label: "Olumsuz Yorum / Hata Bildirimi", before: "Günler", after: "Anlık (TG)", pct: 92 },
-        { label: "Satış & Trafik Raporlaması", before: "Haftalık Excel", after: "7/24 Canlı Duvar", pct: 90 }
+        { label: "Kimlik & Pasaport Girişi", before: "5 dk", after: "3 sn", pct: 95 },
+        { label: "Olumsuz Yorum / Hata", before: "Günler", after: "Anlık", pct: 92 },
+        { label: "Satış & Trafik Raporu", before: "Haftalık", after: "Canlı 7/24", pct: 90 }
       ]
     };
 
@@ -616,276 +946,6 @@
         { color: "#8B5CF6", label: "Sadakat & POS (%14)" }
       ]
     };
-
-    const CAPABILITY_CATEGORIES = [
-      { id: "all", fa: "همه حوزه‌ها", en: "All", tr: "Tümü" },
-      { id: "automation", fa: "اتوماسیون و AI", en: "AI & Automation", tr: "Yapay Zeka & Otomasyon" },
-      { id: "monitoring", fa: "مانیتورینگ و داشبورد", en: "Monitoring & Walls", tr: "İzleme & Paneller" },
-      { id: "loyalty", fa: "باشگاه مشتریان و QR", en: "Loyalty & QR", tr: "Sadakat & QR" },
-      { id: "infra", fa: "زیرساخت و امنیت", en: "Infra & Security", tr: "Altyapı & Güvenlik" }
-    ];
-
-    const CAPABILITIES = [
-      {
-        id: "reviews-feedback-tg",
-        category: "automation",
-        icon: "message-square-dot",
-        badge: { fa: "هوشمند · آنی", en: "Real-Time", tr: "Anlık Akış" },
-        title: {
-          fa: "نظرات گوگل و بازخوردهای اپ ← تلگرام",
-          en: "Google Reviews & App Feedback → Telegram",
-          tr: "Google Yorumları & App Feedback → Telegram"
-        },
-        schematic: () => `
-          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] flex items-center justify-between gap-2 text-[11px] font-latin">
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07]">
-              ${BRAND_ICONS.google}<span>Reviews + App</span>
-            </div>
-            <span class="text-gold">→</span>
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07]">
-              ${BRAND_ICONS.n8n}<span>AI Mood Check</span>
-            </div>
-            <span class="text-emeraldAccent">→</span>
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emeraldAccent/10 border border-emeraldAccent/25 text-white">
-              ${BRAND_ICONS.telegram}<span>Instant Alert</span>
-            </div>
-          </div>
-        `,
-        tags: ["Google Business", "App Feedback", "AI Triage", "Telegram"],
-        problem: {
-          fa: "نظرات مشتریان در گوگل یا گزارش خرابی در اپلیکیشن دیر دیده می‌شدند و باعث نارضایتی می‌شد.",
-          en: "Customer reviews and in-app bug reports sat unread in dashboards for days.",
-          tr: "Müşteri yorumları ve uygulama içi hata bildirimleri panellerde günlerce fark edilmiyordu."
-        },
-        solution: {
-          fa: "اتصال خودکار نظرات و بازخوردها به هوش مصنوعی برای تشخیص فوریت و ارسال مستقیم به گروه تلگرام تیم.",
-          en: "Automated review & feedback monitoring with AI urgency detection routed straight to Telegram.",
-          tr: "Yorum ve geri bildirimleri yapay zeka ile önceliklendirip anında Telegram'a ileten akış kuruldu."
-        },
-        impact: {
-          fa: "پاسخگویی در چند دقیقه به جای چند روز و افزایش رضایت مشتریان.",
-          en: "Response times dropped from days to minutes.",
-          tr: "Yanıt süresi günlerden dakikalara düştü."
-        }
-      },
-      {
-        id: "ig-tracker",
-        category: "automation",
-        icon: "trending-up",
-        badge: { fa: "رصد پیج‌ها", en: "IG Radar", tr: "IG Takip" },
-        title: {
-          fa: "پایش رشد پیج‌های اینستاگرام و رصد رقبا",
-          en: "Instagram Growth & Competitor Status Tracker",
-          tr: "Instagram Büyüme & Rakip Durum Takibi"
-        },
-        schematic: () => `
-          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] flex items-center justify-between gap-2 text-[11px] font-latin">
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07]">
-              ${BRAND_ICONS.instagram}<span>Pages & Reels</span>
-            </div>
-            <span class="text-gold">→</span>
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07]">
-              ${BRAND_ICONS.openai}<span>Trend Radar</span>
-            </div>
-            <span class="text-emeraldAccent">→</span>
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gold/10 border border-gold/25 text-gold">
-              <span>Weekly Report</span>
-            </div>
-          </div>
-        `,
-        tags: ["Instagram", "Competitors", "Auto Moderation", "Reports"],
-        problem: {
-          fa: "چک کردن دستی وضعیت پیج‌ها، رشد رقبا و پاک کردن کامنت‌های اسپم وقت زیادی می‌گرفت.",
-          en: "Manually checking page stats, competitor viral posts, and spam comments wasted hours.",
-          tr: "Sayfa istatistiklerini, rakip içeriklerini ve spam yorumları elle takip etmek saatler alıyordu."
-        },
-        solution: {
-          fa: "ساخت سیستم رصد خودکار که رشد پیج‌ها، پست‌های موفق رقبا و کامنت‌ها را ۲۴ ساعته بررسی و گزارش می‌دهد.",
-          en: "Built an automated tracker that logs growth, flags competitor viral posts, and filters spam 24/7.",
-          tr: "Büyümeyi kaydeden, rakip viral içeriklerini yakalayan ve spamı temizleyen 7/24 sistem kuruldu."
-        },
-        impact: {
-          fa: "دریافت گزارش‌های دقیق و آماده تصمیم‌گیری بدون نیاز به بررسی دستی.",
-          en: "Clean, actionable weekly reports with zero manual spreadsheet work.",
-          tr: "Manuel uğraş olmadan net ve karar almaya hazır haftalık raporlar."
-        }
-      },
-      {
-        id: "smart-monitoring",
-        category: "monitoring",
-        icon: "monitor",
-        badge: { fa: "مانیتورینگ زنده", en: "Smart Wall", tr: "Akıllı Ekran" },
-        title: {
-          fa: "دیوار مانیتورینگ هوشمند (Smart Command Wall)",
-          en: "Smart Live Executive Monitoring Wall",
-          tr: "Akıllı Canlı Yönetici İzleme Duvarı"
-        },
-        schematic: () => `
-          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] grid grid-cols-4 gap-1.5 font-latin text-[10px]">
-            <div class="p-2 rounded bg-white/[0.03] border border-white/[0.06]">
-              <div class="text-gold">Visitors</div>
-              <div class="text-white font-bold">LIVE</div>
-            </div>
-            <div class="p-2 rounded bg-white/[0.03] border border-white/[0.06]">
-              <div class="text-emeraldAccent">New Leads</div>
-              <div class="text-white font-bold">AUTO</div>
-            </div>
-            <div class="p-2 rounded bg-white/[0.03] border border-white/[0.06]">
-              <div class="text-gray-300">Team Ops</div>
-              <div class="text-white font-bold">84%</div>
-            </div>
-            <div class="p-2 rounded bg-emeraldAccent/10 border border-emeraldAccent/25">
-              <div class="text-emeraldAccent">VIP Alert</div>
-              <div class="text-white font-bold">24/7</div>
-            </div>
-          </div>
-        `,
-        tags: ["Live Dashboard", "HRIS & Progress", "Zero-Scroll", "Alerts"],
-        problem: {
-          fa: "مدیران برای دیدن وضعیت فروش، ترافیک سایت، تیم و پیشرفت پروژه‌ها باید چند برنامه مختلف را چک می‌کردند.",
-          en: "Managers had to open 5 different apps just to see daily sales, website visitors, and team progress.",
-          tr: "Yöneticiler günlük satış, ziyaretçi ve ekip durumunu görmek için 5 farklı uygulamaya bakıyordu."
-        },
-        solution: {
-          fa: "طراحی یک صفحه نمایش زنده و تمام‌صفحه که تمام اطلاعات حیاتی را به‌صورت لحظه‌ای و بصری کنار هم نشان می‌دهد.",
-          en: "Designed a clean, full-screen live wall displaying all key business numbers and alerts in real time.",
-          tr: "Tüm kritik iş verilerini ve uyarıları tek bir tam ekranda canlı gösteren akıllı duvar tasarlandı."
-        },
-        impact: {
-          fa: "دید شفاف و فوری برای مدیریت در یک نگاه و حذف گزارش‌های دستی.",
-          en: "Instant single-glance clarity for leadership with zero manual reporting.",
-          tr: "Yönetim için tek bakışta netlik ve sıfır manuel raporlama."
-        }
-      },
-      {
-        id: "totp-qr-attribution",
-        category: "loyalty",
-        icon: "qr-code",
-        badge: { fa: "ضدتقلب + QR", en: "Anti-Fraud", tr: "Dinamik QR" },
-        title: {
-          fa: "کارت وفاداری ضدتقلب، Wallet و ردیابی QR تبلیغات",
-          en: "Anti-Fraud Loyalty Wallet & Offline QR Tracking",
-          tr: "Kopyalanamaz Sadakat Kartı & Saha QR Ölçümleme"
-        },
-        schematic: () => `
-          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] flex items-center justify-between gap-2 text-[11px] font-latin">
-            <div class="flex items-center gap-2">
-              ${BRAND_ICONS.apple}
-              <div>
-                <div class="text-white font-semibold" id="totpCodeDemo">482 910</div>
-                <div class="w-20 h-1 bg-white/10 rounded-full mt-1 overflow-hidden">
-                  <div id="totpBarDemo" class="h-full bg-gold transition-all duration-1000" style="width: 75%"></div>
-                </div>
-              </div>
-            </div>
-            <span class="text-gold">→</span>
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emeraldAccent/10 border border-emeraldAccent/25 text-emeraldAccent">
-              <span>POS · Wallet · ROI</span>
-            </div>
-          </div>
-        `,
-        tags: ["30s Dynamic QR", "Apple/Samsung Wallet", "POS Sync", "Ad ROI"],
-        problem: {
-          fa: "کدهای تخفیف با اسکرین‌شات کپی می‌شدند و مشخص نبود تبلیغات محیطی (بیلبورد/کاتالوگ) چقدر مشتری می‌آورند.",
-          en: "Discount codes were shared via screenshots, and physical ads couldn't be measured.",
-          tr: "İndirim kodları ekran görüntüsüyle paylaşılıyor, saha reklamlarının getirisi ölçülemiyordu."
-        },
-        solution: {
-          fa: "ساخت کارت دیجیتال موبایل با کد متغیر ۳۰ ثانیه‌ای + سیستم QR پویا که اسکن‌های محیطی را به فروش متصل می‌کند.",
-          en: "Built mobile Wallet passes with 30s rotating codes + dynamic QR links tracking physical ads to sales.",
-          tr: "30 saniyede bir değişen mobil cüzdan kartı ve saha reklamlarını satışa bağlayan dinamik QR kuruldu."
-        },
-        impact: {
-          fa: "توقف کامل سوءاستفاده از تخفیف‌ها و اندازه‌گیری دقیق بازگشت سرمایه تبلیغات.",
-          en: "Zero screenshot abuse and clear ROI measurement for offline campaigns.",
-          tr: "İndirim suiistimali sıfırlandı ve saha reklamlarının getirisi netleşti."
-        }
-      },
-      {
-        id: "ocr-rag-suite",
-        category: "automation",
-        icon: "scan-line",
-        badge: { fa: "~۲,۰۰۰+ سند", en: "~2,000+ Docs", tr: "~2.000+ Belge" },
-        title: {
-          fa: "خواندن خودکار مدارک (OCR) و دستیار هوش مصنوعی",
-          en: "Auto Document Reader (OCR) & AI Assistant",
-          tr: "Otomatik Belge Okuma (OCR) & Yapay Zeka Asistanı"
-        },
-        schematic: () => `
-          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] flex items-center justify-between gap-2 text-[11px] font-latin">
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07]">
-              ${BRAND_ICONS.telegram}<span>Photo / PDF</span>
-            </div>
-            <span class="text-gold">→</span>
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07]">
-              ${BRAND_ICONS.openai}<span>Read & Check</span>
-            </div>
-            <span class="text-emeraldAccent">→</span>
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emeraldAccent/10 border border-emeraldAccent/25 text-white">
-              ${BRAND_ICONS.google}<span>Clean Excel</span>
-            </div>
-          </div>
-        `,
-        tags: ["AI Vision", "Auto-Rotate", "Deduplication", "AI Knowledge Bot"],
-        problem: {
-          fa: "تایپ دستی هزاران پاسپورت/مدرک و جستجو در فایل‌های متعدد شرکت زمان زیادی از کارمندان می‌گرفت.",
-          en: "Manually typing thousands of passports and searching scattered company files wasted staff hours.",
-          tr: "Binlerce pasaportun elle yazılması ve şirket dosyalarında bilgi aramak ciddi zaman kaybıydı."
-        },
-        solution: {
-          fa: "سیستم هوشمند تشخیص و چرخش عکس مدارک با ثبت خودکار در شیت + ربات پاسخگو بر اساس اسناد شرکت.",
-          en: "AI reader that fixes photo angles, checks duplicates, and saves to Sheets + an internal Q&A bot.",
-          tr: "Fotoğraf açısını düzelten, mükerreri yakalayan AI okuyucu + şirket içi soru-cevap botu kuruldu."
-        },
-        impact: {
-          fa: "پردازش خودکار حدود ۲٬۰۰۰ مدرک در چند ثانیه به جای ساعت‌ها تایپ دستی.",
-          en: "Processed ~2,000+ documents automatically in seconds instead of hours.",
-          tr: "Yaklaşık 2.000+ belge saatler yerine saniyeler içinde otomatik işlendi."
-        }
-      },
-      {
-        id: "infra-wa-gateway",
-        category: "infra",
-        icon: "server",
-        badge: { fa: "کاهش هزینه SaaS", en: "Lower Cost", tr: "Düşük Maliyet" },
-        title: {
-          fa: "ارسال اختصاصی کد تایید واتس‌اپ و زیرساخت سرور امن",
-          en: "Custom WhatsApp OTP & Self-Hosted Cloud",
-          tr: "Özel WhatsApp Doğrulama & Güvenli Sunucu Altyapısı"
-        },
-        schematic: () => `
-          <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06] flex items-center justify-between gap-2 text-[11px] font-latin">
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07]">
-              ${BRAND_ICONS.docker}<span>Isolated Apps</span>
-            </div>
-            <span class="text-gold">→</span>
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.07]">
-              ${BRAND_ICONS.whatsapp}<span>Own OTP</span>
-            </div>
-            <span class="text-emeraldAccent">→</span>
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gold/10 border border-gold/25 text-gold">
-              ${BRAND_ICONS.cloudflare}<span>Auto Backup</span>
-            </div>
-          </div>
-        `,
-        tags: ["Docker", "WhatsApp OTP", "MikroTik / Network", "Encrypted Backup"],
-        problem: {
-          fa: "قبض‌های ماهانه دلاری برای سرویس‌های پیامکی و ریسک از دست رفتن داده‌ها بدون بکاپ خودکار.",
-          en: "High monthly bills for third-party SMS/OTP services and risk of data loss without backups.",
-          tr: "Üçüncü parti doğrulama servislerinin yüksek aylık maliyetleri ve yedekleme riski."
-        },
-        solution: {
-          fa: "راه‌اندازی درگاه اختصاصی تایید هویت واتس‌اپ روی سرور شخصی با ایزوله‌سازی کامل و بکاپ شبانه رمزنگاری‌شده.",
-          en: "Built a private WhatsApp verification gateway on isolated Docker servers with nightly encrypted backups.",
-          tr: "İzole Docker sunucularında özel WhatsApp doğrulama kapısı ve şifreli gece yedeklemesi kuruldu."
-        },
-        impact: {
-          fa: "حذف هزینه‌های تکراری اشتراک و پایداری همیشگی سرویس‌ها با بازیابی خودکار.",
-          en: "Eliminated recurring SaaS bills with 24/7 uptime and automated disaster recovery.",
-          tr: "Tekrarlayan SaaS faturaları sıfırlandı ve 7/24 kesintisiz, yedekli yapı sağlandı."
-        }
-      }
-    ];
 
     const STACK_CATEGORIES = [
       { id: "all", fa: "همه", en: "All", tr: "Tümü" },
@@ -923,7 +983,6 @@
     ];
 
     let currentLang = "fa";
-    let currentAlgoId = "feedback";
     let currentCapFilter = "all";
     let currentStackFilter = "all";
     let activeModalId = null;
@@ -958,8 +1017,8 @@
       ["fa", "en", "tr"].forEach((code) => {
         const btn = document.getElementById(`lang-btn-${code}`);
         btn.className = code === lang
-          ? "px-2.5 py-1 rounded-md transition-colors font-medium bg-gold text-obsidian"
-          : "px-2.5 py-1 rounded-md transition-colors font-medium text-gray-400 hover:text-white";
+          ? "px-2.5 py-1 rounded-md transition-all font-medium bg-gold text-obsidian"
+          : "px-2.5 py-1 rounded-md transition-all font-medium text-gray-400 hover:text-white";
       });
 
       const dict = TRANSLATIONS[lang];
@@ -968,12 +1027,10 @@
         if (dict[key]) el.textContent = dict[key];
       });
 
-      renderMethodBanner();
-      renderAlgoSwitcher();
-      renderAlgoCanvas();
-      renderCharts();
+      renderResumePillars();
       renderCapabilityTabs();
       renderCapabilities();
+      renderCharts();
       renderStackTabs();
       renderStack();
       applyConfig(lang);
@@ -981,65 +1038,61 @@
       lucide.createIcons();
     }
 
-    function renderMethodBanner() {
-      document.getElementById("methodBanner").innerHTML = METHOD_STEPS[currentLang].map((s) => `
-        <div class="glass-card rounded-xl p-4">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="font-latin text-xs font-bold text-gold">${s.num}</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent"></span>
-          </div>
-          <div class="text-sm font-semibold text-white mb-1">${s.title}</div>
-          <div class="text-xs text-gray-400 leading-relaxed">${s.desc}</div>
+    function renderResumePillars() {
+      document.getElementById("resumePillars").innerHTML = RESUME_PILLARS[currentLang].map((p) => `
+        <div class="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+          <div class="text-xs font-semibold text-white mb-0.5">${p.title}</div>
+          <div class="text-[11px] text-gray-400">${p.desc}</div>
         </div>
       `).join("");
     }
 
-    function renderAlgoSwitcher() {
-      document.getElementById("flowSwitcher").innerHTML = ALGO_FLOWS.map((f) => {
-        const active = f.id === currentAlgoId;
-        return `<button onclick="setAlgo('${f.id}')" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${active ? "bg-gold/15 border-gold/50 text-gold" : "bg-white/[0.02] border-white/[0.08] text-gray-400 hover:text-white"}">${f.tab[currentLang]}</button>`;
+    function renderCapabilityTabs() {
+      document.getElementById("capabilityTabs").innerHTML = CAPABILITY_CATEGORIES.map((cat) => {
+        const active = cat.id === currentCapFilter;
+        return `<button onclick="setCapFilter('${cat.id}')" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${active ? "bg-gold/15 border-gold/50 text-gold" : "bg-white/[0.02] border-white/[0.08] text-gray-400 hover:text-white"}">${cat[currentLang]}</button>`;
       }).join("");
     }
 
-    function setAlgo(id) {
-      currentAlgoId = id;
-      renderAlgoSwitcher();
-      renderAlgoCanvas();
+    function setCapFilter(catId) {
+      currentCapFilter = catId;
+      renderCapabilityTabs();
+      renderCapabilities();
       lucide.createIcons();
     }
 
-    function renderAlgoCanvas() {
-      const f = ALGO_FLOWS.find((x) => x.id === currentAlgoId) || ALGO_FLOWS[0];
-      const arrow = currentLang === "fa" ? "←" : "→";
-      document.getElementById("interactiveFlowCanvas").innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-          <!-- Step 1: Trigger -->
-          <div class="lg:col-span-3 p-4 rounded-xl bg-white/[0.03] border border-white/[0.08]">
-            <div class="text-[10px] font-latin uppercase tracking-wider text-gray-400 mb-1">01 · TRIGGER</div>
-            <div class="text-xs sm:text-sm font-medium text-white leading-relaxed">${f.trigger[currentLang]}</div>
-          </div>
+    function renderCapabilities() {
+      const items = currentCapFilter === "all" ? CAPABILITIES : CAPABILITIES.filter((c) => c.category === currentCapFilter);
+      const dict = TRANSLATIONS[currentLang];
+      const arrowIcon = currentLang === "fa" ? "arrow-up-left" : "arrow-up-right";
 
-          <div class="hidden lg:flex lg:col-span-1 justify-center text-gold text-lg font-bold">${arrow}</div>
-
-          <!-- Step 2: Algorithmic Condition -->
-          <div class="lg:col-span-4 p-4 rounded-xl bg-gold/[0.07] border border-gold/35">
-            <div class="text-[10px] font-latin uppercase tracking-wider text-gold mb-1">02 · IF / CONDITION</div>
-            <div class="text-xs sm:text-sm font-semibold text-white leading-relaxed">${f.condition[currentLang]}</div>
-          </div>
-
-          <div class="hidden lg:flex lg:col-span-1 justify-center text-emeraldAccent text-lg font-bold">${arrow}</div>
-
-          <!-- Step 3: Two Branches -->
-          <div class="lg:col-span-3 space-y-2.5">
-            <div class="p-3 rounded-xl bg-emeraldAccent/10 border border-emeraldAccent/30">
-              <div class="text-xs font-medium text-emeraldAccent leading-relaxed">${f.branchYes[currentLang]}</div>
+      document.getElementById("capabilityGrid").innerHTML = items.map((item) => `
+        <article onclick="openModal('${item.id}')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${item.id}');}" class="card-fluid rounded-2xl p-5 cursor-pointer flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-gold group-hover:border-gold/40">
+                  <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+                </div>
+                <h3 class="text-base font-semibold text-white group-hover:text-gold transition-colors">${item.title[currentLang]}</h3>
+              </div>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emeraldAccent/10 border border-emeraldAccent/25 text-emeraldAccent shrink-0">${item.badge[currentLang]}</span>
             </div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.08]">
-              <div class="text-xs font-medium text-gray-300 leading-relaxed">${f.branchNo[currentLang]}</div>
-            </div>
+
+            ${renderFlowchartSVG(item.flow)}
           </div>
-        </div>
-      `;
+
+          <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              ${item.tags.slice(0, 3).map((t) => `<span class="font-latin text-[10px] px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.06] text-gray-400">${t}</span>`).join("")}
+            </div>
+            <span class="text-xs font-medium text-emeraldAccent flex items-center gap-1 shrink-0">
+              ${dict.viewDetails}
+              <i data-lucide="${arrowIcon}" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </article>
+      `).join("");
     }
 
     function renderCharts() {
@@ -1063,58 +1116,10 @@
       `).join("");
     }
 
-    function renderCapabilityTabs() {
-      document.getElementById("capabilityTabs").innerHTML = CAPABILITY_CATEGORIES.map((cat) => {
-        const active = cat.id === currentCapFilter;
-        return `<button onclick="setCapFilter('${cat.id}')" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${active ? "bg-gold/15 border-gold/50 text-gold" : "bg-white/[0.02] border-white/[0.08] text-gray-400 hover:text-white"}">${cat[currentLang]}</button>`;
-      }).join("");
-    }
-
-    function setCapFilter(catId) {
-      currentCapFilter = catId;
-      renderCapabilityTabs();
-      renderCapabilities();
-      lucide.createIcons();
-    }
-
-    function renderCapabilities() {
-      const items = currentCapFilter === "all" ? CAPABILITIES : CAPABILITIES.filter((c) => c.category === currentCapFilter);
-      const dict = TRANSLATIONS[currentLang];
-      const arrowIcon = currentLang === "fa" ? "arrow-up-left" : "arrow-up-right";
-
-      document.getElementById("capabilityGrid").innerHTML = items.map((item) => `
-        <article onclick="openModal('${item.id}')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${item.id}');}" class="glass-card rounded-2xl p-5 cursor-pointer flex flex-col justify-between group">
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-2">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-gold group-hover:border-gold/40">
-                  <i data-lucide="${item.icon}" class="w-4 h-4"></i>
-                </div>
-                <h3 class="text-base font-semibold text-white group-hover:text-gold transition-colors">${item.title[currentLang]}</h3>
-              </div>
-              <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emeraldAccent/10 border border-emeraldAccent/25 text-emeraldAccent shrink-0">${item.badge[currentLang]}</span>
-            </div>
-
-            ${item.schematic()}
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
-            <div class="flex flex-wrap gap-1.5">
-              ${item.tags.slice(0, 3).map((t) => `<span class="font-latin text-[10px] px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.06] text-gray-400">${t}</span>`).join("")}
-            </div>
-            <span class="text-xs font-medium text-emeraldAccent flex items-center gap-1 shrink-0">
-              ${dict.viewDetails}
-              <i data-lucide="${arrowIcon}" class="w-3.5 h-3.5"></i>
-            </span>
-          </div>
-        </article>
-      `).join("");
-    }
-
     function renderStackTabs() {
       document.getElementById("stackTabs").innerHTML = STACK_CATEGORIES.map((cat) => {
         const active = cat.id === currentStackFilter;
-        return `<button onclick="setStackFilter('${cat.id}')" class="px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${active ? "bg-gold/15 border-gold/50 text-gold" : "bg-white/[0.02] border-white/[0.08] text-gray-400 hover:text-white"}">${cat[currentLang]}</button>`;
+        return `<button onclick="setStackFilter('${cat.id}')" class="px-2.5 py-1 rounded-lg text-xs font-medium border transition-all ${active ? "bg-gold/15 border-gold/50 text-gold" : "bg-white/[0.02] border-white/[0.08] text-gray-400 hover:text-white"}">${cat[currentLang]}</button>`;
       }).join("");
     }
 
@@ -1130,7 +1135,7 @@
       document.getElementById("stackGrid").innerHTML = items.map((t) => {
         const iconHtml = t.icon ? t.icon : `<i data-lucide="${t.lucide}" class="w-4 h-4 text-gold"></i>`;
         return `
-          <div class="font-latin text-xs px-3 py-2.5 rounded-xl bg-white/[0.025] border border-white/[0.08] text-gray-300 hover:border-gold/40 hover:text-white transition-colors flex items-center gap-2">
+          <div class="font-latin text-xs px-3 py-2.5 rounded-xl bg-white/[0.025] border border-white/[0.07] text-gray-300 hover:border-gold/40 hover:text-white transition-all flex items-center gap-2">
             <span class="shrink-0">${iconHtml}</span>
             <span class="truncate">${t.name}</span>
           </div>
@@ -1146,6 +1151,7 @@
       document.getElementById("modalIconWrap").innerHTML = `<i data-lucide="${item.icon}" class="w-4 h-4"></i>`;
       document.getElementById("modalCategory").textContent = catObj ? catObj[currentLang] : "";
       document.getElementById("modalTitle").textContent = item.title[currentLang];
+      document.getElementById("modalFlowWrap").innerHTML = renderFlowchartSVG(item.flow);
       document.getElementById("modalProblem").textContent = item.problem[currentLang];
       document.getElementById("modalSolution").textContent = item.solution[currentLang];
       document.getElementById("modalImpact").textContent = item.impact[currentLang];
@@ -1203,17 +1209,16 @@
       }, 2600);
     }
 
-    setInterval(() => {
-      const bar = document.getElementById("totpBarDemo");
-      const code = document.getElementById("totpCodeDemo");
-      if (!bar || !code) return;
-      const sec = 30 - (Math.floor(Date.now() / 1000) % 30);
-      bar.style.width = `${(sec / 30) * 100}%`;
-      if (sec === 30) {
-        const n = Math.floor(100000 + Math.random() * 900000).toString();
-        code.textContent = `${n.slice(0, 3)} ${n.slice(3)}`;
-      }
-    }, 1000);
+    // Smooth Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
     document.getElementById("caseModal").addEventListener("click", (e) => {
       if (e.target.id === "caseModal") closeModal();
@@ -1222,7 +1227,6 @@
       if (e.key === "Escape" && activeModalId) closeModal();
     });
 
-    applyConfig();
     renderHeroIconStrip();
     setLanguage("fa");
   </script>

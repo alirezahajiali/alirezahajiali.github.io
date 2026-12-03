@@ -3,21 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alireza Hajiali — Systems Architect &amp; AI Orchestration Engineer</title>
-  <meta name="description" content="Executive portfolio of Alireza Hajiali — 10+ years architecting 3D/CAD construction intelligence, 16:9 command walls, enterprise HRIS, 30s anti-fraud loyalty wallets, AI vision OCR, and zero-trust cloud infrastructure." />
-  <meta property="og:title" content="Alireza Hajiali — Systems Architect &amp; AI Orchestration Engineer" />
-  <meta property="og:description" content="Live production systems across 8 industries: 3D/CAD Construction, Live Command Walls, Enterprise HRIS, Anti-Fraud Hospitality Loyalty, AI Vision OCR &amp; Zero-Trust Cloud." />
-  <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#03050C" />
-
-  <!-- Custom Signature Favicon Suite -->
+  <title>Alireza Hajiali — Systems Architect & Full-Stack Product Engineer</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
-
+  <meta name="description" content="Executive portfolio of Alireza Hajiali — 10+ years architecting construction intelligence, executive command walls, enterprise HRIS, anti-fraud hospitality loyalty, AI OCR pipelines, and zero-trust cloud systems." />
+  <meta property="og:title" content="Alireza Hajiali — Systems Architect & Product Engineer" />
+  <meta property="og:description" content="Real production systems across 8 industries: 3D/CAD Construction, Live Command Walls, Enterprise HRIS, Hospitality Anti-Fraud Loyalty, AI Vision OCR & Zero-Trust Cloud." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#05070B" />
   <style>
-    /* ═══ LOCAL FONTS ═══ */
+    /* ═══ LOCAL FONTS (Zero third-party font CDNs) ═══ */
     @font-face {
       font-family: 'BYekan';
       src: url('../fonts/BYekan.woff2') format('woff2');
@@ -62,23 +59,24 @@
     }
 
     :root {
-      --bg: #03050C;
-      --bg-card: rgba(11, 15, 29, 0.78);
-      --border: rgba(148, 163, 224, 0.14);
-      --border-hi: rgba(129, 140, 248, 0.42);
-      --cyan: #38BDF8;
-      --indigo: #818CF8;
-      --violet: #A855F7;
-      --gold: #F5D061;
-      --amber: #F59E0B;
+      --bg: #05070B;
+      --bg-elev: #090D14;
+      --surface: rgba(14, 19, 29, 0.72);
+      --surface-solid: #0D121B;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 175, 55, 0.24);
+      --gold: #D4AF37;
+      --gold-soft: #E8CF7A;
+      --gold-dim: rgba(212, 175, 55, 0.12);
       --emerald: #10B981;
-      --text: #F4F7FF;
-      --text-muted: #98A5C2;
-      --text-dim: #647190;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --text: #F4F5F7;
+      --text-muted: #9AA4B5;
+      --text-dim: #667085;
       --radius-lg: 26px;
       --radius-md: 18px;
       --radius-pill: 999px;
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
       --font-fa: 'BYekan', system-ui, -apple-system, sans-serif;
       --font-latin: 'Gilroy', system-ui, -apple-system, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -109,68 +107,86 @@
       line-height: 1.55;
     }
 
-    /* Ambient luminous space backdrop */
-    .ambient-space {
+    /* Subtle architectural ambient backdrop */
+    .ambient-canvas {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(58% 44% at 50% 24%, rgba(129, 140, 248, 0.14) 0%, rgba(56, 189, 248, 0.05) 38%, transparent 72%),
-        radial-gradient(36% 30% at 15% 65%, rgba(56, 189, 248, 0.08) 0%, transparent 70%),
-        radial-gradient(38% 32% at 85% 75%, rgba(168, 85, 247, 0.09) 0%, transparent 72%);
+        radial-gradient(62% 48% at 50% 0%, rgba(212, 175, 55, 0.075) 0%, transparent 65%),
+        radial-gradient(40% 35% at 85% 75%, rgba(16, 185, 129, 0.045) 0%, transparent 70%);
     }
 
-    /* Top luminous progress hairline */
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
+    }
+
+    /* Top progress hairline */
     .progress-bar {
       position: fixed;
       top: 0;
       left: 0;
       height: 2px;
       width: 11%;
-      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--gold));
+      background: linear-gradient(90deg, var(--gold), var(--gold-soft));
       z-index: 120;
-      transition: width 0.55s var(--ease);
-      box-shadow: 0 0 16px rgba(129, 140, 248, 0.7);
+      transition: width 0.55s var(--ease-lux);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.55);
     }
 
-    /* ═══ MINIMAL EXECUTIVE TOPBAR ═══ */
+    /* ═══ MINIMAL EXECUTIVE TOP HEADER ═══ */
     .topbar {
       position: fixed;
-      top: 14px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(1340px, calc(100% - 28px));
-      height: 56px;
-      padding: 0 16px;
+      width: min(1320px, calc(100% - 32px));
+      height: 58px;
+      padding: 0 18px;
       border-radius: var(--radius-pill);
-      background: rgba(6, 9, 20, 0.76);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border: 1px solid rgba(148, 163, 224, 0.16);
+      background: rgba(8, 11, 18, 0.74);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       z-index: 100;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       text-decoration: none;
       color: var(--text);
       white-space: nowrap;
     }
 
-    .brand-ico {
+    .brand-mark {
       width: 32px;
       height: 32px;
-      border-radius: 9px;
-      display: block;
-      box-shadow: 0 0 18px rgba(129, 140, 248, 0.32);
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      background: radial-gradient(circle at 30% 30%, rgba(212,175,55,0.22), rgba(212,175,55,0.03));
+      display: grid;
+      place-items: center;
+      font-family: var(--font-latin);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--gold-soft);
     }
 
     .brand-name {
@@ -185,21 +201,21 @@
       gap: 10px;
       font-size: 12.5px;
       color: var(--text-muted);
+      overflow: hidden;
       white-space: nowrap;
     }
 
     .slide-whisper .num {
       font-family: var(--font-mono);
       font-size: 11.5px;
-      color: var(--cyan);
+      color: var(--gold-soft);
       letter-spacing: 0.08em;
     }
 
     .slide-whisper .sep {
       width: 18px;
       height: 1px;
-      background: linear-gradient(90deg, var(--cyan), var(--violet));
-      opacity: 0.6;
+      background: rgba(212, 175, 55, 0.35);
     }
 
     .topbar-actions {
@@ -212,7 +228,7 @@
       display: inline-flex;
       align-items: center;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(148, 163, 224, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-pill);
       padding: 3px;
       gap: 2px;
@@ -229,72 +245,76 @@
       padding: 5px 10px;
       border-radius: var(--radius-pill);
       cursor: pointer;
-      transition: all 0.3s var(--ease);
+      transition: all 0.3s var(--ease-lux);
     }
 
-    .lang-btn:hover { color: #fff; }
+    .lang-btn:hover { color: var(--text); }
     .lang-btn.active {
-      background: linear-gradient(110deg, var(--cyan), var(--indigo));
-      color: #03050C;
+      background: var(--gold);
+      color: #070A10;
     }
 
     .icon-pill-btn {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(148, 163, 224, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       background: rgba(255, 255, 255, 0.03);
       color: var(--text-muted);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: all 0.35s var(--ease);
+      transition: all 0.35s var(--ease-lux);
     }
 
     .icon-pill-btn:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+      border-color: var(--border-gold);
+      color: var(--gold-soft);
+      background: rgba(212, 175, 55, 0.08);
     }
 
+    /* Luxury pill CTA with diagonal arrow glide */
     .cta-pill {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 5px 7px 5px 15px;
+      gap: 10px;
+      padding: 6px 8px 6px 16px;
       border-radius: var(--radius-pill);
-      border: 1px solid rgba(245, 208, 97, 0.35);
-      background: rgba(245, 208, 97, 0.09);
-      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.09);
+      color: var(--gold-soft);
       text-decoration: none;
       font-size: 13px;
       font-weight: 500;
-      transition: all 0.45s var(--ease);
+      cursor: pointer;
+      transition: all 0.45s var(--ease-lux);
       white-space: nowrap;
     }
 
-    html[dir="rtl"] .cta-pill { padding: 5px 15px 5px 7px; }
+    html[dir="rtl"] .cta-pill {
+      padding: 6px 16px 6px 8px;
+    }
 
     .cta-pill .arrow-circle {
       width: 26px;
       height: 26px;
       border-radius: 50%;
       background: var(--gold);
-      color: #05070E;
+      color: #06090F;
       display: grid;
       place-items: center;
-      transition: transform 0.45s var(--ease);
+      transition: transform 0.45s var(--ease-lux);
     }
 
     .cta-pill:hover {
       background: var(--gold);
-      color: #05070E;
-      box-shadow: 0 0 28px rgba(245, 208, 97, 0.35);
+      color: #06090F;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.28);
     }
 
     .cta-pill:hover .arrow-circle {
-      background: #05070E;
-      color: var(--gold);
+      background: #06090F;
+      color: var(--gold-soft);
       transform: translate(2px, -2px) rotate(10deg);
     }
 
@@ -302,22 +322,22 @@
       transform: translate(-2px, -2px) rotate(-10deg);
     }
 
-    /* ═══ VERTICAL CHAPTER RAIL ═══ */
+    /* ═══ KEYNOTE VERTICAL CHAPTER RAIL ═══ */
     .chapter-rail {
       position: fixed;
       top: 50%;
-      right: 20px;
+      right: 22px;
       transform: translateY(-50%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       z-index: 90;
     }
 
     html[dir="rtl"] .chapter-rail {
       right: auto;
-      left: 20px;
+      left: 22px;
     }
 
     .rail-dot {
@@ -325,24 +345,24 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      border: 1px solid rgba(148, 163, 224, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       background: transparent;
       cursor: pointer;
-      transition: all 0.4s var(--ease);
+      transition: all 0.4s var(--ease-lux);
       padding: 0;
     }
 
     .rail-dot:hover {
-      border-color: var(--cyan);
+      border-color: var(--gold);
       transform: scale(1.25);
     }
 
     .rail-dot.active {
       height: 26px;
       border-radius: 99px;
-      border-color: var(--cyan);
-      background: linear-gradient(180deg, var(--cyan), var(--violet));
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
+      border-color: var(--gold);
+      background: var(--gold);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.55);
     }
 
     .rail-dot::after {
@@ -351,16 +371,16 @@
       top: 50%;
       right: 22px;
       transform: translateY(-50%) translateX(6px);
-      background: rgba(7, 11, 23, 0.94);
-      border: 1px solid rgba(129, 140, 248, 0.3);
+      background: rgba(9, 13, 21, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: var(--text);
       font-size: 11.5px;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 99px;
       white-space: nowrap;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.3s var(--ease);
+      transition: all 0.3s var(--ease-lux);
     }
 
     html[dir="rtl"] .rail-dot::after {
@@ -374,8 +394,11 @@
       transform: translateY(-50%) translateX(0);
     }
 
-    /* ═══ SLIDE BASE ═══ */
-    main { position: relative; z-index: 1; }
+    /* ═══ KEYNOTE SLIDES ARCHITECTURE ═══ */
+    main {
+      position: relative;
+      z-index: 1;
+    }
 
     .slide {
       position: relative;
@@ -384,19 +407,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 88px 60px 44px;
-      border-bottom: 1px solid rgba(148, 163, 224, 0.06);
-      overflow: hidden;
+      padding: 96px 64px 52px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
     }
 
     .slide-inner {
       width: min(1260px, 100%);
       margin: 0 auto;
-      position: relative;
-      z-index: 2;
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-lux), transform 0.85s var(--ease-lux);
     }
 
     .slide.in-view .slide-inner {
@@ -404,52 +424,90 @@
       transform: translateY(0);
     }
 
-    /* ══════════════════════════════════════════════════
-       SLIDE 01 — LUMINOUS CENTRAL ORCHESTRATION HUB
-       (Directly inspired by Reference Image #2 & #9)
-    ══════════════════════════════════════════════════ */
-    .hero-hub-slide {
-      padding-top: 82px;
-      padding-bottom: 34px;
-      background:
-        radial-gradient(50% 42% at 50% 48%, rgba(129, 140, 248, 0.22) 0%, rgba(168, 85, 247, 0.08) 36%, transparent 72%);
+    /* Editorial typography — thin + bold monumental contrast */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
     }
 
-    /* Perspective luminous floor grid (like bottom of Image 2) */
-    .cyber-floor {
-      position: absolute;
-      left: -10%;
-      right: -10%;
-      bottom: -30px;
-      height: 230px;
-      pointer-events: none;
-      z-index: 0;
-      background-image:
-        linear-gradient(rgba(56, 189, 248, 0.22) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(168, 85, 247, 0.22) 1px, transparent 1px);
-      background-size: 54px 36px;
-      transform: perspective(560px) rotateX(68deg);
-      transform-origin: center bottom;
-      mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.28) 55%, transparent 100%);
-      opacity: 0.72;
+    html[lang="fa"] .eyebrow {
+      letter-spacing: 0;
+      font-size: 13px;
     }
 
-    .hero-top-copy {
+    .eyebrow .idx {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--gold);
+      padding: 2px 8px;
+      border-radius: 99px;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .display-title {
+      font-size: clamp(32px, 4.1vw, 56px);
+      line-height: 1.16;
+      font-weight: 300;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    html[lang="fa"] .display-title {
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.32;
+    }
+
+    .display-title strong {
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .display-title .accent {
+      background: linear-gradient(110deg, #F6E2A3 0%, #D4AF37 55%, #C89B2B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
+
+    /* ═══ SLIDE 01: COVER KEYNOTE ═══ */
+    .cover-slide {
       text-align: center;
-      margin-bottom: 18px;
+      padding-top: 110px;
     }
 
-    .hero-kicker {
+    .cover-glow {
+      position: absolute;
+      width: 680px;
+      height: 420px;
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.14) 0%, rgba(16, 185, 129, 0.04) 45%, transparent 72%);
+      filter: blur(28px);
+      pointer-events: none;
+    }
+
+    .cover-badge {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 5px 16px;
+      padding: 7px 18px;
       border-radius: var(--radius-pill);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      background: rgba(56, 189, 248, 0.07);
-      font-size: 12.5px;
-      color: #BAE6FD;
-      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 26px;
     }
 
     .live-dot {
@@ -458,533 +516,206 @@
       border-radius: 50%;
       background: var(--emerald);
       box-shadow: 0 0 12px var(--emerald);
-      animation: pulseDot 2.2s infinite;
+      animation: pulseDot 2.4s infinite;
     }
 
     @keyframes pulseDot {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.75); }
+      50% { opacity: 0.45; transform: scale(0.8); }
     }
 
-    .hero-headline {
-      font-size: clamp(26px, 3.3vw, 44px);
-      line-height: 1.22;
+    .cover-title {
+      font-size: clamp(40px, 6.2vw, 82px);
+      line-height: 1.08;
       font-weight: 300;
-      letter-spacing: -0.02em;
-      max-width: 960px;
-      margin: 0 auto 8px;
+      letter-spacing: -0.03em;
+      max-width: 1020px;
+      margin: 0 auto 22px;
     }
 
-    html[lang="fa"] .hero-headline {
-      font-weight: 400;
+    html[lang="fa"] .cover-title {
+      font-size: clamp(36px, 5.2vw, 68px);
+      line-height: 1.3;
       letter-spacing: 0;
-      line-height: 1.38;
     }
 
-    .hero-headline strong { font-weight: 700; color: #fff; }
-    .hero-headline .grad {
-      background: linear-gradient(95deg, #38BDF8 0%, #A855F7 52%, #F5D061 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      font-weight: 700;
-    }
-
-    .hero-subline {
-      font-size: clamp(13.5px, 1.1vw, 15.5px);
+    .cover-sub {
+      max-width: 740px;
+      margin: 0 auto 40px;
+      font-size: clamp(16px, 1.45vw, 19.5px);
       color: var(--text-muted);
-      max-width: 720px;
+      font-weight: 400;
+    }
+
+    .cover-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 860px;
+      margin: 0 auto 40px;
+    }
+
+    .stat-card {
+      padding: 20px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: border-color 0.4s var(--ease-lux), transform 0.4s var(--ease-lux);
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-3px);
+    }
+
+    .stat-val {
+      font-family: var(--font-latin);
+      font-size: clamp(26px, 2.5vw, 34px);
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-lbl {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .cover-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px 13px 26px;
+      border-radius: var(--radius-pill);
+      background: var(--gold);
+      color: #06090F;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.45s var(--ease-lux);
+      box-shadow: 0 14px 36px rgba(212, 175, 55, 0.24);
+    }
+
+    html[dir="rtl"] .btn-primary { padding: 13px 26px 13px 16px; }
+
+    .btn-primary .btn-circ {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #06090F;
+      color: var(--gold-soft);
+      display: grid;
+      place-items: center;
+      transition: transform 0.4s var(--ease-lux);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 46px rgba(212, 175, 55, 0.34);
+    }
+
+    .btn-primary:hover .btn-circ { transform: translateY(2px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.4s var(--ease-lux);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-gold);
+      color: var(--gold-soft);
+      background: rgba(212, 175, 55, 0.06);
+    }
+
+    /* Quick chapter jump strip on cover */
+    .chapter-jump-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
-    /* ═══ THE INTERACTIVE LUMINOUS HUB DIAGRAM (LTR spatial geometry for symmetry) ═══ */
-    .hub-stage {
-      position: relative;
-      width: min(1160px, 100%);
-      margin: 14px auto 12px;
-      direction: ltr;
-    }
-
-    /* Full vector optical-fiber SVG backdrop */
-    .hub-cables {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .cable-path {
-      fill: none;
-      stroke-width: 2.2;
-      stroke-linecap: round;
-      opacity: 0.78;
-      transition: opacity 0.35s ease, stroke-width 0.35s ease;
-    }
-
-    .cable-path.highlight {
-      opacity: 1;
-      stroke-width: 3.4;
-      filter: drop-shadow(0 0 8px currentColor);
-    }
-
-    .cable-dash {
-      fill: none;
-      stroke-width: 1.8;
-      stroke-dasharray: 5 5;
-      opacity: 0.65;
-      animation: dashFlow 1.6s linear infinite;
-    }
-
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -20; }
-    }
-
-    /* 3-column spatial layout matching Image 2 */
-    .hub-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 200px 1fr 250px;
-      gap: 24px;
+    .jump-chip {
+      display: inline-flex;
       align-items: center;
-      min-height: 495px;
-    }
-
-    /* LEFT WING: AI Intelligence Inputs */
-    .hub-left {
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-      justify-content: center;
-    }
-
-    .ai-node {
-      position: relative;
-      padding: 18px 16px;
-      border-radius: 18px;
-      background: rgba(8, 12, 26, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: all 0.4s var(--ease);
-      text-align: center;
-    }
-
-    .ai-node.n-openai {
-      border-color: rgba(45, 212, 191, 0.55);
-      box-shadow: 0 0 28px rgba(45, 212, 191, 0.14), inset 0 0 18px rgba(45, 212, 191, 0.06);
-    }
-    .ai-node.n-claude {
-      border-color: rgba(251, 146, 60, 0.55);
-      box-shadow: 0 0 28px rgba(251, 146, 60, 0.14), inset 0 0 18px rgba(251, 146, 60, 0.06);
-    }
-    .ai-node.n-gemini {
-      border-color: rgba(96, 165, 250, 0.6);
-      box-shadow: 0 0 28px rgba(96, 165, 250, 0.16), inset 0 0 18px rgba(96, 165, 250, 0.07);
-    }
-
-    .ai-node:hover {
-      transform: translateX(4px) scale(1.03);
-    }
-
-    .ai-node span.title {
-      font-family: var(--font-latin);
-      font-size: 16px;
-      font-weight: 600;
-      color: #fff;
-    }
-
-    .ai-node span.sub {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    /* CENTER COLUMN: Top Crown + Glowing Core Orb + Bottom Execute Actions */
-    .hub-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 6px 0;
-    }
-
-    .hub-crown {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      width: min(410px, 100%);
-    }
-
-    .crown-card {
-      padding: 12px 10px;
-      border-radius: 14px;
-      background: rgba(11, 15, 32, 0.88);
-      border: 1px solid rgba(168, 85, 247, 0.42);
-      box-shadow: 0 0 22px rgba(168, 85, 247, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      text-align: center;
-      transition: all 0.35s var(--ease);
-    }
-
-    .crown-card:nth-child(2) {
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.14);
-    }
-
-    .crown-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold);
-    }
-
-    .crown-card span {
-      font-family: var(--font-latin);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: #E2E8FF;
-      text-transform: uppercase;
-    }
-
-    /* THE GLOWING CENTRAL ORB */
-    .core-orb-wrap {
-      position: relative;
-      width: 238px;
-      height: 238px;
-      display: grid;
-      place-items: center;
-    }
-
-    .orb-halo {
-      position: absolute;
-      inset: -20px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(139, 92, 246, 0.42) 0%, rgba(56, 189, 248, 0.2) 45%, transparent 72%);
-      filter: blur(18px);
-      animation: orbBreath 4.2s ease-in-out infinite;
-    }
-
-    @keyframes orbBreath {
-      0%, 100% { transform: scale(1); opacity: 0.82; }
-      50% { transform: scale(1.08); opacity: 1; }
-    }
-
-    .orb-ring-spin {
-      position: absolute;
-      inset: -6px;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, #38BDF8, #818CF8, #C084FC, #F5D061, #10B981, #38BDF8);
-      padding: 3px;
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      animation: spinSlow 14s linear infinite;
-      filter: drop-shadow(0 0 14px rgba(139, 92, 246, 0.65));
-    }
-
-    @keyframes spinSlow {
-      to { transform: rotate(360deg); }
-    }
-
-    .core-orb {
-      position: relative;
-      width: 224px;
-      height: 224px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 38% 28%, #1A2347 0%, #090D20 62%, #040712 100%);
-      border: 2px solid rgba(168, 85, 247, 0.65);
-      box-shadow:
-        0 0 42px rgba(139, 92, 246, 0.45),
-        inset 0 0 36px rgba(56, 189, 248, 0.18);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       gap: 7px;
-      text-align: center;
-      padding: 16px;
-    }
-
-    .core-emblem {
-      width: 68px;
-      height: 68px;
-      filter: drop-shadow(0 0 16px rgba(129, 140, 248, 0.7));
-    }
-
-    .core-name {
-      font-family: var(--font-latin);
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #FFFFFF;
-      line-height: 1.05;
-    }
-
-    .core-role {
-      font-family: var(--font-latin);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      color: #C7D2FE;
-      text-transform: uppercase;
-    }
-
-    .core-meta {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--gold);
-      background: rgba(245, 208, 97, 0.1);
-      border: 1px solid rgba(245, 208, 97, 0.28);
-      padding: 2px 9px;
-      border-radius: 99px;
-      margin-top: 2px;
-    }
-
-    /* BOTTOM EXECUTION BAR (Like Image 2 EXECUTE ACTIONS) */
-    .exec-dock {
-      width: min(440px, 100%);
-      padding: 13px 16px 14px;
-      border-radius: 18px;
-      background: rgba(9, 13, 28, 0.86);
-      border: 1px solid rgba(129, 140, 248, 0.34);
-      box-shadow: 0 0 32px rgba(99, 102, 241, 0.16);
-      text-align: center;
-    }
-
-    .exec-title {
-      font-family: var(--font-latin);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: #CBD5F5;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    html[lang="fa"] .exec-title { font-family: var(--font-fa); letter-spacing: 0; font-size: 12px; }
-
-    .exec-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .exec-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: #93C5FD;
-      letter-spacing: 0.06em;
-    }
-
-    html[lang="fa"] .exec-item { letter-spacing: 0; font-size: 11.5px; }
-
-    /* RIGHT WING: 6 Real Production Systems (Clickable!) */
-    .hub-right {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .sys-node {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: 15px;
-      background: rgba(10, 14, 30, 0.88);
-      border: 1px solid rgba(129, 140, 248, 0.34);
-      box-shadow: 0 0 22px rgba(99, 102, 241, 0.12);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-muted);
+      font-size: 12.5px;
       text-decoration: none;
+      transition: all 0.35s var(--ease-lux);
+    }
+
+    .jump-chip span.n {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold);
+    }
+
+    .jump-chip:hover {
+      border-color: var(--border-gold);
       color: var(--text);
-      transition: all 0.35s var(--ease);
-      cursor: pointer;
-    }
-
-    .sys-node:hover,
-    .sys-node.active {
-      border-color: var(--cyan);
-      background: rgba(18, 26, 54, 0.95);
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.28);
-      transform: translateX(-4px);
-    }
-
-    .sys-ico {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--cyan);
-    }
-
-    .sys-node[data-accent="violet"] .sys-ico { background: rgba(168, 85, 247, 0.14); border-color: rgba(168, 85, 247, 0.38); color: #D8B4FE; }
-    .sys-node[data-accent="gold"] .sys-ico { background: rgba(245, 208, 97, 0.13); border-color: rgba(245, 208, 97, 0.38); color: var(--gold); }
-    .sys-node[data-accent="emerald"] .sys-ico { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.38); color: #6EE7B7; }
-
-    .sys-meta {
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-      min-width: 0;
-    }
-
-    html[lang="fa"] .sys-meta { text-align: right; direction: rtl; width: 100%; }
-
-    .sys-meta strong {
-      font-size: 13px;
-      font-weight: 600;
-      color: #fff;
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .sys-meta small {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.25;
-    }
-
-    /* Interactive Whisper Strip below Hub */
-    .hub-footer-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      max-width: 1160px;
-      margin: 14px auto 0;
-      padding: 11px 18px;
-      border-radius: var(--radius-pill);
-      background: rgba(9, 13, 27, 0.78);
-      border: 1px solid rgba(148, 163, 224, 0.16);
-      backdrop-filter: blur(14px);
-    }
-
-    .hub-status-text {
-      font-size: 13px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .hub-status-text strong { color: var(--gold); font-weight: 600; }
-
-    .hub-stat-pills {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    .hub-stat-pills b {
-      font-family: var(--font-latin);
-      color: var(--cyan);
-      font-weight: 700;
-    }
-
-    .btn-dive {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 16px;
-      border-radius: var(--radius-pill);
-      background: linear-gradient(100deg, var(--cyan), var(--indigo));
-      color: #03050C;
-      font-size: 12.5px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all 0.35s var(--ease);
-    }
-
-    .btn-dive:hover {
+      background: rgba(212, 175, 55, 0.07);
       transform: translateY(-2px);
-      box-shadow: 0 8px 26px rgba(56, 189, 248, 0.35);
     }
 
-    /* ══════════════════════════════════════════════════
-       SHOWCASE CHAPTER HEADS & HUGE REAL SCREENS
-    ══════════════════════════════════════════════════ */
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 10px;
-    }
-
-    html[lang="fa"] .eyebrow { letter-spacing: 0; font-size: 13px; }
-
-    .eyebrow .idx {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--gold);
-      padding: 2px 9px;
-      border-radius: 99px;
-      border: 1px solid rgba(245, 208, 97, 0.32);
-      background: rgba(245, 208, 97, 0.08);
-    }
-
-    .display-title {
-      font-size: clamp(28px, 3.6vw, 48px);
-      line-height: 1.18;
-      font-weight: 300;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    html[lang="fa"] .display-title { font-weight: 400; letter-spacing: 0; line-height: 1.34; }
-    .display-title strong { font-weight: 700; color: #fff; }
-    .display-title .accent {
-      background: linear-gradient(95deg, #38BDF8 0%, #A855F7 55%, #F5D061 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      font-weight: 700;
-    }
-
+    /* ═══ PROJECT SHOWCASE SLIDES (MONUMENTAL SCREEN FIRST) ═══ */
     .chapter-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 18px;
+      gap: 28px;
+      margin-bottom: 22px;
       flex-wrap: wrap;
     }
 
-    .chapter-head-left { max-width: 700px; }
+    .chapter-head-left {
+      max-width: 680px;
+    }
 
     .impact-lines {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      font-size: clamp(14px, 1.1vw, 15.8px);
+      gap: 4px;
+      font-size: clamp(14.5px, 1.15vw, 16.5px);
       color: var(--text-muted);
+      max-width: 660px;
     }
 
-    .impact-lines .line-strong { color: #E8EEFF; font-weight: 500; }
+    .impact-lines .line-strong {
+      color: var(--text);
+      font-weight: 500;
+    }
 
     .metric-pills {
       display: flex;
@@ -996,62 +727,69 @@
     .metric-pill {
       padding: 6px 14px;
       border-radius: var(--radius-pill);
-      border: 1px solid rgba(129, 140, 248, 0.25);
-      background: rgba(129, 140, 248, 0.08);
-      font-size: 12px;
-      color: #DCE4FF;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 12.5px;
+      color: var(--gold-soft);
       white-space: nowrap;
     }
 
-    /* Clean View Switcher Tabs */
+    /* Screen switcher tabs (clean, editorial) */
     .view-tabs {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .view-tab {
-      border: 1px solid rgba(148, 163, 224, 0.16);
-      background: rgba(11, 16, 32, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
       color: var(--text-muted);
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 500;
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: var(--radius-pill);
       cursor: pointer;
-      transition: all 0.35s var(--ease);
+      transition: all 0.35s var(--ease-lux);
     }
 
-    .view-tab:hover { color: #fff; border-color: rgba(56, 189, 248, 0.45); }
+    .view-tab:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
     .view-tab.active {
-      background: linear-gradient(100deg, rgba(56,189,248,0.18), rgba(168,85,247,0.22));
-      border-color: var(--cyan);
-      color: #fff;
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--gold);
+      color: var(--gold-soft);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.14);
     }
 
-    /* HUGE Luminous-Framed Production Screen */
+    /* HUGE Museum-Grade Screen Stage */
     .stage-frame {
       position: relative;
       border-radius: var(--radius-lg);
-      padding: 9px;
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.12) 45%, rgba(245, 208, 97, 0.14) 100%);
-      border: 1px solid rgba(148, 163, 224, 0.22);
-      box-shadow: 0 34px 96px rgba(0, 0, 0, 0.72), 0 0 42px rgba(99, 102, 241, 0.12);
-      margin-bottom: 16px;
+      padding: 10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.015) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.68),
+        0 0 0 1px rgba(212, 175, 55, 0.06) inset;
+      margin-bottom: 18px;
+      overflow: hidden;
     }
 
     .stage-viewport {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9.4;
-      max-height: 58vh;
+      max-height: 60vh;
       border-radius: calc(var(--radius-lg) - 8px);
       overflow: hidden;
-      background: #040711;
+      background: #06090F;
       cursor: zoom-in;
       display: flex;
       align-items: center;
@@ -1062,32 +800,38 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background: #040711;
+      background: #06090F;
       display: block;
-      transition: transform 0.65s var(--ease), opacity 0.3s ease;
+      transition: transform 0.65s var(--ease-lux), opacity 0.35s ease;
     }
 
-    .stage-viewport:hover img { transform: scale(1.022); }
-    .stage-viewport.switching img { opacity: 0.16; transform: scale(0.99); }
+    .stage-viewport:hover img {
+      transform: scale(1.022);
+    }
+
+    .stage-viewport.switching img {
+      opacity: 0.18;
+      transform: scale(0.99);
+    }
 
     .stage-caption-bar {
       position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 12px;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       pointer-events: none;
     }
 
     .stage-cap-pill {
       padding: 6px 14px;
       border-radius: var(--radius-pill);
-      background: rgba(4, 7, 17, 0.82);
+      background: rgba(5, 7, 11, 0.78);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 224, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       font-size: 12px;
       color: var(--text);
     }
@@ -1098,113 +842,131 @@
       gap: 6px;
       padding: 6px 13px;
       border-radius: var(--radius-pill);
-      background: rgba(4, 7, 17, 0.84);
+      background: rgba(5, 7, 11, 0.8);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      border: 1px solid var(--border-gold);
       font-size: 11.5px;
-      color: #BAE6FD;
+      color: var(--gold-soft);
       pointer-events: auto;
       cursor: pointer;
-      transition: all 0.3s var(--ease);
+      transition: all 0.3s var(--ease-lux);
     }
 
     .stage-zoom-pill:hover {
-      background: var(--cyan);
-      color: #03050C;
+      background: var(--gold);
+      color: #06090F;
     }
 
-    /* ═══ LUMINOUS FIBER WORKFLOW STRIP (Image 2 / 4 / 7 DNA) ═══ */
-    .fiber-strip {
+    /* ═══ CALM CONTEXT-SPECIFIC SCHEMATIC STRIP ═══ */
+    .logic-strip {
       border-radius: var(--radius-md);
-      background: rgba(8, 12, 26, 0.84);
-      border: 1px solid rgba(129, 140, 248, 0.22);
-      padding: 14px 20px;
+      background: rgba(10, 14, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      padding: 16px 22px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 12px;
       overflow-x: auto;
-      box-shadow: inset 0 0 28px rgba(99, 102, 241, 0.06);
     }
 
-    .fiber-tag {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
+    .logic-label {
+      font-size: 11px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--cyan);
+      color: var(--gold);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    html[lang="fa"] .fiber-tag { font-family: var(--font-fa); letter-spacing: 0; font-size: 12px; }
+    html[lang="fa"] .logic-label { letter-spacing: 0; font-size: 12px; }
 
-    .fiber-nodes {
+    .logic-nodes {
       display: flex;
       align-items: center;
+      gap: 8px;
       flex: 1;
-      min-width: 620px;
+      justify-content: space-between;
+      min-width: 600px;
     }
 
-    .f-node {
-      display: inline-flex;
+    .l-node {
+      display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       padding: 8px 13px;
       border-radius: 12px;
-      background: rgba(15, 21, 42, 0.9);
-      border: 1px solid rgba(148, 163, 224, 0.2);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       font-size: 12.5px;
-      color: #E2E8FF;
+      color: var(--text);
       white-space: nowrap;
     }
 
-    .f-node.f-cyan { border-color: rgba(56, 189, 248, 0.5); box-shadow: 0 0 16px rgba(56, 189, 248, 0.14); color: #BAE6FD; }
-    .f-node.f-violet { border-color: rgba(168, 85, 247, 0.55); box-shadow: 0 0 18px rgba(168, 85, 247, 0.18); color: #E9D5FF; }
-    .f-node.f-gold { border-color: rgba(245, 208, 97, 0.55); box-shadow: 0 0 18px rgba(245, 208, 97, 0.16); color: #FEF08A; }
-    .f-node.f-emerald { border-color: rgba(16, 185, 129, 0.55); box-shadow: 0 0 18px rgba(16, 185, 129, 0.16); color: #A7F3D0; }
+    .l-node.accent-node {
+      border-color: var(--border-gold);
+      background: rgba(212, 175, 55, 0.07);
+      color: var(--gold-soft);
+    }
 
-    .f-dot {
-      width: 7px;
-      height: 7px;
+    .l-node.emerald-node {
+      border-color: rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.07);
+      color: #6EE7B7;
+    }
+
+    .l-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: currentColor;
-      box-shadow: 0 0 10px currentColor;
+      background: var(--gold);
       flex-shrink: 0;
     }
 
-    .f-wire {
+    .l-node.emerald-node .l-dot { background: var(--emerald); }
+
+    .l-connector {
       flex: 1;
       min-width: 24px;
-      height: 2px;
+      height: 1px;
       position: relative;
-      background: linear-gradient(90deg, rgba(56,189,248,0.28), rgba(168,85,247,0.65), rgba(245,208,97,0.35));
+      background: linear-gradient(90deg, rgba(212,175,55,0.18), rgba(212,175,55,0.55), rgba(212,175,55,0.18));
       overflow: hidden;
     }
 
-    .f-wire::after {
+    .l-connector::after {
       content: '';
       position: absolute;
       top: -1px;
-      left: -25%;
-      width: 28%;
-      height: 4px;
-      border-radius: 99px;
-      background: #fff;
-      box-shadow: 0 0 10px var(--cyan), 0 0 18px var(--violet);
-      animation: wirePulse 2.6s linear infinite;
+      left: -30%;
+      width: 30%;
+      height: 3px;
+      background: var(--gold-soft);
+      box-shadow: 0 0 8px var(--gold);
+      animation: flowPulse 3.2s linear infinite;
     }
 
-    html[dir="rtl"] .f-wire::after { animation: wirePulseRtl 2.6s linear infinite; }
-    @keyframes wirePulse { 0% { left: -28%; } 100% { left: 105%; } }
-    @keyframes wirePulseRtl { 0% { left: 105%; } 100% { left: -28%; } }
+    html[dir="rtl"] .l-connector::after {
+      animation: flowPulseRtl 3.2s linear infinite;
+    }
 
-    /* ═══ SLIDE 05 SPLIT STAGE (SCREEN + 30s TOTP CORE) ═══ */
+    @keyframes flowPulse {
+      0% { left: -30%; }
+      100% { left: 105%; }
+    }
+
+    @keyframes flowPulseRtl {
+      0% { left: 105%; }
+      100% { left: -30%; }
+    }
+
+    /* ═══ HOSPITALITY SPLIT STAGE (REAL SCREEN + CRYPTO TOTP BLUEPRINT) ═══ */
     .split-stage {
       display: grid;
       grid-template-columns: 1.55fr 1fr;
       gap: 18px;
       align-items: stretch;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .split-stage .stage-frame { margin-bottom: 0; display: flex; flex-direction: column; }
@@ -1212,45 +974,61 @@
 
     .crypto-panel {
       border-radius: var(--radius-lg);
-      background: linear-gradient(160deg, rgba(14, 20, 42, 0.92), rgba(6, 9, 20, 0.96));
-      border: 1px solid rgba(168, 85, 247, 0.34);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 36px rgba(168, 85, 247, 0.12);
-      padding: 24px 22px;
+      background: linear-gradient(165deg, rgba(16, 22, 34, 0.9), rgba(7, 10, 16, 0.94));
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 26px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
     }
 
-    .crypto-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .crypto-title { font-size: 17.5px; font-weight: 600; color: #fff; }
+    .crypto-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
     .crypto-tag {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: #6EE7B7;
+      color: var(--emerald);
       padding: 4px 10px;
       border-radius: 99px;
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.08);
     }
 
-    .totp-steps { display: flex; flex-direction: column; gap: 10px; }
+    .crypto-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .totp-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
     .totp-step {
       display: flex;
       align-items: flex-start;
-      gap: 11px;
-      padding: 11px 13px;
+      gap: 12px;
+      padding: 12px 14px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(148, 163, 224, 0.12);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .totp-num {
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: var(--cyan);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-soft);
       font-family: var(--font-mono);
       font-size: 11px;
       display: grid;
@@ -1259,8 +1037,18 @@
       margin-top: 2px;
     }
 
-    .totp-step h4 { font-size: 13.5px; font-weight: 600; color: #fff; margin-bottom: 2px; }
-    .totp-step p { font-size: 12.2px; color: var(--text-muted); line-height: 1.45; }
+    .totp-step h4 {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .totp-step p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
 
     .totp-live-ring {
       display: flex;
@@ -1268,186 +1056,250 @@
       justify-content: space-between;
       padding: 12px 15px;
       border-radius: 14px;
-      background: linear-gradient(95deg, rgba(56,189,248,0.1), rgba(168,85,247,0.12));
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.2);
       font-size: 12.5px;
     }
 
-    .totp-code { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.14em; color: var(--gold); font-weight: 700; }
-    .totp-timer { font-family: var(--font-mono); font-size: 12px; color: #6EE7B7; }
+    .totp-code {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
 
-    /* ═══ SLIDE 06 & 07 LUMINOUS BLUEPRINTS ═══ */
+    .totp-timer {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--emerald);
+    }
+
+    /* ═══ ARCHITECTURAL BLUEPRINT SLIDES (SLIDE 06 AI OCR & SLIDE 07 CLOUD) ═══ */
     .blueprint-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
+      margin-bottom: 18px;
     }
 
     .blueprint-card {
       border-radius: var(--radius-lg);
-      background: linear-gradient(165deg, rgba(12, 17, 36, 0.92), rgba(5, 8, 19, 0.96));
-      border: 1px solid rgba(129, 140, 248, 0.28);
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.56), 0 0 34px rgba(99, 102, 241, 0.1);
-      padding: 26px;
+      background: linear-gradient(170deg, rgba(14, 19, 30, 0.88), rgba(7, 10, 16, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
-      transition: border-color 0.4s var(--ease);
+      gap: 22px;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.5);
+      transition: border-color 0.45s var(--ease-lux);
     }
 
-    .blueprint-card:hover { border-color: var(--cyan); }
-    .bp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .bp-title { font-size: 19px; font-weight: 600; color: #fff; }
+    .blueprint-card:hover {
+      border-color: var(--border-gold);
+    }
+
+    .bp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bp-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+    }
+
     .bp-badge {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--cyan);
+      color: var(--gold-soft);
       padding: 4px 11px;
       border-radius: 99px;
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.08);
       white-space: nowrap;
     }
 
     .bp-svg-wrap {
       border-radius: 18px;
-      background: rgba(3, 5, 13, 0.9);
-      border: 1px solid rgba(148, 163, 224, 0.14);
-      padding: 16px 12px;
+      background: rgba(4, 6, 10, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 18px 14px;
       overflow: hidden;
     }
 
-    .bp-svg-wrap svg { width: 100%; height: auto; display: block; }
-    .bp-desc { font-size: 13.8px; color: var(--text-muted); line-height: 1.62; }
+    .bp-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
 
+    .bp-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Full-width Defense-in-Depth Blueprint (Slide 07) */
     .defense-stage {
       border-radius: var(--radius-lg);
-      background: linear-gradient(170deg, rgba(12, 17, 36, 0.92), rgba(5, 8, 19, 0.96));
-      border: 1px solid rgba(129, 140, 248, 0.28);
-      padding: 26px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      background: linear-gradient(175deg, rgba(13, 18, 28, 0.9), rgba(6, 9, 15, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 28px;
+      margin-bottom: 18px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
     }
 
     .defense-layers {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 18px;
+      gap: 16px;
+      margin-top: 20px;
     }
 
     .defense-layer {
-      padding: 18px 16px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.028);
-      border: 1px solid rgba(148, 163, 224, 0.14);
-      transition: all 0.35s var(--ease);
+      position: relative;
+      padding: 20px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      transition: all 0.4s var(--ease-lux);
     }
 
     .defense-layer:hover {
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.06);
+      border-color: var(--border-gold);
+      background: rgba(212, 175, 55, 0.045);
       transform: translateY(-3px);
     }
 
-    .dl-num { font-family: var(--font-mono); font-size: 11px; color: var(--cyan); letter-spacing: 0.1em; margin-bottom: 8px; display: block; }
-    .defense-layer h4 { font-size: 15.5px; font-weight: 600; color: #fff; margin-bottom: 6px; }
-    .defense-layer p { font-size: 12.8px; color: var(--text-muted); line-height: 1.55; }
-
-    /* ═══ SLIDE 08: LUMINOUS ECOSYSTEM BRIDGE (Image 8 DNA!) ═══ */
-    .eco-bridge-wrap {
-      margin-top: 26px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(155deg, rgba(10, 14, 30, 0.92), rgba(4, 6, 15, 0.96));
-      border: 1px solid rgba(129, 140, 248, 0.26);
-      padding: 34px 32px;
-      box-shadow: 0 30px 85px rgba(0, 0, 0, 0.65);
-      direction: ltr;
+    .dl-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+      display: block;
     }
 
-    .eco-bridge {
-      display: grid;
-      grid-template-columns: 230px 1fr 440px;
-      align-items: center;
-      gap: 12px;
+    .defense-layer h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
     }
 
-    .eco-core-box {
-      width: 220px;
-      height: 220px;
-      margin: 0 auto;
-      border-radius: 30px;
-      background: radial-gradient(circle at 35% 25%, #161E3D, #070B1A);
-      border: 2px solid rgba(168, 85, 247, 0.65);
-      box-shadow: 0 0 46px rgba(168, 85, 247, 0.3), inset 0 0 28px rgba(56, 189, 248, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
+    .defense-layer p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
     }
 
-    .eco-core-box img { width: 88px; height: 88px; border-radius: 22px; }
-    .eco-core-box span { font-family: var(--font-latin); font-size: 17px; font-weight: 700; letter-spacing: 0.08em; color: #fff; }
-
-    .eco-fiber-svg { width: 100%; height: 220px; display: block; }
-
-    .eco-grid-9 {
+    /* ═══ SLIDE 08: EXECUTIVE CAPABILITIES ═══ */
+    .pillars-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 18px;
+      margin: 28px 0 30px;
     }
 
-    .eco-tile {
-      padding: 16px 10px;
-      border-radius: 16px;
-      background: rgba(14, 19, 36, 0.9);
-      border: 1px solid rgba(148, 163, 224, 0.18);
+    .pillar-card {
+      padding: 28px 24px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.45s var(--ease-lux);
+    }
+
+    .pillar-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-4px);
+      background: rgba(212, 175, 55, 0.04);
+    }
+
+    .pillar-idx {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .pillar-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .pillar-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .eco-strip {
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 18px 22px;
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .eco-chip {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.025);
+      font-family: var(--font-latin);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+    }
+
+    .eco-chip:hover {
+      border-color: var(--border-gold);
+      color: var(--gold-soft);
+    }
+
+    /* ═══ SLIDE 09: DIRECT CONTACT CLOSING ═══ */
+    .contact-slide {
       text-align: center;
-      transition: all 0.35s var(--ease);
     }
-
-    .eco-tile:hover {
-      border-color: var(--cyan);
-      transform: translateY(-3px);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
-    }
-
-    .eco-tile span { font-family: var(--font-latin); font-size: 12px; font-weight: 500; color: #DCE4FF; }
-
-    /* ═══ SLIDE 09: DIRECT CONTACT ═══ */
-    .contact-slide { text-align: center; }
 
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 14px;
-      margin: 30px auto 26px;
+      margin: 34px auto 30px;
       max-width: 1080px;
     }
 
     .contact-card {
-      padding: 22px 14px;
+      padding: 24px 16px;
       border-radius: var(--radius-md);
-      background: rgba(11, 16, 32, 0.84);
-      border: 1px solid rgba(148, 163, 224, 0.18);
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       text-decoration: none;
       color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      transition: all 0.4s var(--ease);
+      transition: all 0.4s var(--ease-lux);
     }
 
     .contact-card:hover {
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.08);
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.075);
       transform: translateY(-4px);
     }
 
@@ -1455,43 +1307,43 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      background: rgba(56, 189, 248, 0.1);
-      color: var(--cyan);
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-soft);
       display: grid;
       place-items: center;
     }
 
-    .contact-lbl { font-size: 14px; font-weight: 600; }
-    .contact-val { font-family: var(--font-latin); font-size: 12px; color: var(--text-muted); direction: ltr; word-break: break-all; }
-
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 11px 22px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(148, 163, 224, 0.22);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.35s var(--ease);
+    .contact-lbl {
+      font-size: 14px;
+      font-weight: 600;
     }
 
-    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); background: rgba(245, 208, 97, 0.07); }
+    .contact-val {
+      font-family: var(--font-latin);
+      font-size: 12px;
+      color: var(--text-muted);
+      direction: ltr;
+      word-break: break-all;
+    }
 
-    .closing-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .closing-meta { margin-top: 26px; font-size: 12px; color: var(--text-dim); display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .closing-meta {
+      margin-top: 28px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
-    /* ═══ LIGHTBOX ═══ */
+    /* ═══ FULL-SCREEN LIGHTBOX ═══ */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(3, 5, 12, 0.95);
+      background: rgba(4, 6, 10, 0.94);
       backdrop-filter: blur(24px);
       display: flex;
       flex-direction: column;
@@ -1500,14 +1352,17 @@
       padding: 24px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.35s var(--ease);
+      transition: opacity 0.35s var(--ease-lux);
     }
 
-    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
 
     .lb-top {
       position: absolute;
-      top: 18px;
+      top: 20px;
       left: 24px;
       right: 24px;
       display: flex;
@@ -1517,10 +1372,10 @@
     }
 
     .lb-caption {
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--text);
-      background: rgba(14, 20, 40, 0.85);
-      border: 1px solid rgba(129, 140, 248, 0.3);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       padding: 8px 16px;
       border-radius: var(--radius-pill);
     }
@@ -1529,22 +1384,35 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      border: 1px solid rgba(148, 163, 224, 0.25);
-      background: rgba(14, 20, 40, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
       color: #fff;
       font-size: 20px;
       cursor: pointer;
       display: grid;
       place-items: center;
+      transition: all 0.3s ease;
     }
 
-    .lb-close:hover { border-color: var(--cyan); color: var(--cyan); }
+    .lb-close:hover {
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    .lb-img-wrap {
+      max-width: 92vw;
+      max-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .lb-img-wrap img {
       max-width: 92vw;
       max-height: 82vh;
       border-radius: 16px;
-      border: 1px solid rgba(129, 140, 248, 0.3);
-      box-shadow: 0 36px 100px rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 36px 100px rgba(0, 0, 0, 0.8);
       object-fit: contain;
     }
 
@@ -1555,26 +1423,32 @@
       width: 46px;
       height: 46px;
       border-radius: 50%;
-      border: 1px solid rgba(148, 163, 224, 0.25);
-      background: rgba(8, 12, 26, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(9, 13, 21, 0.82);
       color: #fff;
       font-size: 18px;
       cursor: pointer;
       display: grid;
       place-items: center;
+      transition: all 0.3s ease;
     }
 
-    .lb-nav:hover { border-color: var(--cyan); color: var(--cyan); }
-    .lb-prev { left: 20px; }
-    .lb-next { right: 20px; }
+    .lb-nav:hover {
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
 
+    .lb-prev { left: 22px; }
+    .lb-next { right: 22px; }
+
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(18px);
       background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.45);
+      border: 1px solid rgba(16, 185, 129, 0.4);
       backdrop-filter: blur(16px);
       color: #A7F3D0;
       padding: 10px 20px;
@@ -1582,63 +1456,65 @@
       font-size: 13px;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.35s var(--ease);
+      transition: all 0.35s var(--ease-lux);
       z-index: 250;
     }
 
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
     /* ═══ RESPONSIVE ═══ */
     @media (max-width: 1080px) {
-      .slide { padding: 84px 24px 40px; scroll-snap-align: none; }
+      .slide { padding: 88px 28px 44px; scroll-snap-align: none; }
       .chapter-rail { display: none; }
-      .hub-cables { display: none; }
-      .hub-grid { grid-template-columns: 1fr; gap: 18px; min-height: auto; }
-      .hub-left { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-      .hub-right { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .split-stage, .blueprint-grid { grid-template-columns: 1fr; }
+      .split-stage { grid-template-columns: 1fr; }
+      .blueprint-grid { grid-template-columns: 1fr; }
       .defense-layers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .eco-bridge { grid-template-columns: 1fr; gap: 22px; }
-      .eco-fiber-svg { display: none; }
+      .pillars-grid { grid-template-columns: 1fr; }
       .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       html { scroll-snap-type: none; }
-      .topbar { width: calc(100% - 18px); top: 10px; padding: 0 11px; height: 50px; }
+      .topbar { width: calc(100% - 20px); top: 10px; padding: 0 12px; height: 52px; }
       .slide-whisper, .cta-pill .cta-txt { display: none; }
       .cta-pill { padding: 4px !important; }
-      .hub-left, .hub-right, .defense-layers, .contact-grid { grid-template-columns: 1fr; }
-      .eco-grid-9 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cover-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .defense-layers { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
       .stage-viewport { aspect-ratio: 16 / 11; max-height: 46vh; }
-      .fiber-strip { flex-direction: column; align-items: flex-start; }
+      .logic-strip { flex-direction: column; align-items: flex-start; }
     }
 
+    /* ═══ PRINT / PDF PRESENTATION MODE ═══ */
     @media print {
       @page { size: landscape; margin: 10mm; }
-      html, body { background: #03050C !important; color: #F4F7FF !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html, body { background: #05070B !important; color: #F4F5F7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .topbar, .chapter-rail, .progress-bar, .stage-zoom-pill, .lightbox, .toast { display: none !important; }
-      .slide { min-height: auto; page-break-after: always; break-after: page; padding: 20px; }
+      .slide { min-height: auto; page-break-after: always; break-after: page; padding: 24px 20px; }
       .slide-inner { opacity: 1 !important; transform: none !important; }
       .stage-viewport { max-height: 360px; }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-space" aria-hidden="true"></div>
+  <div class="ambient-canvas" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
   <div class="progress-bar" id="progressBar"></div>
 
   <!-- Minimal Executive Header -->
   <header class="topbar">
     <a href="#slide-1" class="brand">
-      <img src="../favicon.svg" alt="AH" class="brand-ico" />
+      <span class="brand-mark">AH</span>
       <span class="brand-name" data-i18n="brandName">علیرضا حاجی‌علی</span>
     </a>
 
     <div class="slide-whisper" aria-live="polite">
       <span class="num" id="whisperNum">01 / 09</span>
       <span class="sep"></span>
-      <span id="whisperTitle" data-i18n="rail1">هسته مرکزی</span>
+      <span id="whisperTitle" data-i18n="rail1">معرفی</span>
     </div>
 
     <div class="topbar-actions">
@@ -1659,7 +1535,7 @@
     </div>
   </header>
 
-  <!-- Vertical Chapter Rail -->
+  <!-- Keynote Vertical Chapter Rail -->
   <nav class="chapter-rail" id="chapterRail" aria-label="Presentation Chapters">
     <button class="rail-dot active" data-target="slide-1" data-label="01"></button>
     <button class="rail-dot" data-target="slide-2" data-label="02"></button>
@@ -1675,227 +1551,60 @@
   <main id="deck">
 
     <!-- ══════════════════════════════════════════════════
-         SLIDE 01 — LUMINOUS CENTRAL ORCHESTRATION HUB
+         SLIDE 01 — OPENING KEYNOTE COVER
     ══════════════════════════════════════════════════ -->
-    <section class="slide hero-hub-slide in-view" id="slide-1" data-idx="0">
-      <div class="cyber-floor" aria-hidden="true"></div>
+    <section class="slide cover-slide in-view" id="slide-1" data-idx="0">
+      <div class="cover-glow" aria-hidden="true"></div>
       <div class="slide-inner">
-        <div class="hero-top-copy">
-          <div class="hero-kicker">
-            <span class="live-dot"></span>
-            <span data-i18n="coverBadge">معمار سیستم‌های عملیاتی · مهندس محصول Full-Stack · رهبر اتوماسیون هوشمند</span>
-          </div>
-          <h1 class="hero-headline" data-i18n="coverTitle">
-            معماری یکپارچه <strong>هوش مصنوعی و نرم‌افزارهای زنده</strong> برای <span class="grad">مدیریت هوشمند کسب‌وکار</span>
-          </h1>
-          <p class="hero-subline" data-i18n="coverSub">
-            روی هر یک از ۶ سامانه زنده سمت راست کلیک کنید تا اسکرین واقعی تولید و معماری اختصاصی آن را در نمای بزرگ ببینید.
-          </p>
+        <div class="cover-badge">
+          <span class="live-dot"></span>
+          <span data-i18n="coverBadge">معمار سیستم‌های عملیاتی · مهندس محصول Full-Stack · مشاور هوش مصنوعی</span>
         </div>
 
-        <!-- INTERACTIVE LUMINOUS CENTRAL CORE HUB -->
-        <div class="hub-stage" id="hubStage">
-          <!-- Glowing Optical Fiber SVG Traces -->
-          <svg class="hub-cables" viewBox="0 0 1160 500" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="cOpenAI" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#2DD4BF"/>
-                <stop offset="100%" stop-color="#38BDF8"/>
-              </linearGradient>
-              <linearGradient id="cClaude" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#FB923C"/>
-                <stop offset="100%" stop-color="#F5D061"/>
-              </linearGradient>
-              <linearGradient id="cGemini" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#60A5FA"/>
-                <stop offset="100%" stop-color="#818CF8"/>
-              </linearGradient>
-              <linearGradient id="cOutTop" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#A855F7"/>
-                <stop offset="100%" stop-color="#38BDF8"/>
-              </linearGradient>
-              <linearGradient id="cOutMid" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#818CF8"/>
-                <stop offset="100%" stop-color="#F5D061"/>
-              </linearGradient>
-              <linearGradient id="cOutBot" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#A855F7"/>
-                <stop offset="100%" stop-color="#10B981"/>
-              </linearGradient>
-            </defs>
+        <h1 class="cover-title" data-i18n="coverTitle">
+          من نرم‌افزارهای <strong>واقعی و زنده</strong> می‌سازم که کسب‌وکارها را <span class="accent">متحول می‌کنند</span>
+        </h1>
 
-            <!-- Top Crown dashed feeders into Core Orb -->
-            <path d="M442 74 V108 Q442 122 465 122 H516" class="cable-dash" stroke="#C084FC"/>
-            <path d="M565 74 V120" class="cable-dash" stroke="#38BDF8"/>
-            <path d="M688 74 V108 Q688 122 665 122 H614" class="cable-dash" stroke="#C084FC"/>
+        <p class="cover-sub" data-i18n="coverSub">
+          بیش از ۱۰ سال تجربه در طراحی، ساخت و استقرار پلتفرم‌های سفارشی — از دوقلوی دیجیتال سه‌بعدی ساختمان و اتاق فرمان مدیریتی تا HRIS سازمانی، وفاداری ضدهک و اتوماسیون هوشمند — هر سیستم با اسکرین واقعی و معماری شفاف.
+        </p>
 
-            <!-- Core Orb down to Execute Dock -->
-            <path d="M565 370 V406" class="cable-path" stroke="#818CF8"/>
-
-            <!-- Left Wing AI Inputs -> Core Orb -->
-            <path id="p-openai" d="M202 108 C312 108 320 228 446 228" class="cable-path" stroke="url(#cOpenAI)"/>
-            <path id="p-claude" d="M202 248 H446" class="cable-path" stroke="url(#cClaude)"/>
-            <path id="p-gemini" d="M202 388 C312 388 320 268 446 268" class="cable-path" stroke="url(#cGemini)"/>
-
-            <!-- Core Orb -> Right Wing 6 Live Systems -->
-            <path id="p-sys1" d="M684 222 C795 222 790 48 908 48" class="cable-path" stroke="url(#cOutTop)"/>
-            <path id="p-sys2" d="M684 232 C798 232 795 128 908 128" class="cable-path" stroke="url(#cOutTop)"/>
-            <path id="p-sys3" d="M684 244 C790 244 815 208 908 208" class="cable-path" stroke="url(#cOutMid)"/>
-            <path id="p-sys4" d="M684 256 C790 256 815 288 908 288" class="cable-path" stroke="url(#cOutMid)"/>
-            <path id="p-sys5" d="M684 268 C798 268 795 368 908 368" class="cable-path" stroke="url(#cOutBot)"/>
-            <path id="p-sys6" d="M684 278 C795 278 790 448 908 448" class="cable-path" stroke="url(#cOutBot)"/>
-
-            <!-- Live Animated Optical Pulses -->
-            <circle r="3.5" fill="#5EEAD4"><animateMotion dur="2.8s" repeatCount="indefinite" path="M202 108 C312 108 320 228 446 228"/></circle>
-            <circle r="3.5" fill="#FCD34D"><animateMotion dur="2.4s" repeatCount="indefinite" path="M202 248 H446"/></circle>
-            <circle r="3.5" fill="#93C5FD"><animateMotion dur="3.1s" repeatCount="indefinite" path="M202 388 C312 388 320 268 446 268"/></circle>
-
-            <circle r="3.2" fill="#7DD3FC"><animateMotion dur="2.9s" repeatCount="indefinite" path="M684 222 C795 222 790 48 908 48"/></circle>
-            <circle r="3.2" fill="#C4B5FD"><animateMotion dur="2.5s" repeatCount="indefinite" path="M684 244 C790 244 815 208 908 208"/></circle>
-            <circle r="3.2" fill="#FDE047"><animateMotion dur="2.7s" repeatCount="indefinite" path="M684 256 C790 256 815 288 908 288"/></circle>
-            <circle r="3.2" fill="#6EE7B7"><animateMotion dur="3.0s" repeatCount="indefinite" path="M684 278 C795 278 790 448 908 448"/></circle>
-          </svg>
-
-          <div class="hub-grid">
-            <!-- LEFT WING: AI Models & Intelligence -->
-            <div class="hub-left">
-              <div class="ai-node n-openai" data-cable="p-openai" data-tip-key="tipOpenai">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-                <span class="title">OpenAI</span>
-                <span class="sub">Vision OCR · Agents</span>
-              </div>
-
-              <div class="ai-node n-claude" data-cable="p-claude" data-tip-key="tipClaude">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="1.9" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
-                <span class="title">Claude</span>
-                <span class="sub">Architecture · Code</span>
-              </div>
-
-              <div class="ai-node n-gemini" data-cable="p-gemini" data-tip-key="tipGemini">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z"/></svg>
-                <span class="title">Gemini</span>
-                <span class="sub">Multimodal · Triage</span>
-              </div>
-            </div>
-
-            <!-- CENTER COLUMN: Crown + Glowing Core Orb + Execute Actions -->
-            <div class="hub-center">
-              <div class="hub-crown">
-                <div class="crown-card">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D8B4FE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.54"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.54"/></svg>
-                  <span data-i18n="crMem">RAG MEMORY</span>
-                </div>
-                <div class="crown-card">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-                  <span data-i18n="crTools">FULL-STACK</span>
-                </div>
-                <div class="crown-card">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5D061" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                  <span data-i18n="crSec">ZERO-TRUST</span>
-                </div>
-              </div>
-
-              <!-- CENTRAL GLOWING ORB -->
-              <div class="core-orb-wrap">
-                <div class="orb-halo" aria-hidden="true"></div>
-                <div class="orb-ring-spin" aria-hidden="true"></div>
-                <div class="core-orb">
-                  <img src="../favicon.svg" alt="Alireza Core Emblem" class="core-emblem" />
-                  <div class="core-name">ALIREZA</div>
-                  <div class="core-role">SYSTEMS ARCHITECT</div>
-                  <div class="core-meta">10+ YRS · 25+ LIVE</div>
-                </div>
-              </div>
-
-              <!-- EXECUTE ACTIONS DOCK -->
-              <div class="exec-dock">
-                <div class="exec-title" data-i18n="execTitle">EXECUTE REAL OUTCOMES</div>
-                <div class="exec-row">
-                  <div class="exec-item">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                    <span data-i18n="ex1">AUTOMATE</span>
-                  </div>
-                  <div class="exec-item">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#818CF8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                    <span data-i18n="ex2">ANALYZE</span>
-                  </div>
-                  <div class="exec-item">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5D061" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                    <span data-i18n="ex3">DECIDE</span>
-                  </div>
-                  <div class="exec-item">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                    <span data-i18n="ex4">SCALE</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- RIGHT WING: 6 Real Production Systems -->
-            <div class="hub-right">
-              <a href="#slide-2" class="sys-node" data-cable="p-sys1" data-tip-key="tipSys1">
-                <span class="sys-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
-                <span class="sys-meta">
-                  <strong data-i18n="n1T">ساختمان 3D و CAD</strong>
-                  <small data-i18n="n1S">۱۰ بلوک · ۳ اسکرین واقعی</small>
-                </span>
-              </a>
-
-              <a href="#slide-3" class="sys-node" data-accent="violet" data-cable="p-sys2" data-tip-key="tipSys2">
-                <span class="sys-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-                <span class="sys-meta">
-                  <strong data-i18n="n2T">دیوار فرمان ۱۶:۹ زنده</strong>
-                  <small data-i18n="n2S">۲۰ سایت · رادار فروش</small>
-                </span>
-              </a>
-
-              <a href="#slide-4" class="sys-node" data-accent="gold" data-cable="p-sys3" data-tip-key="tipSys3">
-                <span class="sys-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-                <span class="sys-meta">
-                  <strong data-i18n="n3T">پورتال فرآیند و HRIS</strong>
-                  <small data-i18n="n3S">۷ ماژول واقعی · 2FA چهار کاناله</small>
-                </span>
-              </a>
-
-              <a href="#slide-5" class="sys-node" data-accent="gold" data-cable="p-sys4" data-tip-key="tipSys4">
-                <span class="sys-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-                <span class="sys-meta">
-                  <strong data-i18n="n4T">وفاداری ضدهک ۳۰ ثانیه</strong>
-                  <small data-i18n="n4S">TOTP · POS · امتیاز ۴.۸★</small>
-                </span>
-              </a>
-
-              <a href="#slide-6" class="sys-node" data-accent="emerald" data-cable="p-sys5" data-tip-key="tipSys5">
-                <span class="sys-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
-                <span class="sys-meta">
-                  <strong data-i18n="n5T">OCR هوشمند و بات‌ها</strong>
-                  <small data-i18n="n5S">۲٬۰۰۰+ مدرک · پایش Google/IG</small>
-                </span>
-              </a>
-
-              <a href="#slide-7" class="sys-node" data-accent="emerald" data-cable="p-sys6" data-tip-key="tipSys6">
-                <span class="sys-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></span>
-                <span class="sys-meta">
-                  <strong data-i18n="n6T">کلود ۲۵+ و Zero-Trust</strong>
-                  <small data-i18n="n6S">WA-OTP · QR میدانی · بکاپ R2</small>
-                </span>
-              </a>
-            </div>
+        <div class="cover-stats">
+          <div class="stat-card">
+            <div class="stat-val">10+</div>
+            <div class="stat-lbl" data-i18n="st1">سال تجربه عملی IT و مهندسی</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">8</div>
+            <div class="stat-lbl" data-i18n="st2">صنعت و حوزه عملیاتی متفاوت</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">25+</div>
+            <div class="stat-lbl" data-i18n="st3">سرویس و سامانه زنده روی کلود</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">4</div>
+            <div class="stat-lbl" data-i18n="st4">زبان کاری (FA · TR · EN · RU)</div>
           </div>
         </div>
 
-        <!-- Bottom Live Telemetry & Dive Bar -->
-        <div class="hub-footer-bar">
-          <div class="hub-status-text">
-            <span class="live-dot"></span>
-            <span id="hubTipText" data-i18n="tipDefault"><strong>آماده کاوش:</strong> ماوس را روی هر گره ببرید یا کلیک کنید تا اسکرین واقعی آن سامانه باز شود.</span>
-          </div>
-          <div class="hub-stat-pills">
-            <span><b>14</b> <span data-i18n="hs1">اسکرین واقعی</span></span>
-            <span><b>8</b> <span data-i18n="hs2">صنعت</span></span>
-            <span><b>4</b> <span data-i18n="hs3">زبان</span></span>
-            <a href="#slide-2" class="btn-dive" data-i18n="diveBtn">شروع نمایش ↓</a>
-          </div>
+        <div class="cover-actions">
+          <a href="#slide-2" class="btn-primary">
+            <span data-i18n="coverStart">مشاهده سیستم‌های واقعی</span>
+            <span class="btn-circ">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+            </span>
+          </a>
+          <a href="#slide-9" class="btn-ghost" data-i18n="coverTalk">شروع گفتگو و همکاری</a>
+        </div>
+
+        <div class="chapter-jump-strip">
+          <a href="#slide-2" class="jump-chip"><span class="n">02</span> <span data-i18n="j2">ساختمان سه‌بعدی و CAD</span></a>
+          <a href="#slide-3" class="jump-chip"><span class="n">03</span> <span data-i18n="j3">دیوار فرمان و رادار فروش</span></a>
+          <a href="#slide-4" class="jump-chip"><span class="n">04</span> <span data-i18n="j4">پورتال فرآیند و HRIS</span></a>
+          <a href="#slide-5" class="jump-chip"><span class="n">05</span> <span data-i18n="j5">وفاداری ضدهک و کافه</span></a>
+          <a href="#slide-6" class="jump-chip"><span class="n">06</span> <span data-i18n="j6">OCR هوشمند و بات‌ها</span></a>
+          <a href="#slide-7" class="jump-chip"><span class="n">07</span> <span data-i18n="j7">گیت‌وی امن و کلود ۲۵+</span></a>
         </div>
       </div>
     </section>
@@ -1940,16 +1649,16 @@
           </div>
         </div>
 
-        <div class="fiber-strip">
-          <span class="fiber-tag" data-i18n="logicLbl">معماری جریان</span>
-          <div class="fiber-nodes">
-            <div class="f-node f-cyan"><span class="f-dot"></span><span data-i18n="s2L1">ثبت پیشرفت از کارگاه</span></div>
-            <div class="f-wire"></div>
-            <div class="f-node f-violet"><span class="f-dot"></span><span data-i18n="s2L2">موتور همگام‌سازی 3D / CAD</span></div>
-            <div class="f-wire"></div>
-            <div class="f-node f-gold"><span class="f-dot"></span><span data-i18n="s2L3">ماتریس ۸ رسته و ۲۰ چک‌لیست نقص</span></div>
-            <div class="f-wire"></div>
-            <div class="f-node f-emerald"><span class="f-dot"></span><span data-i18n="s2L4">گزارش لحظه‌ای مدیرعامل</span></div>
+        <div class="logic-strip">
+          <span class="logic-label" data-i18n="logicLbl">معماری جریان</span>
+          <div class="logic-nodes">
+            <div class="l-node"><span class="l-dot"></span><span data-i18n="s2L1">ثبت پیشرفت از کارگاه</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node accent-node"><span class="l-dot"></span><span data-i18n="s2L2">موتور همگام‌سازی 3D / CAD</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node"><span class="l-dot"></span><span data-i18n="s2L3">ماتریس ۸ رسته و ۲۰ چک‌لیست نقص</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node emerald-node"><span class="l-dot"></span><span data-i18n="s2L4">گزارش لحظه‌ای مدیرعامل</span></div>
           </div>
         </div>
       </div>
@@ -1995,23 +1704,23 @@
           </div>
         </div>
 
-        <div class="fiber-strip">
-          <span class="fiber-tag" data-i18n="logicLbl">معماری جریان</span>
-          <div class="fiber-nodes">
-            <div class="f-node f-cyan"><span class="f-dot"></span><span data-i18n="s3L1">CRM + WAF + ۲۰ سایت + سرور</span></div>
-            <div class="f-wire"></div>
-            <div class="f-node f-violet"><span class="f-dot"></span><span data-i18n="s3L2">موتور استریم زنده (Zero-Refresh)</span></div>
-            <div class="f-wire"></div>
-            <div class="f-node f-gold"><span class="f-dot"></span><span data-i18n="s3L3">نقشه جغرافیایی و اولویت‌بندی</span></div>
-            <div class="f-wire"></div>
-            <div class="f-node f-emerald"><span class="f-dot"></span><span data-i18n="s3L4">نمایشگر ۲۴/۷ دفتر مدیریت</span></div>
+        <div class="logic-strip">
+          <span class="logic-label" data-i18n="logicLbl">معماری جریان</span>
+          <div class="logic-nodes">
+            <div class="l-node"><span class="l-dot"></span><span data-i18n="s3L1">CRM + WAF + ۲۰ سایت + سرور</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node accent-node"><span class="l-dot"></span><span data-i18n="s3L2">موتور استریم زنده (Zero-Refresh)</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node"><span class="l-dot"></span><span data-i18n="s3L3">نقشه جغرافیایی و اولویت‌بندی</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node emerald-node"><span class="l-dot"></span><span data-i18n="s3L4">نمایشگر ۲۴/۷ دفتر مدیریت</span></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ══════════════════════════════════════════════════
-         SLIDE 04 — ENTERPRISE PROCESS & HRIS SUITE (7 REAL SCREENS)
+         SLIDE 04 — ENTERPRISE PROCESS, HRIS & OMNI-CHANNEL SUITE (7 REAL SCREENS!)
     ══════════════════════════════════════════════════ -->
     <section class="slide" id="slide-4" data-idx="3">
       <div class="slide-inner">
@@ -2054,23 +1763,23 @@
           </div>
         </div>
 
-        <div class="fiber-strip">
-          <span class="fiber-tag" data-i18n="logicLbl">معماری جریان</span>
-          <div class="fiber-nodes">
-            <div class="f-node f-cyan"><span class="f-dot"></span><span data-i18n="s4L1">احراز ۴ کاناله 2FA</span></div>
-            <div class="f-wire"></div>
-            <div class="f-node f-violet"><span class="f-dot"></span><span data-i18n="s4L2">ثبت جلسه، مصوبه و SOP</span></div>
-            <div class="f-wire"></div>
-            <div class="f-node f-gold"><span class="f-dot"></span><span data-i18n="s4L3">توزیع هوشمند WA · TG · Mail · SMS</span></div>
-            <div class="f-wire"></div>
-            <div class="f-node f-emerald"><span class="f-dot"></span><span data-i18n="s4L4">تحویل تاییدشده در کانبان</span></div>
+        <div class="logic-strip">
+          <span class="logic-label" data-i18n="logicLbl">معماری جریان</span>
+          <div class="logic-nodes">
+            <div class="l-node"><span class="l-dot"></span><span data-i18n="s4L1">احراز ۴ کاناله 2FA</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node accent-node"><span class="l-dot"></span><span data-i18n="s4L2">ثبت جلسه، مصوبه و SOP</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node"><span class="l-dot"></span><span data-i18n="s4L3">توزیع هوشمند WA · TG · Mail · SMS</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node emerald-node"><span class="l-dot"></span><span data-i18n="s4L4">تحویل تاییدشده در کانبان</span></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ══════════════════════════════════════════════════
-         SLIDE 05 — HOSPITALITY ANTI-FRAUD LOYALTY & 4.8★ ANALYTICS
+         SLIDE 05 — HOSPITALITY LOYALTY (30s ANTI-FRAUD) & 4.8★ ANALYTICS
     ══════════════════════════════════════════════════ -->
     <section class="slide" id="slide-5" data-idx="4">
       <div class="slide-inner">
@@ -2104,10 +1813,13 @@
             </div>
           </div>
 
+          <!-- Calm Architectural Anti-Fraud Handshake Panel -->
           <div class="crypto-panel">
-            <div class="crypto-head">
-              <span class="crypto-title" data-i18n="crTitle">معماری کیف‌پول ضدهک (RFC 6238)</span>
-              <span class="crypto-tag">30s TOTP</span>
+            <div>
+              <div class="crypto-head">
+                <span class="crypto-title" data-i18n="crTitle">معماری کیف‌پول ضدهک (RFC 6238)</span>
+                <span class="crypto-tag">30s TOTP</span>
+              </div>
             </div>
 
             <div class="totp-steps">
@@ -2142,23 +1854,23 @@
           </div>
         </div>
 
-        <div class="fiber-strip">
-          <span class="fiber-tag" data-i18n="logicLbl">معماری جریان</span>
-          <div class="fiber-nodes">
-            <div class="f-node f-cyan"><span class="f-dot"></span><span data-i18n="s5L1">کیف‌پول موبایل + GPS</span></div>
-            <div class="f-wire"></div>
-            <div class="f-node f-violet"><span class="f-dot"></span><span data-i18n="s5L2">کد چرخشی ۳۰ ثانیه‌ای</span></div>
-            <div class="f-wire"></div>
-            <div class="f-node f-gold"><span class="f-dot"></span><span data-i18n="s5L3">تایید صندوق POS</span></div>
-            <div class="f-wire"></div>
-            <div class="f-node f-emerald"><span class="f-dot"></span><span data-i18n="s5L4">پنل مدیریت و امتیاز ۴.۸★</span></div>
+        <div class="logic-strip">
+          <span class="logic-label" data-i18n="logicLbl">معماری جریان</span>
+          <div class="logic-nodes">
+            <div class="l-node"><span class="l-dot"></span><span data-i18n="s5L1">کیف‌پول موبایل + GPS</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node accent-node"><span class="l-dot"></span><span data-i18n="s5L2">کد چرخشی ۳۰ ثانیه‌ای</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node"><span class="l-dot"></span><span data-i18n="s5L3">تایید صندوق POS</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node emerald-node"><span class="l-dot"></span><span data-i18n="s5L4">پنل مدیریت و امتیاز ۴.۸★</span></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ══════════════════════════════════════════════════
-         SLIDE 06 — AI VISION OCR (~2,000+ DOCS) & AUTONOMOUS BOTS
+         SLIDE 06 — AI VISION OCR (~2,000+ DOCS) & AUTOMATION BOTS
     ══════════════════════════════════════════════════ -->
     <section class="slide" id="slide-6" data-idx="5">
       <div class="slide-inner">
@@ -2179,80 +1891,88 @@
         </div>
 
         <div class="blueprint-grid">
+          <!-- Blueprint A: Self-Healing Document OCR -->
           <div class="blueprint-card">
             <div class="bp-head">
               <h3 class="bp-title" data-i18n="bp1Title">موتور خوداصلاح‌گر OCR پاسپورت و مدارک</h3>
-              <span class="bp-badge">Vision AI · Workflow</span>
+              <span class="bp-badge">n8n · Vision AI</span>
             </div>
             <div class="bp-svg-wrap" dir="ltr">
-              <svg viewBox="0 0 540 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg viewBox="0 0 540 164" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                  <linearGradient id="gFlow1" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#38BDF8"/>
-                    <stop offset="50%" stop-color="#A855F7"/>
-                    <stop offset="100%" stop-color="#10B981"/>
+                  <linearGradient id="gGold1" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.35"/>
+                    <stop offset="50%" stop-color="#F2D98B" stop-opacity="0.95"/>
+                    <stop offset="100%" stop-color="#10B981" stop-opacity="0.75"/>
                   </linearGradient>
                 </defs>
-                <path d="M116 58 H148 M268 58 H300 M416 58 H442" stroke="url(#gFlow1)" stroke-width="2"/>
-                <path d="M358 84 V128 H208 V86" stroke="#F5D061" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="4 4"/>
-                <polygon points="208,84 203,92 213,92" fill="#F5D061"/>
-                <text x="283" y="148" text-anchor="middle" fill="#F5D061" font-size="10.5" font-family="Gilroy, sans-serif">Auto-Rotate 90° / 180° / 270° if MRZ Checksum Fails</text>
+                <!-- Main flow connectors -->
+                <path d="M116 58 H148 M268 58 H300 M416 58 H442" stroke="url(#gGold1)" stroke-width="1.6"/>
+                <!-- Self-healing retry loop -->
+                <path d="M358 84 V128 H208 V86" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="4 4"/>
+                <polygon points="208,84 203,92 213,92" fill="#D4AF37"/>
+                <text x="283" y="146" text-anchor="middle" fill="#D4AF37" font-size="10.5" font-family="Gilroy, sans-serif">Auto-Rotate 90° / 180° / 270° if MRZ Checksum Fails</text>
 
-                <rect x="8" y="30" width="108" height="56" rx="13" fill="#0D1429" stroke="#38BDF8" stroke-opacity="0.6"/>
-                <text x="62" y="54" text-anchor="middle" fill="#BAE6FD" font-size="11.5" font-weight="600" font-family="Gilroy, sans-serif">TG / Web</text>
-                <text x="62" y="71" text-anchor="middle" fill="#98A5C2" font-size="9.5" font-family="Gilroy, sans-serif">Raw Photo Intake</text>
+                <!-- Node 1 -->
+                <rect x="8" y="30" width="108" height="56" rx="12" fill="#0D1320" stroke="rgba(255,255,255,0.14)"/>
+                <text x="62" y="54" text-anchor="middle" fill="#F4F5F7" font-size="11.5" font-weight="600" font-family="Gilroy, sans-serif">TG / Web</text>
+                <text x="62" y="71" text-anchor="middle" fill="#9AA4B5" font-size="9.5" font-family="Gilroy, sans-serif">Raw Photo Intake</text>
 
-                <rect x="148" y="30" width="120" height="56" rx="13" fill="#151833" stroke="#A855F7" stroke-opacity="0.75"/>
-                <text x="208" y="54" text-anchor="middle" fill="#E9D5FF" font-size="11.5" font-weight="600" font-family="Gilroy, sans-serif">Vision OCR</text>
-                <text x="208" y="71" text-anchor="middle" fill="#98A5C2" font-size="9.5" font-family="Gilroy, sans-serif">Deskew + Extract</text>
+                <!-- Node 2 -->
+                <rect x="148" y="30" width="120" height="56" rx="12" fill="#131926" stroke="#D4AF37" stroke-opacity="0.6"/>
+                <text x="208" y="54" text-anchor="middle" fill="#F2D98B" font-size="11.5" font-weight="600" font-family="Gilroy, sans-serif">Vision OCR</text>
+                <text x="208" y="71" text-anchor="middle" fill="#9AA4B5" font-size="9.5" font-family="Gilroy, sans-serif">Deskew + Extract</text>
 
-                <rect x="300" y="30" width="116" height="56" rx="13" fill="#17162B" stroke="#F5D061" stroke-opacity="0.65"/>
-                <text x="358" y="54" text-anchor="middle" fill="#FEF08A" font-size="11.5" font-weight="600" font-family="Gilroy, sans-serif">MRZ &amp; Dedup</text>
-                <text x="358" y="71" text-anchor="middle" fill="#98A5C2" font-size="9.5" font-family="Gilroy, sans-serif">Math Validation</text>
+                <!-- Node 3 -->
+                <rect x="300" y="30" width="116" height="56" rx="12" fill="#0D1320" stroke="rgba(255,255,255,0.14)"/>
+                <text x="358" y="54" text-anchor="middle" fill="#F4F5F7" font-size="11.5" font-weight="600" font-family="Gilroy, sans-serif">MRZ &amp; Dedup</text>
+                <text x="358" y="71" text-anchor="middle" fill="#9AA4B5" font-size="9.5" font-family="Gilroy, sans-serif">Math Validation</text>
 
-                <rect x="442" y="30" width="90" height="56" rx="13" fill="#081F1D" stroke="#10B981" stroke-opacity="0.75"/>
+                <!-- Node 4 -->
+                <rect x="442" y="30" width="90" height="56" rx="12" fill="#091D19" stroke="#10B981" stroke-opacity="0.65"/>
                 <text x="487" y="54" text-anchor="middle" fill="#6EE7B7" font-size="11.5" font-weight="600" font-family="Gilroy, sans-serif">Sheets</text>
-                <text x="487" y="71" text-anchor="middle" fill="#98A5C2" font-size="9.5" font-family="Gilroy, sans-serif">&amp; Drive Filing</text>
-
-                <circle r="3" fill="#38BDF8"><animateMotion dur="2.5s" repeatCount="indefinite" path="M116 58 H442"/></circle>
+                <text x="487" y="71" text-anchor="middle" fill="#9AA4B5" font-size="9.5" font-family="Gilroy, sans-serif">&amp; Drive Filing</text>
               </svg>
             </div>
             <p class="bp-desc" data-i18n="bp1Desc">ارسال عکس حتی به‌صورت کج یا وارونه از تلگرام یا وب؛ سیستم به‌طور خودکار زاویه را اصلاح، کد MRZ را چک، موارد تکراری را حذف و پرونده را در Google Sheets و Drive بایگانی می‌کند.</p>
           </div>
 
+          <!-- Blueprint B: Reputation & Social Intelligence -->
           <div class="blueprint-card">
             <div class="bp-head">
               <h3 class="bp-title" data-i18n="bp2Title">هوش مصنوعی پایش نظرات، اینستاگرام و RAG</h3>
               <span class="bp-badge">LLM · Pinecone · Meta</span>
             </div>
             <div class="bp-svg-wrap" dir="ltr">
-              <svg viewBox="0 0 540 168" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M138 36 C172 36 172 84 204 84 M138 84 H204 M138 132 C172 132 172 84 204 84" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.8"/>
-                <path d="M336 84 C368 84 370 46 402 46 M336 84 C368 84 370 122 402 122" stroke="#A855F7" stroke-opacity="0.75" stroke-width="1.8"/>
+              <svg viewBox="0 0 540 164" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left fan-in paths -->
+                <path d="M138 36 C170 36 172 82 204 82 M138 82 H204 M138 128 C170 128 172 82 204 82" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.5"/>
+                <!-- Right fan-out paths -->
+                <path d="M336 82 C368 82 370 46 402 46 M336 82 C368 82 370 118 402 118" stroke="#10B981" stroke-opacity="0.65" stroke-width="1.5"/>
 
-                <rect x="8" y="18" width="130" height="36" rx="10" fill="#0D1429" stroke="#38BDF8" stroke-opacity="0.45"/>
-                <text x="73" y="40" text-anchor="middle" fill="#E2E8FF" font-size="10.5" font-family="Gilroy, sans-serif">Google Reviews</text>
+                <!-- Sources -->
+                <rect x="8" y="18" width="130" height="36" rx="10" fill="#0D1320" stroke="rgba(255,255,255,0.12)"/>
+                <text x="73" y="40" text-anchor="middle" fill="#F4F5F7" font-size="10.5" font-family="Gilroy, sans-serif">Google Reviews</text>
 
-                <rect x="8" y="66" width="130" height="36" rx="10" fill="#0D1429" stroke="#818CF8" stroke-opacity="0.45"/>
-                <text x="73" y="88" text-anchor="middle" fill="#E2E8FF" font-size="10.5" font-family="Gilroy, sans-serif">In-App Feedback</text>
+                <rect x="8" y="64" width="130" height="36" rx="10" fill="#0D1320" stroke="rgba(255,255,255,0.12)"/>
+                <text x="73" y="86" text-anchor="middle" fill="#F4F5F7" font-size="10.5" font-family="Gilroy, sans-serif">In-App Feedback</text>
 
-                <rect x="8" y="114" width="130" height="36" rx="10" fill="#0D1429" stroke="#A855F7" stroke-opacity="0.45"/>
-                <text x="73" y="136" text-anchor="middle" fill="#E2E8FF" font-size="10.5" font-family="Gilroy, sans-serif">IG Viral &amp; Comments</text>
+                <rect x="8" y="110" width="130" height="36" rx="10" fill="#0D1320" stroke="rgba(255,255,255,0.12)"/>
+                <text x="73" y="132" text-anchor="middle" fill="#F4F5F7" font-size="10.5" font-family="Gilroy, sans-serif">IG Viral &amp; Comments</text>
 
-                <rect x="204" y="48" width="132" height="72" rx="15" fill="#171A38" stroke="#A855F7" stroke-opacity="0.85"/>
-                <text x="270" y="78" text-anchor="middle" fill="#F5D061" font-size="12" font-weight="700" font-family="Gilroy, sans-serif">AI Triage + RAG</text>
-                <text x="270" y="98" text-anchor="middle" fill="#98A5C2" font-size="9.5" font-family="Gilroy, sans-serif">Sentiment · Spam Shield</text>
+                <!-- AI Core -->
+                <rect x="204" y="46" width="132" height="72" rx="14" fill="#141B29" stroke="#D4AF37" stroke-opacity="0.7"/>
+                <text x="270" y="76" text-anchor="middle" fill="#F2D98B" font-size="12" font-weight="700" font-family="Gilroy, sans-serif">AI Triage + RAG</text>
+                <text x="270" y="96" text-anchor="middle" fill="#9AA4B5" font-size="9.5" font-family="Gilroy, sans-serif">Sentiment · Spam Shield</text>
 
-                <rect x="402" y="22" width="130" height="48" rx="11" fill="#081F1D" stroke="#10B981" stroke-opacity="0.75"/>
+                <!-- Outputs -->
+                <rect x="402" y="22" width="130" height="48" rx="11" fill="#091D19" stroke="#10B981" stroke-opacity="0.65"/>
                 <text x="467" y="43" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="600" font-family="Gilroy, sans-serif">Executive TG Alert</text>
-                <text x="467" y="58" text-anchor="middle" fill="#98A5C2" font-size="9.2" font-family="Gilroy, sans-serif">Instant Action Brief</text>
+                <text x="467" y="58" text-anchor="middle" fill="#9AA4B5" font-size="9.2" font-family="Gilroy, sans-serif">Instant Action Brief</text>
 
-                <rect x="402" y="98" width="130" height="48" rx="11" fill="#0D1429" stroke="#38BDF8" stroke-opacity="0.55"/>
-                <text x="467" y="119" text-anchor="middle" fill="#BAE6FD" font-size="11" font-weight="600" font-family="Gilroy, sans-serif">Auto-Moderation</text>
-                <text x="467" y="134" text-anchor="middle" fill="#98A5C2" font-size="9.2" font-family="Gilroy, sans-serif">Competitor Radar</text>
-
-                <circle r="3" fill="#6EE7B7"><animateMotion dur="2.6s" repeatCount="indefinite" path="M138 36 C172 36 172 84 204 84"/></circle>
-                <circle r="3" fill="#F5D061"><animateMotion dur="2.3s" repeatCount="indefinite" path="M336 84 C368 84 370 46 402 46"/></circle>
+                <rect x="402" y="94" width="130" height="48" rx="11" fill="#0D1320" stroke="rgba(255,255,255,0.14)"/>
+                <text x="467" y="115" text-anchor="middle" fill="#F4F5F7" font-size="11" font-weight="600" font-family="Gilroy, sans-serif">Auto-Moderation</text>
+                <text x="467" y="130" text-anchor="middle" fill="#9AA4B5" font-size="9.2" font-family="Gilroy, sans-serif">Competitor Radar</text>
               </svg>
             </div>
             <p class="bp-desc" data-i18n="bp2Desc">پایش مداوم نظرات گوگل و بازخورد مشتریان، تحلیل احساسات، رصد محتوای وایرال رقبا در اینستاگرام، پاکسازی خودکار کامنت‌های اسپم و پاسخ‌گویی هوشمند با پایگاه دانش Pinecone.</p>
@@ -2262,7 +1982,7 @@
     </section>
 
     <!-- ══════════════════════════════════════════════════
-         SLIDE 07 — ZERO-TRUST WA-OTP, FIELD QR & 25+ CLOUD
+         SLIDE 07 — ZERO-TRUST WA-OTP GATEWAY, FIELD QR & 25+ CLOUD
     ══════════════════════════════════════════════════ -->
     <section class="slide" id="slide-7" data-idx="6">
       <div class="slide-inner">
@@ -2284,36 +2004,34 @@
 
         <div class="defense-stage">
           <div class="bp-svg-wrap" dir="ltr" style="padding:14px 18px">
-            <svg viewBox="0 0 1120 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 1120 116" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="gCloud" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#38BDF8"/>
-                  <stop offset="50%" stop-color="#A855F7"/>
-                  <stop offset="100%" stop-color="#10B981"/>
+                  <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.3"/>
+                  <stop offset="50%" stop-color="#F2D98B" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#10B981" stop-opacity="0.9"/>
                 </linearGradient>
               </defs>
-              <path d="M236 59 H292 M528 59 H584 M820 59 H876" stroke="url(#gCloud)" stroke-width="2.4"/>
-              <polygon points="292,59 283,54 283,64" fill="#38BDF8"/>
-              <polygon points="584,59 575,54 575,64" fill="#A855F7"/>
-              <polygon points="876,59 867,54 867,64" fill="#10B981"/>
+              <path d="M236 58 H292 M528 58 H584 M820 58 H876" stroke="url(#gCloud)" stroke-width="2"/>
+              <polygon points="292,58 283,53 283,63" fill="#E8CF7A"/>
+              <polygon points="584,58 575,53 575,63" fill="#E8CF7A"/>
+              <polygon points="876,58 867,53 867,63" fill="#10B981"/>
 
-              <rect x="8" y="18" width="228" height="82" rx="16" fill="#0D1429" stroke="#38BDF8" stroke-opacity="0.6"/>
-              <text x="122" y="50" text-anchor="middle" fill="#BAE6FD" font-size="14" font-weight="600" font-family="Gilroy, sans-serif">Edge &amp; Field QR</text>
-              <text x="122" y="72" text-anchor="middle" fill="#98A5C2" font-size="11.5" font-family="Gilroy, sans-serif">Traefik SSL · Dynamic Attribution</text>
+              <rect x="8" y="18" width="228" height="80" rx="16" fill="#0D1320" stroke="rgba(255,255,255,0.14)"/>
+              <text x="122" y="49" text-anchor="middle" fill="#F4F5F7" font-size="14" font-weight="600" font-family="Gilroy, sans-serif">Edge &amp; Field QR</text>
+              <text x="122" y="71" text-anchor="middle" fill="#9AA4B5" font-size="11.5" font-family="Gilroy, sans-serif">Traefik SSL · Dynamic Attribution</text>
 
-              <rect x="296" y="18" width="232" height="82" rx="16" fill="#181A38" stroke="#A855F7" stroke-opacity="0.78"/>
-              <text x="412" y="50" text-anchor="middle" fill="#E9D5FF" font-size="14" font-weight="700" font-family="Gilroy, sans-serif">Zero-Trust WA-OTP Gateway</text>
-              <text x="412" y="72" text-anchor="middle" fill="#98A5C2" font-size="11.5" font-family="Gilroy, sans-serif">Multi-Tenant · HTTP 429 · KVKK Masking</text>
+              <rect x="296" y="18" width="232" height="80" rx="16" fill="#151C2B" stroke="#D4AF37" stroke-opacity="0.72"/>
+              <text x="412" y="49" text-anchor="middle" fill="#F2D98B" font-size="14" font-weight="700" font-family="Gilroy, sans-serif">Zero-Trust WA-OTP Gateway</text>
+              <text x="412" y="71" text-anchor="middle" fill="#9AA4B5" font-size="11.5" font-family="Gilroy, sans-serif">Multi-Tenant · HTTP 429 · KVKK Masking</text>
 
-              <rect x="588" y="18" width="232" height="82" rx="16" fill="#18182E" stroke="#F5D061" stroke-opacity="0.68"/>
-              <text x="704" y="50" text-anchor="middle" fill="#FEF08A" font-size="14" font-weight="600" font-family="Gilroy, sans-serif">25+ Isolated Docker Cloud</text>
-              <text x="704" y="72" text-anchor="middle" fill="#98A5C2" font-size="11.5" font-family="Gilroy, sans-serif">Coolify · PostgreSQL · MikroTik / WatchGuard</text>
+              <rect x="588" y="18" width="232" height="80" rx="16" fill="#0D1320" stroke="rgba(255,255,255,0.14)"/>
+              <text x="704" y="49" text-anchor="middle" fill="#F4F5F7" font-size="14" font-weight="600" font-family="Gilroy, sans-serif">25+ Isolated Docker Cloud</text>
+              <text x="704" y="71" text-anchor="middle" fill="#9AA4B5" font-size="11.5" font-family="Gilroy, sans-serif">Coolify · PostgreSQL · MikroTik / WatchGuard</text>
 
-              <rect x="880" y="18" width="232" height="82" rx="16" fill="#081F1D" stroke="#10B981" stroke-opacity="0.78"/>
-              <text x="996" y="50" text-anchor="middle" fill="#6EE7B7" font-size="14" font-weight="700" font-family="Gilroy, sans-serif">00:00 Encrypted R2 Vault</text>
-              <text x="996" y="72" text-anchor="middle" fill="#98A5C2" font-size="11.5" font-family="Gilroy, sans-serif">Offsite Snapshots · Instant Disaster Recovery</text>
-
-              <circle r="3.5" fill="#fff"><animateMotion dur="3.4s" repeatCount="indefinite" path="M236 59 H876"/></circle>
+              <rect x="880" y="18" width="232" height="80" rx="16" fill="#081E1A" stroke="#10B981" stroke-opacity="0.72"/>
+              <text x="996" y="49" text-anchor="middle" fill="#6EE7B7" font-size="14" font-weight="700" font-family="Gilroy, sans-serif">00:00 Encrypted R2 Vault</text>
+              <text x="996" y="71" text-anchor="middle" fill="#9AA4B5" font-size="11.5" font-family="Gilroy, sans-serif">Offsite Snapshots · Instant Disaster Recovery</text>
             </svg>
           </div>
 
@@ -2344,85 +2062,43 @@
     </section>
 
     <!-- ══════════════════════════════════════════════════
-         SLIDE 08 — LUMINOUS ECOSYSTEM BRIDGE (Image 8 Inspired!)
+         SLIDE 08 — EXECUTIVE CAPABILITIES & ECOSYSTEM
     ══════════════════════════════════════════════════ -->
     <section class="slide" id="slide-8" data-idx="7">
       <div class="slide-inner">
-        <div class="eyebrow"><span class="idx">08 / 09</span> <span data-i18n="s8Eye">اکوسیستم یکپارچه و فناوری‌ها</span></div>
-        <h2 class="display-title" data-i18n="s8Title">اتصال یکپارچه <strong>مدل‌های هوش مصنوعی، کلود و ابزارهای سازمانی</strong></h2>
+        <div class="eyebrow"><span class="idx">08 / 09</span> <span data-i18n="s8Eye">ارزش محوری و تخصص‌ها</span></div>
+        <h2 class="display-title" data-i18n="s8Title">از <strong>ایده مدیریتی</strong> تا سیستم زنده، امن و مقیاس‌پذیر</h2>
 
-        <div class="eco-bridge-wrap">
-          <div class="eco-bridge">
-            <div class="eco-core-box">
-              <img src="../favicon.svg" alt="Alireza Systems Core" />
-              <span>ALIREZA CORE</span>
-            </div>
-
-            <!-- Glowing optical fiber nexus (inspired by Image 8) -->
-            <svg class="eco-fiber-svg" viewBox="0 0 360 220" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="efL" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#A855F7"/>
-                  <stop offset="100%" stop-color="#38BDF8"/>
-                </linearGradient>
-                <linearGradient id="efR" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#38BDF8"/>
-                  <stop offset="100%" stop-color="#F5D061"/>
-                </linearGradient>
-              </defs>
-              <path d="M0 55 C80 55 100 110 180 110 M0 82 C80 82 100 110 180 110 M0 110 H180 M0 138 C80 138 100 110 180 110 M0 165 C80 165 100 110 180 110" stroke="url(#efL)" stroke-opacity="0.55" stroke-width="1.6"/>
-              <path d="M180 110 C255 110 270 34 360 34 M180 110 C255 110 270 72 360 72 M180 110 H360 M180 110 C255 110 270 148 360 148 M180 110 C255 110 270 186 360 186" stroke="url(#efR)" stroke-opacity="0.55" stroke-width="1.6"/>
-
-              <circle r="3" fill="#C084FC"><animateMotion dur="2.2s" repeatCount="indefinite" path="M0 55 C80 55 100 110 180 110"/></circle>
-              <circle r="3" fill="#38BDF8"><animateMotion dur="2.0s" repeatCount="indefinite" path="M0 165 C80 165 100 110 180 110"/></circle>
-              <circle r="3" fill="#F5D061"><animateMotion dur="2.4s" repeatCount="indefinite" path="M180 110 C255 110 270 34 360 34"/></circle>
-              <circle r="3" fill="#10B981"><animateMotion dur="2.1s" repeatCount="indefinite" path="M180 110 C255 110 270 186 360 186"/></circle>
-
-              <!-- Center Link Nexus -->
-              <circle cx="180" cy="110" r="30" fill="#0B1126" stroke="#38BDF8" stroke-width="2"/>
-              <path d="M172 115 L176 111 M184 109 L188 105 M175 104 L180 99 A5 5 0 0 1 187 106 L184 109 M185 116 L180 121 A5 5 0 0 1 173 114 L176 111" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-
-            <!-- 3x3 Luminous Integration Tiles -->
-            <div class="eco-grid-9">
-              <div class="eco-tile">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
-                <span>OpenAI &amp; RAG</span>
-              </div>
-              <div class="eco-tile">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="1.9"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-                <span>Claude &amp; Gemini</span>
-              </div>
-              <div class="eco-tile">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.8"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
-                <span>Next.js · Node</span>
-              </div>
-              <div class="eco-tile">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-                <span>PostgreSQL</span>
-              </div>
-              <div class="eco-tile">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="1.8"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg>
-                <span>Docker · Cloud</span>
-              </div>
-              <div class="eco-tile">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                <span>WA · TG · Meta</span>
-              </div>
-              <div class="eco-tile">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-                <span>Google Suite</span>
-              </div>
-              <div class="eco-tile">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5D061" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-                <span>Apple Wallet</span>
-              </div>
-              <div class="eco-tile">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                <span>Cloudflare R2</span>
-              </div>
-            </div>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <span class="pillar-idx">01 / ARCHITECTURE</span>
+            <h3 data-i18n="p1T">معماری و محصول Full-Stack</h3>
+            <p data-i18n="p1D">تبدیل نیازهای پیچیده اجرایی به پلتفرم‌های سریع، زیبا و کاربرپسند که تیم‌های غیرفنی بدون آموزش طولانی عاشق کار با آن می‌شوند.</p>
           </div>
+          <div class="pillar-card">
+            <span class="pillar-idx">02 / AUTOMATION &amp; AI</span>
+            <h3 data-i18n="p2T">هوش مصنوعی و اتوماسیون واقعی</h3>
+            <p data-i18n="p2D">ساخت جریان‌های خودکار پردازش اسناد، پایش نظرات، ارتباط چندکاناله و دستیارهای RAG که هر هفته ده‌ها ساعت کار تکراری را حذف می‌کنند.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-idx">03 / SECURITY &amp; CLOUD</span>
+            <h3 data-i18n="p3T">امنیت، شبکه و کلود اختصاصی</h3>
+            <p data-i18n="p3D">راه‌اندازی و نگهداشت صفر تا صد زیرساخت، احراز هویت چندکاناله، معماری ضدتقلب و بکاپ خارج از سرور با دسترسی‌پذیری ۲۴/۷.</p>
+          </div>
+        </div>
+
+        <div class="eco-strip" aria-label="Core Ecosystem">
+          <span class="eco-chip">Next.js · React · TypeScript</span>
+          <span class="eco-chip">Node.js · Python</span>
+          <span class="eco-chip">PostgreSQL · Redis</span>
+          <span class="eco-chip">Docker · Coolify · Traefik</span>
+          <span class="eco-chip">OpenAI · Vision OCR · Pinecone RAG</span>
+          <span class="eco-chip">n8n Orchestration</span>
+          <span class="eco-chip">WhatsApp · Telegram · Meta APIs</span>
+          <span class="eco-chip">Google Workspace &amp; Business</span>
+          <span class="eco-chip">Apple &amp; Samsung Wallet · TOTP</span>
+          <span class="eco-chip">Cloudflare R2 &amp; WAF</span>
+          <span class="eco-chip">MikroTik · Cisco · WatchGuard</span>
         </div>
       </div>
     </section>
@@ -2431,10 +2107,11 @@
          SLIDE 09 — DIRECT EXECUTIVE CONTACT
     ══════════════════════════════════════════════════ -->
     <section class="slide contact-slide" id="slide-9" data-idx="8">
+      <div class="cover-glow" aria-hidden="true"></div>
       <div class="slide-inner">
         <div class="eyebrow"><span class="idx">09 / 09</span> <span data-i18n="s9Eye">آماده پروژه بعدی</span></div>
         <h2 class="display-title" data-i18n="s9Title">بیایید سیستم بعدی شما را <span class="accent">متفاوت بسازیم</span></h2>
-        <p class="hero-subline" style="margin-bottom:20px" data-i18n="s9Sub">
+        <p class="cover-sub" style="margin-bottom:20px" data-i18n="s9Sub">
           برای مشاوره معماری، ساخت پلتفرم اختصاصی، اتوماسیون هوش مصنوعی یا همکاری اجرایی به‌صورت مستقیم در ارتباط باشید.
         </p>
 
@@ -2480,13 +2157,13 @@
           </a>
         </div>
 
-        <div class="closing-actions">
+        <div class="cover-actions" style="margin-bottom:0">
           <button type="button" class="btn-ghost" id="btnCopyLink" data-i18n="copyLink">کپی لینک رزومه</button>
           <button type="button" class="btn-ghost" id="btnPrintBottom" data-i18n="savePdf">ذخیره نسخه PDF</button>
         </div>
 
         <div class="closing-meta">
-          <span>Alireza Hajiali · Systems Architect</span>
+          <span>Alireza Hajiali · Executive Portfolio</span>
           <span>•</span>
           <span data-i18n="privacyNote">تمامی اسکرین‌شات‌ها از سیستم‌های واقعی تولید بوده و اطلاعات محرمانه مشتریان ناشناس‌سازی شده است.</span>
         </div>
@@ -2494,7 +2171,7 @@
     </section>
   </main>
 
-  <!-- Full-Screen Lightbox -->
+  <!-- Full-Screen Crisp Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full screen preview">
     <div class="lb-top">
       <div class="lb-caption" id="lbCaption"></div>
@@ -2518,30 +2195,22 @@
           navContact: 'ارتباط مستقیم',
           zoomBtn: 'نمای تمام‌صفحه',
           logicLbl: 'معماری جریان',
-          rails: ['هسته مرکزی', 'ساختمان 3D و CAD', 'دیوار فرمان زنده', 'پورتال فرآیند و HRIS', 'وفاداری ضدهک', 'OCR و هوش مصنوعی', 'کلود و Zero-Trust', 'اکوسیستم یکپارچه', 'ارتباط مستقیم'],
-          coverBadge: 'معمار سیستم‌های عملیاتی · مهندس محصول Full-Stack · رهبر اتوماسیون هوشمند',
-          coverTitle: 'معماری یکپارچه <strong>هوش مصنوعی و نرم‌افزارهای زنده</strong> برای <span class="grad">مدیریت هوشمند کسب‌وکار</span>',
-          coverSub: 'روی هر یک از ۶ سامانه زنده سمت راست کلیک کنید تا اسکرین واقعی تولید و معماری اختصاصی آن را در نمای بزرگ ببینید.',
-          crMem: 'RAG MEMORY', crTools: 'FULL-STACK', crSec: 'ZERO-TRUST',
-          execTitle: 'اجرای واقعی در کسب‌وکار',
-          ex1: 'اتوماسیون', ex2: 'تحلیل زنده', ex3: 'تصمیم‌گیری', ex4: 'مقیاس‌پذیری',
-          n1T: 'ساختمان 3D و CAD', n1S: '۱۰ بلوک · ۳ اسکرین واقعی',
-          n2T: 'دیوار فرمان ۱۶:۹ زنده', n2S: '۲۰ سایت · رادار فروش',
-          n3T: 'پورتال فرآیند و HRIS', n3S: '۷ ماژول واقعی · 2FA چهار کاناله',
-          n4T: 'وفاداری ضدهک ۳۰ ثانیه', n4S: 'TOTP · POS · امتیاز ۴.۸★',
-          n5T: 'OCR هوشمند و بات‌ها', n5S: '۲٬۰۰۰+ مدرک · پایش Google/IG',
-          n6T: 'کلود ۲۵+ و Zero-Trust', n6S: 'WA-OTP · QR میدانی · بکاپ R2',
-          hs1: 'اسکرین واقعی', hs2: 'صنعت', hs3: 'زبان', diveBtn: 'شروع نمایش ↓',
-          tipDefault: '<strong>آماده کاوش:</strong> ماوس را روی هر گره ببرید یا کلیک کنید تا اسکرین واقعی آن سامانه باز شود.',
-          tipOpenai: '<strong>OpenAI Engine:</strong> استخراج دقیق مدارک Vision OCR، خلاصه‌سازی جلسات و تحلیل احساسات مشتریان.',
-          tipClaude: '<strong>Claude Architecture:</strong> مهندسی سیستم‌های پیچیده، کدنویسی تمیز Full-Stack و طراحی امنیتی.',
-          tipGemini: '<strong>Gemini Multimodal:</strong> پردازش چندرسانه‌ای تصاویر، اسناد و پایش لحظه‌ای محتوای شبکه‌های اجتماعی.',
-          tipSys1: '<strong>ساختمان 3D &amp; CAD:</strong> دوقلوی دیجیتال ۱۰ بلوک، ۸ رسته اجرایی و ۲۰ چک‌لیست نقص — کلیک کنید.',
-          tipSys2: '<strong>دیوار فرمان ۱۶:۹:</strong> تجمیع CRM، رادار فروش اوراسیا/اروپا، WAF و پایش ۲۰ سایت — کلیک کنید.',
-          tipSys3: '<strong>پورتال فرآیند و HRIS:</strong> جلسات، ماتریس ۹-ماژول، Omni-Channel، SOP، کانبان و 2FA — کلیک کنید.',
-          tipSys4: '<strong>وفاداری ضدهک:</strong> کیف‌پول QR چرخشی ۳۰ ثانیه‌ای متصل به POS و آنالیتیکس ۴.۸★ — کلیک کنید.',
-          tipSys5: '<strong>AI Vision OCR:</strong> پردازش ۲٬۰۰۰+ پاسپورت با چرخش خودکار ۳۶۰° و پایش نظرات Google/IG — کلیک کنید.',
-          tipSys6: '<strong>کلود ۲۵+ و Zero-Trust:</strong> گیت‌وی WA-OTP، سپر 429، لاگ KVKK و بکاپ شبانه R2 — کلیک کنید.',
+          rails: ['معرفی', 'ساختمان 3D و CAD', 'دیوار فرمان زنده', 'پورتال فرآیند و HRIS', 'وفاداری ضدهک', 'OCR و هوش مصنوعی', 'کلود و Zero-Trust', 'تخصص‌ها', 'ارتباط مستقیم'],
+          coverBadge: 'معمار سیستم‌های عملیاتی · مهندس محصول Full-Stack · مشاور هوش مصنوعی',
+          coverTitle: 'من نرم‌افزارهای <strong>واقعی و زنده</strong> می‌سازم که کسب‌وکارها را <span class="accent">متحول می‌کنند</span>',
+          coverSub: 'بیش از ۱۰ سال تجربه در طراحی، ساخت و استقرار پلتفرم‌های سفارشی — از دوقلوی دیجیتال سه‌بعدی ساختمان و اتاق فرمان مدیریتی تا HRIS سازمانی، وفاداری ضدهک و اتوماسیون هوشمند — هر سیستم با اسکرین واقعی و معماری شفاف.',
+          st1: 'سال تجربه عملی IT و مهندسی',
+          st2: 'صنعت و حوزه عملیاتی متفاوت',
+          st3: 'سرویس و سامانه زنده روی کلود',
+          st4: 'زبان کاری (FA · TR · EN · RU)',
+          coverStart: 'مشاهده سیستم‌های واقعی',
+          coverTalk: 'شروع گفتگو و همکاری',
+          j2: 'ساختمان سه‌بعدی و CAD',
+          j3: 'دیوار فرمان و رادار فروش',
+          j4: 'پورتال فرآیند و HRIS',
+          j5: 'وفاداری ضدهک و کافه',
+          j6: 'OCR هوشمند و بات‌ها',
+          j7: 'گیت‌وی امن و کلود ۲۵+',
           s2Eye: 'هوش ساختمانی و دوقلوی دیجیتال',
           s2Title: 'نظارت <strong>سه‌بعدی و مقطعی</strong> پروژه ساختمانی',
           s2Imp1: 'تبدیل گزارش‌های پراکنده کارگاهی به مدل زنده سه‌بعدی، نقشه CAD تعاملی و برش طبقه‌به‌طبقه هر بلوک.',
@@ -2606,8 +2275,11 @@
           d2T: 'ردیابی پویای QRهای میدانی', d2D: 'اتصال بیلبورد، بروشور و استندهای نمایشگاهی به لینک‌های پویا برای اندازه‌گیری واقعی نرخ اسکن و فروش هر کمپین.',
           d3T: 'شبکه و کلود ایزوله', d3D: 'مدیریت بیش از ۲۵ سرویس Docker روی Coolify و PostgreSQL در کنار معماری فایروال و شبکه MikroTik / Cisco / WatchGuard.',
           d4T: 'بکاپ رمزنگاری‌شده نیمه‌شب', d4D: 'نسخه‌برداری خودکار و رمزنگاری‌شده از تمام دیتابیس‌ها راس ساعت ۰۰:۰۰ به فضای خارج از سرور در Cloudflare R2.',
-          s8Eye: 'اکوسیستم یکپارچه و فناوری‌ها',
-          s8Title: 'اتصال یکپارچه <strong>مدل‌های هوش مصنوعی، کلود و ابزارهای سازمانی</strong>',
+          s8Eye: 'ارزش محوری و تخصص‌ها',
+          s8Title: 'از <strong>ایده مدیریتی</strong> تا سیستم زنده، امن و مقیاس‌پذیر',
+          p1T: 'معماری و محصول Full-Stack', p1D: 'تبدیل نیازهای پیچیده اجرایی به پلتفرم‌های سریع، زیبا و کاربرپسند که تیم‌های غیرفنی بدون آموزش طولانی عاشق کار با آن می‌شوند.',
+          p2T: 'هوش مصنوعی و اتوماسیون واقعی', p2D: 'ساخت جریان‌های خودکار پردازش اسناد، پایش نظرات، ارتباط چندکاناله و دستیارهای RAG که هر هفته ده‌ها ساعت کار تکراری را حذف می‌کنند.',
+          p3T: 'امنیت، شبکه و کلود اختصاصی', p3D: 'راه‌اندازی و نگهداشت صفر تا صد زیرساخت، احراز هویت چندکاناله، معماری ضدتقلب و بکاپ خارج از سرور با دسترسی‌پذیری ۲۴/۷.',
           s9Eye: 'آماده پروژه بعدی',
           s9Title: 'بیایید سیستم بعدی شما را <span class="accent">متفاوت بسازیم</span>',
           s9Sub: 'برای مشاوره معماری، ساخت پلتفرم اختصاصی، اتوماسیون هوش مصنوعی یا همکاری اجرایی به‌صورت مستقیم در ارتباط باشید.',
@@ -2623,30 +2295,22 @@
           navContact: 'Direct Contact',
           zoomBtn: 'Full Screen',
           logicLbl: 'SYSTEM LOGIC',
-          rails: ['Core Hub', '3D & CAD Construction', 'Live Command Wall', 'Enterprise HRIS', 'Anti-Fraud Loyalty', 'AI OCR & Bots', 'Zero-Trust Cloud', 'Ecosystem', 'Contact'],
-          coverBadge: 'Systems Architect · Full-Stack Product Engineer · AI Orchestration Lead',
-          coverTitle: 'Orchestrating <strong>AI intelligence &amp; live software</strong> to run <span class="grad">real businesses</span>',
-          coverSub: 'Click any of the 6 live production systems on the right to inspect its full-screen real interface and architecture.',
-          crMem: 'RAG MEMORY', crTools: 'FULL-STACK', crSec: 'ZERO-TRUST',
-          execTitle: 'EXECUTE REAL OUTCOMES',
-          ex1: 'AUTOMATE', ex2: 'ANALYZE', ex3: 'DECIDE', ex4: 'SCALE',
-          n1T: '3D & CAD Construction', n1S: '10 Blocks · 3 Real Screens',
-          n2T: '16:9 Live Command Wall', n2S: '20 Sites · Lead Radar',
-          n3T: 'Enterprise HRIS Suite', n3S: '7 Real Modules · 4-Ch 2FA',
-          n4T: '30s Anti-Fraud Loyalty', n4S: 'TOTP · POS · 4.8★ Analytics',
-          n5T: 'AI Vision OCR & Bots', n5S: '2,000+ Docs · Google & IG',
-          n6T: 'Zero-Trust Cloud 25+', n6S: 'WA-OTP · Field QR · R2 Vault',
-          hs1: 'Real Screens', hs2: 'Industries', hs3: 'Languages', diveBtn: 'Explore Deck ↓',
-          tipDefault: '<strong>Interactive Hub:</strong> Hover any node to trace its optical path, or click a live system to inspect its screens.',
-          tipOpenai: '<strong>OpenAI Engine:</strong> High-accuracy Vision OCR, executive brief synthesis, and automated triage.',
-          tipClaude: '<strong>Claude Architecture:</strong> Complex systems design, clean Full-Stack code, and security hardening.',
-          tipGemini: '<strong>Gemini Multimodal:</strong> Document intelligence, visual parsing, and real-time social monitoring.',
-          tipSys1: '<strong>3D &amp; CAD Construction:</strong> 10-block digital twin, 8 trades &amp; 20 active defect checks — click to view.',
-          tipSys2: '<strong>16:9 Command Wall:</strong> Live CRM, Eurasia/Europe lead radar, WAF &amp; 20/20 site uptime — click to view.',
-          tipSys3: '<strong>Enterprise HRIS:</strong> Meetings, 9-module routing, Omni-Channel, SOPs, Kanban &amp; 4-Ch 2FA — click to view.',
-          tipSys4: '<strong>Anti-Fraud Loyalty:</strong> 30s rotating TOTP wallet bound to POS &amp; 4.8★ analytics — click to view.',
-          tipSys5: '<strong>AI Vision OCR:</strong> 2,000+ passports auto-rotated 360° + Google/IG sentiment bots — click to view.',
-          tipSys6: '<strong>Zero-Trust Cloud 25+:</strong> Multi-tenant WA-OTP, HTTP 429 shield, KVKK &amp; 00:00 R2 vault — click to view.',
+          rails: ['Overview', '3D & CAD Construction', 'Live Command Wall', 'Enterprise HRIS', 'Anti-Fraud Loyalty', 'AI OCR & Bots', 'Zero-Trust Cloud', 'Capabilities', 'Contact'],
+          coverBadge: 'Systems Architect · Full-Stack Product Engineer · AI Automation Lead',
+          coverTitle: 'I architect <strong>live production systems</strong> that run <span class="accent">real businesses</span>',
+          coverSub: '10+ years designing, building, and operating bespoke platforms — from 3D construction digital twins and 16:9 command walls to enterprise HRIS, anti-fraud loyalty wallets, and AI OCR pipelines.',
+          st1: 'Years Hands-On IT & Engineering',
+          st2: 'Distinct Industries Delivered',
+          st3: 'Live Self-Hosted Cloud Services',
+          st4: 'Working Languages (FA · TR · EN · RU)',
+          coverStart: 'Explore Live Systems',
+          coverTalk: 'Start a Conversation',
+          j2: '3D & CAD Construction',
+          j3: 'Command Wall & Radar',
+          j4: 'Enterprise HRIS Suite',
+          j5: 'Anti-Fraud Hospitality',
+          j6: 'AI Vision OCR & Bots',
+          j7: 'Zero-Trust Cloud 25+',
           s2Eye: 'CONSTRUCTION INTELLIGENCE & DIGITAL TWIN',
           s2Title: '<strong>3D, CAD &amp; Cross-Section</strong> Site Intelligence',
           s2Imp1: 'Replaces scattered site spreadsheets with a live 3D block model, interactive 2D CAD master plan, and floor-by-floor cross-sections.',
@@ -2711,8 +2375,11 @@
           d2T: 'Dynamic Field QR Attribution', d2D: 'Connects billboards, print brochures, and expo stands to live tracked links to measure real scan-to-lead conversion.',
           d3T: 'Isolated Docker & Network', d3D: '25+ containerized services orchestrated via Coolify & PostgreSQL, backed by MikroTik, Cisco, and WatchGuard network security.',
           d4T: '00:00 Encrypted R2 Vault', d4D: 'Automated midnight encrypted database and configuration backups streamed offsite to Cloudflare R2 for rapid recovery.',
-          s8Eye: 'CONNECTED ECOSYSTEM & STACK',
-          s8Title: 'Unified bridge across <strong>AI models, private cloud &amp; enterprise tools</strong>',
+          s8Eye: 'CORE CAPABILITIES & ECOSYSTEM',
+          s8Title: 'From <strong>Executive Vision</strong> to Live, Secure Systems',
+          p1T: 'Full-Stack Product Architecture', p1D: 'Turning complex operational bottlenecks into calm, fast interfaces that non-technical teams adopt effortlessly from day one.',
+          p2T: 'Practical AI & Automation', p2D: 'Document OCR, reputation triage, omni-channel bots, and RAG knowledge pipelines that reclaim dozens of manual team hours every week.',
+          p3T: 'Zero-Trust Cloud & Network', p3D: 'End-to-end ownership of private cloud deployment, multi-channel auth, anti-fraud protocols, and encrypted offsite backups.',
           s9Eye: 'OPEN FOR SELECT PROJECTS',
           s9Title: 'Let’s build your next system <span class="accent">differently</span>',
           s9Sub: 'Reach out directly for system architecture, custom enterprise software, AI workflow automation, or technical advisory.',
@@ -2728,30 +2395,22 @@
           navContact: 'Doğrudan İletişim',
           zoomBtn: 'Tam Ekran',
           logicLbl: 'SİSTEM MİMARİSİ',
-          rails: ['Merkez Çekirdek', '3D & CAD Şantiye', 'Canlı Komuta Duvarı', 'Kurumsal HRIS', 'Anti-Fraud Sadakat', 'AI OCR & Botlar', 'Zero-Trust Bulut', 'Ekosistem', 'İletişim'],
-          coverBadge: 'Sistem Mimarı · Full-Stack Ürün Mühendisi · Yapay Zeka Orkestrasyon Lideri',
-          coverTitle: 'İşletmeleri yöneten <strong>yapay zeka ve canlı sistemleri</strong> <span class="grad">tek merkezde birleştiriyorum</span>',
-          coverSub: 'Sağdaki 6 canlı sistemden herhangi birine tıklayarak gerçek üretim ekranlarını ve mimarisini tam boy inceleyin.',
-          crMem: 'RAG HAFIZA', crTools: 'FULL-STACK', crSec: 'ZERO-TRUST',
-          execTitle: 'GERÇEK SONUÇLAR ÜRET',
-          ex1: 'OTOMATİZE ET', ex2: 'ANALİZ ET', ex3: 'KARAR VER', ex4: 'ÖLÇEKLE',
-          n1T: '3D & CAD Şantiye', n1S: '10 Blok · 3 Gerçek Ekran',
-          n2T: '16:9 Canlı Komuta Duvarı', n2S: '20 Site · Satış Radarı',
-          n3T: 'Kurumsal HRIS Portalı', n3S: '7 Gerçek Modül · 4 Kanallı 2FA',
-          n4T: '30 sn Anti-Fraud Sadakat', n4S: 'TOTP · POS · 4.8★ Analitik',
-          n5T: 'AI Vision OCR & Botlar', n5S: '2.000+ Belge · Google & IG',
-          n6T: 'Zero-Trust Bulut 25+', n6S: 'WA-OTP · Saha QR · R2 Kasası',
-          hs1: 'Gerçek Ekran', hs2: 'Sektör', hs3: 'Dil', diveBtn: 'Sunuma Başla ↓',
-          tipDefault: '<strong>Etkileşimli Merkez:</strong> Fiber akışı görmek için düğümlerin üzerine gelin veya canlı ekranı açmak için tıklayın.',
-          tipOpenai: '<strong>OpenAI Motoru:</strong> Yüksek doğruluklu Vision OCR, toplantı özeti ve otomatik duygu analizi.',
-          tipClaude: '<strong>Claude Mimarisi:</strong> Karmaşık sistem tasarımı, temiz Full-Stack kod ve güvenlik mimarisi.',
-          tipGemini: '<strong>Gemini Multimodal:</strong> Çoklu medya belge okuma ve sosyal medya gerçek zamanlı takibi.',
-          tipSys1: '<strong>3D &amp; CAD Şantiye:</strong> 10 blokluk dijital ikiz, 8 ana imalat ve 20 eksik takibi — incelemek için tıklayın.',
-          tipSys2: '<strong>16:9 Komuta Duvarı:</strong> Canlı CRM, Avrasya/Avrupa lead radarı, WAF ve 20 site sağlığı — tıklayın.',
-          tipSys3: '<strong>Kurumsal HRIS:</strong> Toplantılar, 9 modül matrisi, Omni-Channel, SOP, Kanban ve 2FA — tıklayın.',
-          tipSys4: '<strong>Anti-Fraud Sadakat:</strong> 30 sn dönen TOTP cüzdan, POS bağlantısı ve 4.8★ analitik — tıklayın.',
-          tipSys5: '<strong>AI Vision OCR:</strong> 2.000+ pasaportun 360° otomatik okunması ve Google/IG AI botları — tıklayın.',
-          tipSys6: '<strong>Zero-Trust Bulut 25+:</strong> Çok kiracılı WA-OTP, HTTP 429 kalkanı, KVKK ve 00:00 R2 yedeği — tıklayın.',
+          rails: ['Giriş', '3D & CAD Şantiye', 'Canlı Komuta Duvarı', 'Kurumsal HRIS', 'Anti-Fraud Sadakat', 'AI OCR & Botlar', 'Zero-Trust Bulut', 'Yetkinlikler', 'İletişim'],
+          coverBadge: 'Sistem Mimarı · Full-Stack Ürün Mühendisi · Yapay Zeka Otomasyon Lideri',
+          coverTitle: 'İşletmeleri büyüten <strong>gerçek ve canlı sistemler</strong> <span class="accent">inşa ediyorum</span>',
+          coverSub: '10+ yıllık tecrübe ile 3D şantiye dijital ikizinden 16:9 yönetim komuta duvarına, kurumsal HRIS ve 30 sn anti-fraud sadakat cüzdanından AI OCR hatlarına kadar uçtan uca canlı sistemler.',
+          st1: 'Yıl Saha IT ve Mühendislik',
+          st2: 'Farklı Sektörde Canlı Sistem',
+          st3: 'İzole Bulut Servisi',
+          st4: 'İş Dili (FA · TR · EN · RU)',
+          coverStart: 'Canlı Sistemleri İncele',
+          coverTalk: 'İletişime Geç',
+          j2: '3D & CAD Şantiye',
+          j3: 'Komuta Duvarı & Radar',
+          j4: 'Kurumsal HRIS Portalı',
+          j5: 'Anti-Fraud Sadakat',
+          j6: 'AI OCR & Botlar',
+          j7: 'Zero-Trust Bulut 25+',
           s2Eye: 'ŞANTİYE İSTİHBARATI VE DİJİTAL İKİZ',
           s2Title: '<strong>3D, CAD ve Kesit</strong> Şantiye Takibi',
           s2Imp1: 'Dağınık şantiye tablolarını canlı 3D blok modeline, etkileşimli 2D CAD vaziyet planına ve kat kesitlerine dönüştürür.',
@@ -2816,8 +2475,11 @@
           d2T: 'Dinamik Saha QR Ölçümleme', d2D: 'Billboard, katalog ve fuar stantlarını canlı takip linklerine bağlayarak gerçek tarama ve satış dönüşümünü ölçer.',
           d3T: 'İzole Docker ve Ağ Güvenliği', d3D: 'Coolify & PostgreSQL üzerinde 25+ servis orkestrasyonu ve MikroTik, Cisco, WatchGuard tabanlı kurumsal ağ mimarisi.',
           d4T: '00:00 Şifreli R2 Kasası', d4D: 'Tüm veritabanları ve yapılandırmalar her gece 00:00’da otomatik şifrelenip sunucu dışı Cloudflare R2 kasasına yedeklenir.',
-          s8Eye: 'BİRLEŞİK EKOSİSTEM VE TEKNOLOJİLER',
-          s8Title: '<strong>Yapay zeka, özel bulut ve kurumsal araçlar</strong> arasında tek köprü',
+          s8Eye: 'TEMEL YETKİNLİKLER VE EKOSİSTEM',
+          s8Title: '<strong>Yönetim Vizyonundan</strong> Canlı ve Güvenli Sistemlere',
+          p1T: 'Full-Stack Ürün Mimarisi', p1D: 'Karmaşık operasyonel darboğazları teknik olmayan ekiplerin ilk günden severek kullandığı hızlı ve sade ürünlere dönüştürürüm.',
+          p2T: 'Pratik Yapay Zeka & Otomasyon', p2D: 'Belge OCR, itibar analizi, çok kanallı botlar ve RAG akışlarıyla her hafta onlarca saatlik manuel işi ortadan kaldırırım.',
+          p3T: 'Zero-Trust Bulut & Ağ', p3D: 'Özel bulut kurulumu, çok kanallı kimlik doğrulama, anti-fraud protokolleri ve şifreli uzak yedeklemede uçtan uca sorumluluk.',
           s9Eye: 'SEÇİLİ PROJELERE AÇIK',
           s9Title: 'Bir sonraki sisteminizi <span class="accent">farklı kuralım</span>',
           s9Sub: 'Sistem mimarisi, kurumsal özel yazılım, yapay zeka otomasyonu veya teknik danışmanlık için doğrudan ulaşabilirsiniz.',
@@ -2835,30 +2497,9 @@
       const whisperNum = document.getElementById('whisperNum');
       const whisperTitle = document.getElementById('whisperTitle');
       const progressBar = document.getElementById('progressBar');
-      const hubTipText = document.getElementById('hubTipText');
       let activeSlideIdx = 0;
 
-      // Interactive Hero Hub Fiber Hover Lighting
-      document.querySelectorAll('[data-cable]').forEach((node) => {
-        const cableId = node.dataset.cable;
-        const tipKey = node.dataset.tipKey;
-        node.addEventListener('mouseenter', () => {
-          const cable = document.getElementById(cableId);
-          if (cable) cable.classList.add('highlight');
-          if (hubTipText && I18N[currentLang][tipKey]) {
-            hubTipText.innerHTML = I18N[currentLang][tipKey];
-          }
-        });
-        node.addEventListener('mouseleave', () => {
-          const cable = document.getElementById(cableId);
-          if (cable) cable.classList.remove('highlight');
-          if (hubTipText) {
-            hubTipText.innerHTML = I18N[currentLang].tipDefault;
-          }
-        });
-      });
-
-      // Galleries
+      // Gallery state for each showcase slide
       const galleries = {};
       document.querySelectorAll('.view-tabs').forEach((tabsEl) => {
         const key = tabsEl.dataset.gallery;
@@ -2872,6 +2513,7 @@
         });
       });
 
+      // Single-screen hospitality gallery
       galleries.hospitality = {
         index: 0,
         items: [{ src: '../screens/screen-social.webp', capKey: 'hsCap' }]
@@ -2928,7 +2570,8 @@
       }
 
       document.querySelectorAll('.stage-viewport').forEach((vp) => {
-        vp.addEventListener('click', () => openLightbox(vp.dataset.stage));
+        const key = vp.dataset.stage;
+        vp.addEventListener('click', () => openLightbox(key));
       });
 
       document.getElementById('lbClose').addEventListener('click', closeLightbox);
@@ -2960,6 +2603,7 @@
           if (dict[k] !== undefined) el.innerHTML = dict[k];
         });
 
+        // Update active gallery captions
         Object.keys(galleries).forEach((key) => {
           const g = galleries[key];
           const capEl = document.querySelector('[data-cap="' + key + '"]');
@@ -2968,11 +2612,13 @@
           }
         });
 
+        // Update rail hover labels & whisper
         railDots.forEach((dot, i) => {
           dot.setAttribute('data-label', '0' + (i + 1) + ' · ' + dict.rails[i]);
         });
         updateSlideIndicators(activeSlideIdx);
 
+        // Localized Contact Pre-filled Templates
         const waEnc = encodeURIComponent(dict.msgWa);
         const subEnc = encodeURIComponent(dict.msgSub);
         document.getElementById('linkWhatsApp').href = 'https://wa.me/905522799007?text=' + waEnc;
@@ -2984,6 +2630,7 @@
         btn.addEventListener('click', () => applyLang(btn.dataset.lang));
       });
 
+      // Slide Observer & Rail Sync
       function updateSlideIndicators(idx) {
         activeSlideIdx = idx;
         whisperNum.textContent = '0' + (idx + 1) + ' / 0' + slides.length;
@@ -3012,6 +2659,7 @@
         });
       });
 
+      // Keynote Keyboard Navigation
       document.addEventListener('keydown', (e) => {
         if (lightbox.classList.contains('open')) {
           if (e.key === 'Escape') closeLightbox();
@@ -3027,13 +2675,16 @@
         }
         if (e.key === 'PageDown') {
           e.preventDefault();
-          slides[Math.min(slides.length - 1, activeSlideIdx + 1)].scrollIntoView({ behavior: 'smooth' });
+          const next = Math.min(slides.length - 1, activeSlideIdx + 1);
+          slides[next].scrollIntoView({ behavior: 'smooth' });
         } else if (e.key === 'PageUp') {
           e.preventDefault();
-          slides[Math.max(0, activeSlideIdx - 1)].scrollIntoView({ behavior: 'smooth' });
+          const prev = Math.max(0, activeSlideIdx - 1);
+          slides[prev].scrollIntoView({ behavior: 'smooth' });
         }
       });
 
+      // Calm live 30s TOTP visual ticker on Slide 05
       function updateTotpVisual() {
         const now = Math.floor(Date.now() / 1000);
         const rem = 30 - (now % 30);
@@ -3047,6 +2698,7 @@
       updateTotpVisual();
       setInterval(updateTotpVisual, 1000);
 
+      // Copy Link & Print PDF
       function showToast(msg) {
         const t = document.getElementById('toast');
         t.textContent = msg;
@@ -3066,6 +2718,7 @@
       document.getElementById('btnPrint').addEventListener('click', () => window.print());
       document.getElementById('btnPrintBottom').addEventListener('click', () => window.print());
 
+      // Initialize default language (FA)
       applyLang('fa');
     })();
   </script>

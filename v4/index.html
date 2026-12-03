@@ -1,0 +1,2722 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alireza Hajiali — Systems Architect & Full-Stack Product Engineer</title>
+  <meta name="description" content="Executive portfolio of Alireza Hajiali — 10+ years architecting construction intelligence, executive command walls, enterprise HRIS, anti-fraud hospitality loyalty, AI OCR pipelines, and zero-trust cloud systems." />
+  <meta property="og:title" content="Alireza Hajiali — Systems Architect & Product Engineer" />
+  <meta property="og:description" content="Real production systems across 8 industries: 3D/CAD Construction, Live Command Walls, Enterprise HRIS, Hospitality Anti-Fraud Loyalty, AI Vision OCR & Zero-Trust Cloud." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#05070B" />
+  <style>
+    /* ═══ LOCAL FONTS (Zero third-party font CDNs) ═══ */
+    @font-face {
+      font-family: 'BYekan';
+      src: url('../fonts/BYekan.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Gilroy';
+      src: url('../fonts/gilroy-300.woff2') format('woff2');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Gilroy';
+      src: url('../fonts/gilroy-400.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Gilroy';
+      src: url('../fonts/gilroy-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Gilroy';
+      src: url('../fonts/gilroy-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Gilroy';
+      src: url('../fonts/gilroy-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #05070B;
+      --bg-elev: #090D14;
+      --surface: rgba(14, 19, 29, 0.72);
+      --surface-solid: #0D121B;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 175, 55, 0.24);
+      --gold: #D4AF37;
+      --gold-soft: #E8CF7A;
+      --gold-dim: rgba(212, 175, 55, 0.12);
+      --emerald: #10B981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --text: #F4F5F7;
+      --text-muted: #9AA4B5;
+      --text-dim: #667085;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-fa: 'BYekan', system-ui, -apple-system, sans-serif;
+      --font-latin: 'Gilroy', system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-fa);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    html[lang="en"] body,
+    html[lang="tr"] body {
+      font-family: var(--font-latin);
+      line-height: 1.55;
+    }
+
+    /* Subtle architectural ambient backdrop */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(62% 48% at 50% 0%, rgba(212, 175, 55, 0.075) 0%, transparent 65%),
+        radial-gradient(40% 35% at 85% 75%, rgba(16, 185, 129, 0.045) 0%, transparent 70%);
+    }
+
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
+    }
+
+    /* Top progress hairline */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 11%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+      z-index: 120;
+      transition: width 0.55s var(--ease-lux);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.55);
+    }
+
+    /* ═══ MINIMAL EXECUTIVE TOP HEADER ═══ */
+    .topbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1320px, calc(100% - 32px));
+      height: 58px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(8, 11, 18, 0.74);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      z-index: 100;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      background: radial-gradient(circle at 30% 30%, rgba(212,175,55,0.22), rgba(212,175,55,0.03));
+      display: grid;
+      place-items: center;
+      font-family: var(--font-latin);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--gold-soft);
+    }
+
+    .brand-name {
+      font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: 0.01em;
+    }
+
+    .slide-whisper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .slide-whisper .num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--gold-soft);
+      letter-spacing: 0.08em;
+    }
+
+    .slide-whisper .sep {
+      width: 18px;
+      height: 1px;
+      background: rgba(212, 175, 55, 0.35);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-latin);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.3s var(--ease-lux);
+    }
+
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active {
+      background: var(--gold);
+      color: #070A10;
+    }
+
+    .icon-pill-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.35s var(--ease-lux);
+    }
+
+    .icon-pill-btn:hover {
+      border-color: var(--border-gold);
+      color: var(--gold-soft);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    /* Luxury pill CTA with diagonal arrow glide */
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 6px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.09);
+      color: var(--gold-soft);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.45s var(--ease-lux);
+      white-space: nowrap;
+    }
+
+    html[dir="rtl"] .cta-pill {
+      padding: 6px 16px 6px 8px;
+    }
+
+    .cta-pill .arrow-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #06090F;
+      display: grid;
+      place-items: center;
+      transition: transform 0.45s var(--ease-lux);
+    }
+
+    .cta-pill:hover {
+      background: var(--gold);
+      color: #06090F;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.28);
+    }
+
+    .cta-pill:hover .arrow-circle {
+      background: #06090F;
+      color: var(--gold-soft);
+      transform: translate(2px, -2px) rotate(10deg);
+    }
+
+    html[dir="rtl"] .cta-pill:hover .arrow-circle {
+      transform: translate(-2px, -2px) rotate(-10deg);
+    }
+
+    /* ═══ KEYNOTE VERTICAL CHAPTER RAIL ═══ */
+    .chapter-rail {
+      position: fixed;
+      top: 50%;
+      right: 22px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      z-index: 90;
+    }
+
+    html[dir="rtl"] .chapter-rail {
+      right: auto;
+      left: 22px;
+    }
+
+    .rail-dot {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.4s var(--ease-lux);
+      padding: 0;
+    }
+
+    .rail-dot:hover {
+      border-color: var(--gold);
+      transform: scale(1.25);
+    }
+
+    .rail-dot.active {
+      height: 26px;
+      border-radius: 99px;
+      border-color: var(--gold);
+      background: var(--gold);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.55);
+    }
+
+    .rail-dot::after {
+      content: attr(data-label);
+      position: absolute;
+      top: 50%;
+      right: 22px;
+      transform: translateY(-50%) translateX(6px);
+      background: rgba(9, 13, 21, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s var(--ease-lux);
+    }
+
+    html[dir="rtl"] .rail-dot::after {
+      right: auto;
+      left: 22px;
+      transform: translateY(-50%) translateX(-6px);
+    }
+
+    .rail-dot:hover::after {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    /* ═══ KEYNOTE SLIDES ARCHITECTURE ═══ */
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .slide {
+      position: relative;
+      min-height: 100svh;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 96px 64px 52px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+    }
+
+    .slide-inner {
+      width: min(1260px, 100%);
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-lux), transform 0.85s var(--ease-lux);
+    }
+
+    .slide.in-view .slide-inner {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Editorial typography — thin + bold monumental contrast */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
+    }
+
+    html[lang="fa"] .eyebrow {
+      letter-spacing: 0;
+      font-size: 13px;
+    }
+
+    .eyebrow .idx {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--gold);
+      padding: 2px 8px;
+      border-radius: 99px;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .display-title {
+      font-size: clamp(32px, 4.1vw, 56px);
+      line-height: 1.16;
+      font-weight: 300;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    html[lang="fa"] .display-title {
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.32;
+    }
+
+    .display-title strong {
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .display-title .accent {
+      background: linear-gradient(110deg, #F6E2A3 0%, #D4AF37 55%, #C89B2B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
+
+    /* ═══ SLIDE 01: COVER KEYNOTE ═══ */
+    .cover-slide {
+      text-align: center;
+      padding-top: 110px;
+    }
+
+    .cover-glow {
+      position: absolute;
+      width: 680px;
+      height: 420px;
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.14) 0%, rgba(16, 185, 129, 0.04) 45%, transparent 72%);
+      filter: blur(28px);
+      pointer-events: none;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+      animation: pulseDot 2.4s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .cover-title {
+      font-size: clamp(40px, 6.2vw, 82px);
+      line-height: 1.08;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      max-width: 1020px;
+      margin: 0 auto 22px;
+    }
+
+    html[lang="fa"] .cover-title {
+      font-size: clamp(36px, 5.2vw, 68px);
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    .cover-sub {
+      max-width: 740px;
+      margin: 0 auto 40px;
+      font-size: clamp(16px, 1.45vw, 19.5px);
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .cover-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 860px;
+      margin: 0 auto 40px;
+    }
+
+    .stat-card {
+      padding: 20px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: border-color 0.4s var(--ease-lux), transform 0.4s var(--ease-lux);
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-3px);
+    }
+
+    .stat-val {
+      font-family: var(--font-latin);
+      font-size: clamp(26px, 2.5vw, 34px);
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-lbl {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .cover-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px 13px 26px;
+      border-radius: var(--radius-pill);
+      background: var(--gold);
+      color: #06090F;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.45s var(--ease-lux);
+      box-shadow: 0 14px 36px rgba(212, 175, 55, 0.24);
+    }
+
+    html[dir="rtl"] .btn-primary { padding: 13px 26px 13px 16px; }
+
+    .btn-primary .btn-circ {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #06090F;
+      color: var(--gold-soft);
+      display: grid;
+      place-items: center;
+      transition: transform 0.4s var(--ease-lux);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 46px rgba(212, 175, 55, 0.34);
+    }
+
+    .btn-primary:hover .btn-circ { transform: translateY(2px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.4s var(--ease-lux);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-gold);
+      color: var(--gold-soft);
+      background: rgba(212, 175, 55, 0.06);
+    }
+
+    /* Quick chapter jump strip on cover */
+    .chapter-jump-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      text-decoration: none;
+      transition: all 0.35s var(--ease-lux);
+    }
+
+    .jump-chip span.n {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold);
+    }
+
+    .jump-chip:hover {
+      border-color: var(--border-gold);
+      color: var(--text);
+      background: rgba(212, 175, 55, 0.07);
+      transform: translateY(-2px);
+    }
+
+    /* ═══ PROJECT SHOWCASE SLIDES (MONUMENTAL SCREEN FIRST) ═══ */
+    .chapter-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .chapter-head-left {
+      max-width: 680px;
+    }
+
+    .impact-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: clamp(14.5px, 1.15vw, 16.5px);
+      color: var(--text-muted);
+      max-width: 660px;
+    }
+
+    .impact-lines .line-strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .metric-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .metric-pill {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 12.5px;
+      color: var(--gold-soft);
+      white-space: nowrap;
+    }
+
+    /* Screen switcher tabs (clean, editorial) */
+    .view-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .view-tab {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.35s var(--ease-lux);
+    }
+
+    .view-tab:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .view-tab.active {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--gold);
+      color: var(--gold-soft);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.14);
+    }
+
+    /* HUGE Museum-Grade Screen Stage */
+    .stage-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.015) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.68),
+        0 0 0 1px rgba(212, 175, 55, 0.06) inset;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .stage-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9.4;
+      max-height: 60vh;
+      border-radius: calc(var(--radius-lg) - 8px);
+      overflow: hidden;
+      background: #06090F;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #06090F;
+      display: block;
+      transition: transform 0.65s var(--ease-lux), opacity 0.35s ease;
+    }
+
+    .stage-viewport:hover img {
+      transform: scale(1.022);
+    }
+
+    .stage-viewport.switching img {
+      opacity: 0.18;
+      transform: scale(0.99);
+    }
+
+    .stage-caption-bar {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .stage-cap-pill {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(5, 7, 11, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .stage-zoom-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(5, 7, 11, 0.8);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold);
+      font-size: 11.5px;
+      color: var(--gold-soft);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-lux);
+    }
+
+    .stage-zoom-pill:hover {
+      background: var(--gold);
+      color: #06090F;
+    }
+
+    /* ═══ CALM CONTEXT-SPECIFIC SCHEMATIC STRIP ═══ */
+    .logic-strip {
+      border-radius: var(--radius-md);
+      background: rgba(10, 14, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-x: auto;
+    }
+
+    .logic-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    html[lang="fa"] .logic-label { letter-spacing: 0; font-size: 12px; }
+
+    .logic-nodes {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      justify-content: space-between;
+      min-width: 600px;
+    }
+
+    .l-node {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 12.5px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .l-node.accent-node {
+      border-color: var(--border-gold);
+      background: rgba(212, 175, 55, 0.07);
+      color: var(--gold-soft);
+    }
+
+    .l-node.emerald-node {
+      border-color: rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.07);
+      color: #6EE7B7;
+    }
+
+    .l-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .l-node.emerald-node .l-dot { background: var(--emerald); }
+
+    .l-connector {
+      flex: 1;
+      min-width: 24px;
+      height: 1px;
+      position: relative;
+      background: linear-gradient(90deg, rgba(212,175,55,0.18), rgba(212,175,55,0.55), rgba(212,175,55,0.18));
+      overflow: hidden;
+    }
+
+    .l-connector::after {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -30%;
+      width: 30%;
+      height: 3px;
+      background: var(--gold-soft);
+      box-shadow: 0 0 8px var(--gold);
+      animation: flowPulse 3.2s linear infinite;
+    }
+
+    html[dir="rtl"] .l-connector::after {
+      animation: flowPulseRtl 3.2s linear infinite;
+    }
+
+    @keyframes flowPulse {
+      0% { left: -30%; }
+      100% { left: 105%; }
+    }
+
+    @keyframes flowPulseRtl {
+      0% { left: 105%; }
+      100% { left: -30%; }
+    }
+
+    /* ═══ HOSPITALITY SPLIT STAGE (REAL SCREEN + CRYPTO TOTP BLUEPRINT) ═══ */
+    .split-stage {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+
+    .split-stage .stage-frame { margin-bottom: 0; display: flex; flex-direction: column; }
+    .split-stage .stage-viewport { aspect-ratio: 16 / 10.5; max-height: 54vh; flex: 1; }
+
+    .crypto-panel {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(165deg, rgba(16, 22, 34, 0.9), rgba(7, 10, 16, 0.94));
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+
+    .crypto-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .crypto-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--emerald);
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .crypto-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .totp-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .totp-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .totp-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      color: var(--gold-soft);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .totp-step h4 {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .totp-step p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .totp-live-ring {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      font-size: 12.5px;
+    }
+
+    .totp-code {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    .totp-timer {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--emerald);
+    }
+
+    /* ═══ ARCHITECTURAL BLUEPRINT SLIDES (SLIDE 06 AI OCR & SLIDE 07 CLOUD) ═══ */
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .blueprint-card {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(170deg, rgba(14, 19, 30, 0.88), rgba(7, 10, 16, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.5);
+      transition: border-color 0.45s var(--ease-lux);
+    }
+
+    .blueprint-card:hover {
+      border-color: var(--border-gold);
+    }
+
+    .bp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bp-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .bp-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold-soft);
+      padding: 4px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.08);
+      white-space: nowrap;
+    }
+
+    .bp-svg-wrap {
+      border-radius: 18px;
+      background: rgba(4, 6, 10, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 18px 14px;
+      overflow: hidden;
+    }
+
+    .bp-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .bp-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Full-width Defense-in-Depth Blueprint (Slide 07) */
+    .defense-stage {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(175deg, rgba(13, 18, 28, 0.9), rgba(6, 9, 15, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 28px;
+      margin-bottom: 18px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    .defense-layers {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .defense-layer {
+      position: relative;
+      padding: 20px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      transition: all 0.4s var(--ease-lux);
+    }
+
+    .defense-layer:hover {
+      border-color: var(--border-gold);
+      background: rgba(212, 175, 55, 0.045);
+      transform: translateY(-3px);
+    }
+
+    .dl-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .defense-layer h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .defense-layer p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* ═══ SLIDE 08: EXECUTIVE CAPABILITIES ═══ */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin: 28px 0 30px;
+    }
+
+    .pillar-card {
+      padding: 28px 24px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.45s var(--ease-lux);
+    }
+
+    .pillar-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-4px);
+      background: rgba(212, 175, 55, 0.04);
+    }
+
+    .pillar-idx {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .pillar-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .pillar-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .eco-strip {
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .eco-chip {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.025);
+      font-family: var(--font-latin);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+    }
+
+    .eco-chip:hover {
+      border-color: var(--border-gold);
+      color: var(--gold-soft);
+    }
+
+    /* ═══ SLIDE 09: DIRECT CONTACT CLOSING ═══ */
+    .contact-slide {
+      text-align: center;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin: 34px auto 30px;
+      max-width: 1080px;
+    }
+
+    .contact-card {
+      padding: 24px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.4s var(--ease-lux);
+    }
+
+    .contact-card:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.075);
+      transform: translateY(-4px);
+    }
+
+    .contact-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-soft);
+      display: grid;
+      place-items: center;
+    }
+
+    .contact-lbl {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .contact-val {
+      font-family: var(--font-latin);
+      font-size: 12px;
+      color: var(--text-muted);
+      direction: ltr;
+      word-break: break-all;
+    }
+
+    .closing-meta {
+      margin-top: 28px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ═══ FULL-SCREEN LIGHTBOX ═══ */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(4, 6, 10, 0.94);
+      backdrop-filter: blur(24px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-lux);
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lb-top {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lb-caption {
+      font-size: 14px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+    }
+
+    .lb-close {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .lb-close:hover {
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    .lb-img-wrap {
+      max-width: 92vw;
+      max-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-img-wrap img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 36px 100px rgba(0, 0, 0, 0.8);
+      object-fit: contain;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(9, 13, 21, 0.82);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .lb-nav:hover {
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    .lb-prev { left: 22px; }
+    .lb-next { right: 22px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      backdrop-filter: blur(16px);
+      color: #A7F3D0;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s var(--ease-lux);
+      z-index: 250;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ═══ RESPONSIVE ═══ */
+    @media (max-width: 1080px) {
+      .slide { padding: 88px 28px 44px; scroll-snap-align: none; }
+      .chapter-rail { display: none; }
+      .split-stage { grid-template-columns: 1fr; }
+      .blueprint-grid { grid-template-columns: 1fr; }
+      .defense-layers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      html { scroll-snap-type: none; }
+      .topbar { width: calc(100% - 20px); top: 10px; padding: 0 12px; height: 52px; }
+      .slide-whisper, .cta-pill .cta-txt { display: none; }
+      .cta-pill { padding: 4px !important; }
+      .cover-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .defense-layers { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .stage-viewport { aspect-ratio: 16 / 11; max-height: 46vh; }
+      .logic-strip { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ═══ PRINT / PDF PRESENTATION MODE ═══ */
+    @media print {
+      @page { size: landscape; margin: 10mm; }
+      html, body { background: #05070B !important; color: #F4F5F7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topbar, .chapter-rail, .progress-bar, .stage-zoom-pill, .lightbox, .toast { display: none !important; }
+      .slide { min-height: auto; page-break-after: always; break-after: page; padding: 24px 20px; }
+      .slide-inner { opacity: 1 !important; transform: none !important; }
+      .stage-viewport { max-height: 360px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Minimal Executive Header -->
+  <header class="topbar">
+    <a href="#slide-1" class="brand">
+      <span class="brand-mark">AH</span>
+      <span class="brand-name" data-i18n="brandName">علیرضا حاجی‌علی</span>
+    </a>
+
+    <div class="slide-whisper" aria-live="polite">
+      <span class="num" id="whisperNum">01 / 09</span>
+      <span class="sep"></span>
+      <span id="whisperTitle" data-i18n="rail1">معرفی</span>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="lang-pill" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="fa">FA</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="tr">TR</button>
+      </div>
+      <button class="icon-pill-btn" id="btnPrint" title="PDF" aria-label="Print PDF">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      </button>
+      <a href="#slide-9" class="cta-pill">
+        <span class="cta-txt" data-i18n="navContact">ارتباط مستقیم</span>
+        <span class="arrow-circle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Keynote Vertical Chapter Rail -->
+  <nav class="chapter-rail" id="chapterRail" aria-label="Presentation Chapters">
+    <button class="rail-dot active" data-target="slide-1" data-label="01"></button>
+    <button class="rail-dot" data-target="slide-2" data-label="02"></button>
+    <button class="rail-dot" data-target="slide-3" data-label="03"></button>
+    <button class="rail-dot" data-target="slide-4" data-label="04"></button>
+    <button class="rail-dot" data-target="slide-5" data-label="05"></button>
+    <button class="rail-dot" data-target="slide-6" data-label="06"></button>
+    <button class="rail-dot" data-target="slide-7" data-label="07"></button>
+    <button class="rail-dot" data-target="slide-8" data-label="08"></button>
+    <button class="rail-dot" data-target="slide-9" data-label="09"></button>
+  </nav>
+
+  <main id="deck">
+
+    <!-- ══════════════════════════════════════════════════
+         SLIDE 01 — OPENING KEYNOTE COVER
+    ══════════════════════════════════════════════════ -->
+    <section class="slide cover-slide in-view" id="slide-1" data-idx="0">
+      <div class="cover-glow" aria-hidden="true"></div>
+      <div class="slide-inner">
+        <div class="cover-badge">
+          <span class="live-dot"></span>
+          <span data-i18n="coverBadge">معمار سیستم‌های عملیاتی · مهندس محصول Full-Stack · مشاور هوش مصنوعی</span>
+        </div>
+
+        <h1 class="cover-title" data-i18n="coverTitle">
+          من نرم‌افزارهای <strong>واقعی و زنده</strong> می‌سازم که کسب‌وکارها را <span class="accent">متحول می‌کنند</span>
+        </h1>
+
+        <p class="cover-sub" data-i18n="coverSub">
+          بیش از ۱۰ سال تجربه در طراحی، ساخت و استقرار پلتفرم‌های سفارشی — از دوقلوی دیجیتال سه‌بعدی ساختمان و اتاق فرمان مدیریتی تا HRIS سازمانی، وفاداری ضدهک و اتوماسیون هوشمند — هر سیستم با اسکرین واقعی و معماری شفاف.
+        </p>
+
+        <div class="cover-stats">
+          <div class="stat-card">
+            <div class="stat-val">10+</div>
+            <div class="stat-lbl" data-i18n="st1">سال تجربه عملی IT و مهندسی</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">8</div>
+            <div class="stat-lbl" data-i18n="st2">صنعت و حوزه عملیاتی متفاوت</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">25+</div>
+            <div class="stat-lbl" data-i18n="st3">سرویس و سامانه زنده روی کلود</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">4</div>
+            <div class="stat-lbl" data-i18n="st4">زبان کاری (FA · TR · EN · RU)</div>
+          </div>
+        </div>
+
+        <div class="cover-actions">
+          <a href="#slide-2" class="btn-primary">
+            <span data-i18n="coverStart">مشاهده سیستم‌های واقعی</span>
+            <span class="btn-circ">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+            </span>
+          </a>
+          <a href="#slide-9" class="btn-ghost" data-i18n="coverTalk">شروع گفتگو و همکاری</a>
+        </div>
+
+        <div class="chapter-jump-strip">
+          <a href="#slide-2" class="jump-chip"><span class="n">02</span> <span data-i18n="j2">ساختمان سه‌بعدی و CAD</span></a>
+          <a href="#slide-3" class="jump-chip"><span class="n">03</span> <span data-i18n="j3">دیوار فرمان و رادار فروش</span></a>
+          <a href="#slide-4" class="jump-chip"><span class="n">04</span> <span data-i18n="j4">پورتال فرآیند و HRIS</span></a>
+          <a href="#slide-5" class="jump-chip"><span class="n">05</span> <span data-i18n="j5">وفاداری ضدهک و کافه</span></a>
+          <a href="#slide-6" class="jump-chip"><span class="n">06</span> <span data-i18n="j6">OCR هوشمند و بات‌ها</span></a>
+          <a href="#slide-7" class="jump-chip"><span class="n">07</span> <span data-i18n="j7">گیت‌وی امن و کلود ۲۵+</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SLIDE 02 — 3D · CAD · CROSS-SECTION CONSTRUCTION
+    ══════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-2" data-idx="1">
+      <div class="slide-inner">
+        <div class="chapter-head">
+          <div class="chapter-head-left">
+            <div class="eyebrow"><span class="idx">02 / 09</span> <span data-i18n="s2Eye">هوش ساختمانی و دوقلوی دیجیتال</span></div>
+            <h2 class="display-title" data-i18n="s2Title">نظارت <strong>سه‌بعدی و مقطعی</strong> پروژه ساختمانی</h2>
+            <div class="impact-lines">
+              <p class="line-strong" data-i18n="s2Imp1">تبدیل گزارش‌های پراکنده کارگاهی به مدل زنده سه‌بعدی، نقشه CAD تعاملی و برش طبقه‌به‌طبقه هر بلوک.</p>
+              <p data-i18n="s2Imp2">مدیرعامل در ۱۰ ثانیه پیشرفت واقعی ۱۰ بلوک، ۸ رسته فنی و ۲۰ مورد نقص اجرایی را دقیقاً روی نقشه می‌بیند.</p>
+            </div>
+          </div>
+          <div class="metric-pills">
+            <span class="metric-pill" data-i18n="s2M1">۱۰ بلوک تعاملی</span>
+            <span class="metric-pill" data-i18n="s2M2">۸ رسته اجرایی</span>
+            <span class="metric-pill" data-i18n="s2M3">ثبت روزانه نواقص</span>
+          </div>
+        </div>
+
+        <div class="view-tabs" data-gallery="construction">
+          <button class="view-tab active" data-src="../screens/screen-3d-site.webp" data-cap-key="c3d" data-i18n="t3d">مدل سه‌بعدی سایت (3D)</button>
+          <button class="view-tab" data-src="../screens/screen-cad-plan.webp" data-cap-key="ccad" data-i18n="tcad">نقشه سایت تعاملی (2D CAD)</button>
+          <button class="view-tab" data-src="../screens/screen-cross-section.webp" data-cap-key="csec" data-i18n="tsec">برش طبقات و کنترل نواقص</button>
+        </div>
+
+        <div class="stage-frame">
+          <div class="stage-viewport" data-stage="construction">
+            <img src="../screens/screen-3d-site.webp" alt="3D Construction Digital Twin" loading="eager" />
+            <div class="stage-caption-bar">
+              <span class="stage-cap-pill" data-cap="construction" data-i18n="c3d">مدل سه‌بعدی زنده با درصد پیشرفت هر بلوک (اطلاعات اختصاصی محرمانه است)</span>
+              <button class="stage-zoom-pill" type="button" data-zoom="construction">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                <span data-i18n="zoomBtn">نمای تمام‌صفحه</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="logic-strip">
+          <span class="logic-label" data-i18n="logicLbl">معماری جریان</span>
+          <div class="logic-nodes">
+            <div class="l-node"><span class="l-dot"></span><span data-i18n="s2L1">ثبت پیشرفت از کارگاه</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node accent-node"><span class="l-dot"></span><span data-i18n="s2L2">موتور همگام‌سازی 3D / CAD</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node"><span class="l-dot"></span><span data-i18n="s2L3">ماتریس ۸ رسته و ۲۰ چک‌لیست نقص</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node emerald-node"><span class="l-dot"></span><span data-i18n="s2L4">گزارش لحظه‌ای مدیرعامل</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SLIDE 03 — 16:9 EXECUTIVE COMMAND WALL & RADAR
+    ══════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-3" data-idx="2">
+      <div class="slide-inner">
+        <div class="chapter-head">
+          <div class="chapter-head-left">
+            <div class="eyebrow"><span class="idx">03 / 09</span> <span data-i18n="s3Eye">اتاق فرمان زنده و تله‌متری</span></div>
+            <h2 class="display-title" data-i18n="s3Title">دیوار فرمان <strong>۱۶:۹ زنده</strong> و رادار فروش</h2>
+            <div class="impact-lines">
+              <p class="line-strong" data-i18n="s3Imp1">تجمیع فروش، لیدهای بین‌المللی، امنیت WAF، سلامت ۲۰ وب‌سایت و عملکرد تیم روی یک نمایشگر بزرگ.</p>
+              <p data-i18n="s3Imp2">به محض ثبت لید جدید یا هشدار زیرساخت، رادار اوراسیا و اروپا در لحظه بدون رفرش صفحه واکنش نشان می‌دهد.</p>
+            </div>
+          </div>
+          <div class="metric-pills">
+            <span class="metric-pill" data-i18n="s3M1">مانیتور ۲۰ سایت هم‌زمان</span>
+            <span class="metric-pill" data-i18n="s3M2">رادار اوراسیا و اروپا</span>
+            <span class="metric-pill" data-i18n="s3M3">تله‌متری ۸ شهر جهان</span>
+          </div>
+        </div>
+
+        <div class="view-tabs" data-gallery="command">
+          <button class="view-tab active" data-src="../screens/screen-command-wall.webp" data-cap-key="cw1" data-i18n="tcw1">دیوار فرمان ۱۶:۹ مدیریتی</button>
+          <button class="view-tab" data-src="../screens/screen-lead-radar.webp" data-cap-key="cw2" data-i18n="tcw2">رادار زنده لیدهای بین‌المللی</button>
+          <button class="view-tab" data-src="../screens/screen-weather.webp" data-cap-key="cw3" data-i18n="tcw3">ساعت جهانی و تله‌متری ۸ شهر</button>
+        </div>
+
+        <div class="stage-frame">
+          <div class="stage-viewport" data-stage="command">
+            <img src="../screens/screen-command-wall.webp" alt="16:9 Live Executive Command Wall" loading="lazy" />
+            <div class="stage-caption-bar">
+              <span class="stage-cap-pill" data-cap="command" data-i18n="cw1">دیوار فرمان ۱۶:۹ — تجمیع ترافیک امنیتی، CRM، سرورها و وضعیت تیم در یک قاب</span>
+              <button class="stage-zoom-pill" type="button" data-zoom="command">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                <span data-i18n="zoomBtn">نمای تمام‌صفحه</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="logic-strip">
+          <span class="logic-label" data-i18n="logicLbl">معماری جریان</span>
+          <div class="logic-nodes">
+            <div class="l-node"><span class="l-dot"></span><span data-i18n="s3L1">CRM + WAF + ۲۰ سایت + سرور</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node accent-node"><span class="l-dot"></span><span data-i18n="s3L2">موتور استریم زنده (Zero-Refresh)</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node"><span class="l-dot"></span><span data-i18n="s3L3">نقشه جغرافیایی و اولویت‌بندی</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node emerald-node"><span class="l-dot"></span><span data-i18n="s3L4">نمایشگر ۲۴/۷ دفتر مدیریت</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SLIDE 04 — ENTERPRISE PROCESS, HRIS & OMNI-CHANNEL SUITE (7 REAL SCREENS!)
+    ══════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-4" data-idx="3">
+      <div class="slide-inner">
+        <div class="chapter-head">
+          <div class="chapter-head-left">
+            <div class="eyebrow"><span class="idx">04 / 09</span> <span data-i18n="s4Eye">سیستم جامع فرآیندها و منابع انسانی</span></div>
+            <h2 class="display-title" data-i18n="s4Title">پورتال <strong>فرآیند سازمانی، HRIS</strong> و ارتباطات یکپارچه</h2>
+            <div class="impact-lines">
+              <p class="line-strong" data-i18n="s4Imp1">یکپارچه‌سازی کامل جلسات، مصوبات، روتین‌های SOP، برد کانبان، پیام‌رسان داخلی و اطلاع‌رسانی ۴ کاناله.</p>
+              <p data-i18n="s4Imp2">هر مصوبه تا بسته شدن کامل با ورود دو مرحله‌ای هم‌زمان (واتساپ، تلگرام، پیامک و ایمیل) پیگیری می‌شود.</p>
+            </div>
+          </div>
+          <div class="metric-pills">
+            <span class="metric-pill" data-i18n="s4M1">۷ ماژول واقعی زنده</span>
+            <span class="metric-pill" data-i18n="s4M2">ماتریس ۹-ماژول اعلان</span>
+            <span class="metric-pill" data-i18n="s4M3">ورود 2FA چهار کاناله</span>
+          </div>
+        </div>
+
+        <div class="view-tabs" data-gallery="hris">
+          <button class="view-tab active" data-src="../screens/screen-meetings.webp" data-cap-key="h1" data-i18n="th1">جلسات و مصوبات</button>
+          <button class="view-tab" data-src="../screens/screen-routing-matrix.webp" data-cap-key="h2" data-i18n="th2">ماتریس ۹-ماژول اعلان</button>
+          <button class="view-tab" data-src="../screens/screen-omnichannel.webp" data-cap-key="h3" data-i18n="th3">ارسال انبوه Omni-Channel</button>
+          <button class="view-tab" data-src="../screens/screen-messages.webp" data-cap-key="h4" data-i18n="th4">دیالوگ و پیام‌رسان داخلی</button>
+          <button class="view-tab" data-src="../screens/screen-routines.webp" data-cap-key="h5" data-i18n="th5">روتین‌ها و چرخه SOP</button>
+          <button class="view-tab" data-src="../screens/screen-kanban.webp" data-cap-key="h6" data-i18n="th6">برد کانبان نتایج کار</button>
+          <button class="view-tab" data-src="../screens/screen-2fa.webp" data-cap-key="h7" data-i18n="th7">ورود 2FA چهار کاناله</button>
+        </div>
+
+        <div class="stage-frame">
+          <div class="stage-viewport" data-stage="hris">
+            <img src="../screens/screen-meetings.webp" alt="Enterprise Process & HRIS Platform" loading="lazy" />
+            <div class="stage-caption-bar">
+              <span class="stage-cap-pill" data-cap="hris" data-i18n="h1">مدیریت جلسات، درصد اجرای مصوبات و کنترل تاخیرها به تفکیک دپارتمان</span>
+              <button class="stage-zoom-pill" type="button" data-zoom="hris">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                <span data-i18n="zoomBtn">نمای تمام‌صفحه</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="logic-strip">
+          <span class="logic-label" data-i18n="logicLbl">معماری جریان</span>
+          <div class="logic-nodes">
+            <div class="l-node"><span class="l-dot"></span><span data-i18n="s4L1">احراز ۴ کاناله 2FA</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node accent-node"><span class="l-dot"></span><span data-i18n="s4L2">ثبت جلسه، مصوبه و SOP</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node"><span class="l-dot"></span><span data-i18n="s4L3">توزیع هوشمند WA · TG · Mail · SMS</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node emerald-node"><span class="l-dot"></span><span data-i18n="s4L4">تحویل تاییدشده در کانبان</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SLIDE 05 — HOSPITALITY LOYALTY (30s ANTI-FRAUD) & 4.8★ ANALYTICS
+    ══════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-5" data-idx="4">
+      <div class="slide-inner">
+        <div class="chapter-head">
+          <div class="chapter-head-left">
+            <div class="eyebrow"><span class="idx">05 / 09</span> <span data-i18n="s5Eye">اکوسیستم مهمان‌نوازی و وفاداری امن</span></div>
+            <h2 class="display-title" data-i18n="s5Title">کیف‌پول <strong>ضداسکرین‌شات ۳۰ ثانیه‌ای</strong> و آنالیتیکس ۴.۸★</h2>
+            <div class="impact-lines">
+              <p class="line-strong" data-i18n="s5Imp1">اتصال پنل مدیریت کافه و رستوران به کیف‌پول اختصاصی مشتری، Apple/Samsung Wallet و صندوق POS.</p>
+              <p data-i18n="s5Imp2">تقلب و ارسال اسکرین‌شات کد تخفیف با کد چرخشی ۳۰ ثانیه‌ای و قفل دستگاه کاملاً به صفر رسید.</p>
+            </div>
+          </div>
+          <div class="metric-pills">
+            <span class="metric-pill" data-i18n="s5M1">TOTP ۳۰ ثانیه‌ای</span>
+            <span class="metric-pill" data-i18n="s5M2">Apple &amp; Samsung Wallet</span>
+            <span class="metric-pill" data-i18n="s5M3">رضایت ۴.۸★ مستمر</span>
+          </div>
+        </div>
+
+        <div class="split-stage">
+          <div class="stage-frame">
+            <div class="stage-viewport" data-stage="hospitality">
+              <img src="../screens/screen-social.webp" alt="Hospitality Analytics and 4.8 Star Satisfaction Dashboard" loading="lazy" />
+              <div class="stage-caption-bar">
+                <span class="stage-cap-pill" data-cap="hospitality" data-i18n="hsCap">پایش زنده رضایت ۴.۸★، رشد شبکه‌های اجتماعی و بازخورد مشتریان</span>
+                <button class="stage-zoom-pill" type="button" data-zoom="hospitality">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <span data-i18n="zoomBtn">نمای تمام‌صفحه</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calm Architectural Anti-Fraud Handshake Panel -->
+          <div class="crypto-panel">
+            <div>
+              <div class="crypto-head">
+                <span class="crypto-title" data-i18n="crTitle">معماری کیف‌پول ضدهک (RFC 6238)</span>
+                <span class="crypto-tag">30s TOTP</span>
+              </div>
+            </div>
+
+            <div class="totp-steps">
+              <div class="totp-step">
+                <span class="totp-num">01</span>
+                <div>
+                  <h4 data-i18n="cr1T">قفل هویت به دستگاه و GPS</h4>
+                  <p data-i18n="cr1D">عضویت به کلید رمزنگاری‌شده گوشی گره می‌خورد؛ باز کردن هم‌زمان یا اسکرین‌شات بی‌اثر است.</p>
+                </div>
+              </div>
+              <div class="totp-step">
+                <span class="totp-num">02</span>
+                <div>
+                  <h4 data-i18n="cr2T">تولید QR متغیر هر ۳۰ ثانیه</h4>
+                  <p data-i18n="cr2D">کد وفاداری مشابه سیستم‌های بانکی هر ۳۰ ثانیه منقضی و با امضای جدید جایگزین می‌شود.</p>
+                </div>
+              </div>
+              <div class="totp-step">
+                <span class="totp-num">03</span>
+                <div>
+                  <h4 data-i18n="cr3T">تایید آنی صندوق POS و پنل مرکزی</h4>
+                  <p data-i18n="cr3D">اسکن در صندوق امتیاز را در لحظه اعمال کرده و گزارش سود، کمپین و نظرسنجی را به‌روز می‌کند.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="totp-live-ring">
+              <span style="color:var(--text-muted)" data-i18n="crLive">نمونه چرخش توکن زنده</span>
+              <span class="totp-code" id="totpCode">482 · 917</span>
+              <span class="totp-timer" id="totpTimer">28s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="logic-strip">
+          <span class="logic-label" data-i18n="logicLbl">معماری جریان</span>
+          <div class="logic-nodes">
+            <div class="l-node"><span class="l-dot"></span><span data-i18n="s5L1">کیف‌پول موبایل + GPS</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node accent-node"><span class="l-dot"></span><span data-i18n="s5L2">کد چرخشی ۳۰ ثانیه‌ای</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node"><span class="l-dot"></span><span data-i18n="s5L3">تایید صندوق POS</span></div>
+            <div class="l-connector"></div>
+            <div class="l-node emerald-node"><span class="l-dot"></span><span data-i18n="s5L4">پنل مدیریت و امتیاز ۴.۸★</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SLIDE 06 — AI VISION OCR (~2,000+ DOCS) & AUTOMATION BOTS
+    ══════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-6" data-idx="5">
+      <div class="slide-inner">
+        <div class="chapter-head">
+          <div class="chapter-head-left">
+            <div class="eyebrow"><span class="idx">06 / 09</span> <span data-i18n="s6Eye">هوش مصنوعی و اتوماسیون بدون خطا</span></div>
+            <h2 class="display-title" data-i18n="s6Title">پردازش هوشمند <strong>۲٬۰۰۰+ مدرک</strong> و پایش لحظه‌ای اعتبار برند</h2>
+            <div class="impact-lines">
+              <p class="line-strong" data-i18n="s6Imp1">حذف کامل تایپ دستی پاسپورت و کارت هویت با چرخش خودکار تصویر، راستی‌آزمایی ریاضی MRZ و ثبت در شیت و درایو.</p>
+              <p data-i18n="s6Imp2">تحلیل هوش مصنوعی نظرات Google و اینستاگرام با ارسال هشدار فوری به مدیریت و فیلتر خودکار اسپم.</p>
+            </div>
+          </div>
+          <div class="metric-pills">
+            <span class="metric-pill" data-i18n="s6M1">۲٬۰۰۰+ پاسپورت و مدرک</span>
+            <span class="metric-pill" data-i18n="s6M2">چرخش خودکار 360°</span>
+            <span class="metric-pill" data-i18n="s6M3">پایش Google &amp; IG</span>
+          </div>
+        </div>
+
+        <div class="blueprint-grid">
+          <!-- Blueprint A: Self-Healing Document OCR -->
+          <div class="blueprint-card">
+            <div class="bp-head">
+              <h3 class="bp-title" data-i18n="bp1Title">موتور خوداصلاح‌گر OCR پاسپورت و مدارک</h3>
+              <span class="bp-badge">n8n · Vision AI</span>
+            </div>
+            <div class="bp-svg-wrap" dir="ltr">
+              <svg viewBox="0 0 540 164" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gGold1" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.35"/>
+                    <stop offset="50%" stop-color="#F2D98B" stop-opacity="0.95"/>
+                    <stop offset="100%" stop-color="#10B981" stop-opacity="0.75"/>
+                  </linearGradient>
+                </defs>
+                <!-- Main flow connectors -->
+                <path d="M116 58 H148 M268 58 H300 M416 58 H442" stroke="url(#gGold1)" stroke-width="1.6"/>
+                <!-- Self-healing retry loop -->
+                <path d="M358 84 V128 H208 V86" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="4 4"/>
+                <polygon points="208,84 203,92 213,92" fill="#D4AF37"/>
+                <text x="283" y="146" text-anchor="middle" fill="#D4AF37" font-size="10.5" font-family="Gilroy, sans-serif">Auto-Rotate 90° / 180° / 270° if MRZ Checksum Fails</text>
+
+                <!-- Node 1 -->
+                <rect x="8" y="30" width="108" height="56" rx="12" fill="#0D1320" stroke="rgba(255,255,255,0.14)"/>
+                <text x="62" y="54" text-anchor="middle" fill="#F4F5F7" font-size="11.5" font-weight="600" font-family="Gilroy, sans-serif">TG / Web</text>
+                <text x="62" y="71" text-anchor="middle" fill="#9AA4B5" font-size="9.5" font-family="Gilroy, sans-serif">Raw Photo Intake</text>
+
+                <!-- Node 2 -->
+                <rect x="148" y="30" width="120" height="56" rx="12" fill="#131926" stroke="#D4AF37" stroke-opacity="0.6"/>
+                <text x="208" y="54" text-anchor="middle" fill="#F2D98B" font-size="11.5" font-weight="600" font-family="Gilroy, sans-serif">Vision OCR</text>
+                <text x="208" y="71" text-anchor="middle" fill="#9AA4B5" font-size="9.5" font-family="Gilroy, sans-serif">Deskew + Extract</text>
+
+                <!-- Node 3 -->
+                <rect x="300" y="30" width="116" height="56" rx="12" fill="#0D1320" stroke="rgba(255,255,255,0.14)"/>
+                <text x="358" y="54" text-anchor="middle" fill="#F4F5F7" font-size="11.5" font-weight="600" font-family="Gilroy, sans-serif">MRZ &amp; Dedup</text>
+                <text x="358" y="71" text-anchor="middle" fill="#9AA4B5" font-size="9.5" font-family="Gilroy, sans-serif">Math Validation</text>
+
+                <!-- Node 4 -->
+                <rect x="442" y="30" width="90" height="56" rx="12" fill="#091D19" stroke="#10B981" stroke-opacity="0.65"/>
+                <text x="487" y="54" text-anchor="middle" fill="#6EE7B7" font-size="11.5" font-weight="600" font-family="Gilroy, sans-serif">Sheets</text>
+                <text x="487" y="71" text-anchor="middle" fill="#9AA4B5" font-size="9.5" font-family="Gilroy, sans-serif">&amp; Drive Filing</text>
+              </svg>
+            </div>
+            <p class="bp-desc" data-i18n="bp1Desc">ارسال عکس حتی به‌صورت کج یا وارونه از تلگرام یا وب؛ سیستم به‌طور خودکار زاویه را اصلاح، کد MRZ را چک، موارد تکراری را حذف و پرونده را در Google Sheets و Drive بایگانی می‌کند.</p>
+          </div>
+
+          <!-- Blueprint B: Reputation & Social Intelligence -->
+          <div class="blueprint-card">
+            <div class="bp-head">
+              <h3 class="bp-title" data-i18n="bp2Title">هوش مصنوعی پایش نظرات، اینستاگرام و RAG</h3>
+              <span class="bp-badge">LLM · Pinecone · Meta</span>
+            </div>
+            <div class="bp-svg-wrap" dir="ltr">
+              <svg viewBox="0 0 540 164" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left fan-in paths -->
+                <path d="M138 36 C170 36 172 82 204 82 M138 82 H204 M138 128 C170 128 172 82 204 82" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.5"/>
+                <!-- Right fan-out paths -->
+                <path d="M336 82 C368 82 370 46 402 46 M336 82 C368 82 370 118 402 118" stroke="#10B981" stroke-opacity="0.65" stroke-width="1.5"/>
+
+                <!-- Sources -->
+                <rect x="8" y="18" width="130" height="36" rx="10" fill="#0D1320" stroke="rgba(255,255,255,0.12)"/>
+                <text x="73" y="40" text-anchor="middle" fill="#F4F5F7" font-size="10.5" font-family="Gilroy, sans-serif">Google Reviews</text>
+
+                <rect x="8" y="64" width="130" height="36" rx="10" fill="#0D1320" stroke="rgba(255,255,255,0.12)"/>
+                <text x="73" y="86" text-anchor="middle" fill="#F4F5F7" font-size="10.5" font-family="Gilroy, sans-serif">In-App Feedback</text>
+
+                <rect x="8" y="110" width="130" height="36" rx="10" fill="#0D1320" stroke="rgba(255,255,255,0.12)"/>
+                <text x="73" y="132" text-anchor="middle" fill="#F4F5F7" font-size="10.5" font-family="Gilroy, sans-serif">IG Viral &amp; Comments</text>
+
+                <!-- AI Core -->
+                <rect x="204" y="46" width="132" height="72" rx="14" fill="#141B29" stroke="#D4AF37" stroke-opacity="0.7"/>
+                <text x="270" y="76" text-anchor="middle" fill="#F2D98B" font-size="12" font-weight="700" font-family="Gilroy, sans-serif">AI Triage + RAG</text>
+                <text x="270" y="96" text-anchor="middle" fill="#9AA4B5" font-size="9.5" font-family="Gilroy, sans-serif">Sentiment · Spam Shield</text>
+
+                <!-- Outputs -->
+                <rect x="402" y="22" width="130" height="48" rx="11" fill="#091D19" stroke="#10B981" stroke-opacity="0.65"/>
+                <text x="467" y="43" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="600" font-family="Gilroy, sans-serif">Executive TG Alert</text>
+                <text x="467" y="58" text-anchor="middle" fill="#9AA4B5" font-size="9.2" font-family="Gilroy, sans-serif">Instant Action Brief</text>
+
+                <rect x="402" y="94" width="130" height="48" rx="11" fill="#0D1320" stroke="rgba(255,255,255,0.14)"/>
+                <text x="467" y="115" text-anchor="middle" fill="#F4F5F7" font-size="11" font-weight="600" font-family="Gilroy, sans-serif">Auto-Moderation</text>
+                <text x="467" y="130" text-anchor="middle" fill="#9AA4B5" font-size="9.2" font-family="Gilroy, sans-serif">Competitor Radar</text>
+              </svg>
+            </div>
+            <p class="bp-desc" data-i18n="bp2Desc">پایش مداوم نظرات گوگل و بازخورد مشتریان، تحلیل احساسات، رصد محتوای وایرال رقبا در اینستاگرام، پاکسازی خودکار کامنت‌های اسپم و پاسخ‌گویی هوشمند با پایگاه دانش Pinecone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SLIDE 07 — ZERO-TRUST WA-OTP GATEWAY, FIELD QR & 25+ CLOUD
+    ══════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-7" data-idx="6">
+      <div class="slide-inner">
+        <div class="chapter-head">
+          <div class="chapter-head-left">
+            <div class="eyebrow"><span class="idx">07 / 09</span> <span data-i18n="s7Eye">زیرساخت امن، کلود و امنیت Zero-Trust</span></div>
+            <h2 class="display-title" data-i18n="s7Title">گیت‌وی <strong>Zero-Trust واتساپ</strong>، QR میدانی و کلود ۲۵+ سرویس</h2>
+            <div class="impact-lines">
+              <p class="line-strong" data-i18n="s7Imp1">زیرساخت اختصاصی با بیش از ۲۵ کانتینر ایزوله داکر، گواهی SSL خودکار، محافظت HTTP 429 و لاگ‌های ماسک‌شده KVKK.</p>
+              <p data-i18n="s7Imp2">ساختار دفاع لایه‌به‌لایه همراه با بکاپ رمزنگاری‌شده شبانه ساعت ۰۰:۰۰ روی Cloudflare R2 و ردیابی دقیق QRهای تبلیغاتی.</p>
+            </div>
+          </div>
+          <div class="metric-pills">
+            <span class="metric-pill" data-i18n="s7M1">۲۵+ سرویس ایزوله</span>
+            <span class="metric-pill" data-i18n="s7M2">بکاپ شبانه R2</span>
+            <span class="metric-pill" data-i18n="s7M3">انطباق KVKK &amp; 429</span>
+          </div>
+        </div>
+
+        <div class="defense-stage">
+          <div class="bp-svg-wrap" dir="ltr" style="padding:14px 18px">
+            <svg viewBox="0 0 1120 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="gCloud" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.3"/>
+                  <stop offset="50%" stop-color="#F2D98B" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#10B981" stop-opacity="0.9"/>
+                </linearGradient>
+              </defs>
+              <path d="M236 58 H292 M528 58 H584 M820 58 H876" stroke="url(#gCloud)" stroke-width="2"/>
+              <polygon points="292,58 283,53 283,63" fill="#E8CF7A"/>
+              <polygon points="584,58 575,53 575,63" fill="#E8CF7A"/>
+              <polygon points="876,58 867,53 867,63" fill="#10B981"/>
+
+              <rect x="8" y="18" width="228" height="80" rx="16" fill="#0D1320" stroke="rgba(255,255,255,0.14)"/>
+              <text x="122" y="49" text-anchor="middle" fill="#F4F5F7" font-size="14" font-weight="600" font-family="Gilroy, sans-serif">Edge &amp; Field QR</text>
+              <text x="122" y="71" text-anchor="middle" fill="#9AA4B5" font-size="11.5" font-family="Gilroy, sans-serif">Traefik SSL · Dynamic Attribution</text>
+
+              <rect x="296" y="18" width="232" height="80" rx="16" fill="#151C2B" stroke="#D4AF37" stroke-opacity="0.72"/>
+              <text x="412" y="49" text-anchor="middle" fill="#F2D98B" font-size="14" font-weight="700" font-family="Gilroy, sans-serif">Zero-Trust WA-OTP Gateway</text>
+              <text x="412" y="71" text-anchor="middle" fill="#9AA4B5" font-size="11.5" font-family="Gilroy, sans-serif">Multi-Tenant · HTTP 429 · KVKK Masking</text>
+
+              <rect x="588" y="18" width="232" height="80" rx="16" fill="#0D1320" stroke="rgba(255,255,255,0.14)"/>
+              <text x="704" y="49" text-anchor="middle" fill="#F4F5F7" font-size="14" font-weight="600" font-family="Gilroy, sans-serif">25+ Isolated Docker Cloud</text>
+              <text x="704" y="71" text-anchor="middle" fill="#9AA4B5" font-size="11.5" font-family="Gilroy, sans-serif">Coolify · PostgreSQL · MikroTik / WatchGuard</text>
+
+              <rect x="880" y="18" width="232" height="80" rx="16" fill="#081E1A" stroke="#10B981" stroke-opacity="0.72"/>
+              <text x="996" y="49" text-anchor="middle" fill="#6EE7B7" font-size="14" font-weight="700" font-family="Gilroy, sans-serif">00:00 Encrypted R2 Vault</text>
+              <text x="996" y="71" text-anchor="middle" fill="#9AA4B5" font-size="11.5" font-family="Gilroy, sans-serif">Offsite Snapshots · Instant Disaster Recovery</text>
+            </svg>
+          </div>
+
+          <div class="defense-layers">
+            <div class="defense-layer">
+              <span class="dl-num">LAYER 01</span>
+              <h4 data-i18n="d1T">گیت‌وی OTP چندمستأجره</h4>
+              <p data-i18n="d1D">ارسال امن کدهای تایید واتساپ برای چندین سامانه مجزا با سپر ضدحمله 429 و مخفی‌سازی کامل شماره کاربران در لاگ‌ها.</p>
+            </div>
+            <div class="defense-layer">
+              <span class="dl-num">LAYER 02</span>
+              <h4 data-i18n="d2T">ردیابی پویای QRهای میدانی</h4>
+              <p data-i18n="d2D">اتصال بیلبورد، بروشور و استندهای نمایشگاهی به لینک‌های پویا برای اندازه‌گیری واقعی نرخ اسکن و فروش هر کمپین.</p>
+            </div>
+            <div class="defense-layer">
+              <span class="dl-num">LAYER 03</span>
+              <h4 data-i18n="d3T">شبکه و کلود ایزوله</h4>
+              <p data-i18n="d3D">مدیریت بیش از ۲۵ سرویس Docker روی Coolify و PostgreSQL در کنار معماری فایروال و شبکه MikroTik / Cisco / WatchGuard.</p>
+            </div>
+            <div class="defense-layer">
+              <span class="dl-num">LAYER 04</span>
+              <h4 data-i18n="d4T">بکاپ رمزنگاری‌شده نیمه‌شب</h4>
+              <p data-i18n="d4D">نسخه‌برداری خودکار و رمزنگاری‌شده از تمام دیتابیس‌ها راس ساعت ۰۰:۰۰ به فضای خارج از سرور در Cloudflare R2.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SLIDE 08 — EXECUTIVE CAPABILITIES & ECOSYSTEM
+    ══════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-8" data-idx="7">
+      <div class="slide-inner">
+        <div class="eyebrow"><span class="idx">08 / 09</span> <span data-i18n="s8Eye">ارزش محوری و تخصص‌ها</span></div>
+        <h2 class="display-title" data-i18n="s8Title">از <strong>ایده مدیریتی</strong> تا سیستم زنده، امن و مقیاس‌پذیر</h2>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <span class="pillar-idx">01 / ARCHITECTURE</span>
+            <h3 data-i18n="p1T">معماری و محصول Full-Stack</h3>
+            <p data-i18n="p1D">تبدیل نیازهای پیچیده اجرایی به پلتفرم‌های سریع، زیبا و کاربرپسند که تیم‌های غیرفنی بدون آموزش طولانی عاشق کار با آن می‌شوند.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-idx">02 / AUTOMATION &amp; AI</span>
+            <h3 data-i18n="p2T">هوش مصنوعی و اتوماسیون واقعی</h3>
+            <p data-i18n="p2D">ساخت جریان‌های خودکار پردازش اسناد، پایش نظرات، ارتباط چندکاناله و دستیارهای RAG که هر هفته ده‌ها ساعت کار تکراری را حذف می‌کنند.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-idx">03 / SECURITY &amp; CLOUD</span>
+            <h3 data-i18n="p3T">امنیت، شبکه و کلود اختصاصی</h3>
+            <p data-i18n="p3D">راه‌اندازی و نگهداشت صفر تا صد زیرساخت، احراز هویت چندکاناله، معماری ضدتقلب و بکاپ خارج از سرور با دسترسی‌پذیری ۲۴/۷.</p>
+          </div>
+        </div>
+
+        <div class="eco-strip" aria-label="Core Ecosystem">
+          <span class="eco-chip">Next.js · React · TypeScript</span>
+          <span class="eco-chip">Node.js · Python</span>
+          <span class="eco-chip">PostgreSQL · Redis</span>
+          <span class="eco-chip">Docker · Coolify · Traefik</span>
+          <span class="eco-chip">OpenAI · Vision OCR · Pinecone RAG</span>
+          <span class="eco-chip">n8n Orchestration</span>
+          <span class="eco-chip">WhatsApp · Telegram · Meta APIs</span>
+          <span class="eco-chip">Google Workspace &amp; Business</span>
+          <span class="eco-chip">Apple &amp; Samsung Wallet · TOTP</span>
+          <span class="eco-chip">Cloudflare R2 &amp; WAF</span>
+          <span class="eco-chip">MikroTik · Cisco · WatchGuard</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SLIDE 09 — DIRECT EXECUTIVE CONTACT
+    ══════════════════════════════════════════════════ -->
+    <section class="slide contact-slide" id="slide-9" data-idx="8">
+      <div class="cover-glow" aria-hidden="true"></div>
+      <div class="slide-inner">
+        <div class="eyebrow"><span class="idx">09 / 09</span> <span data-i18n="s9Eye">آماده پروژه بعدی</span></div>
+        <h2 class="display-title" data-i18n="s9Title">بیایید سیستم بعدی شما را <span class="accent">متفاوت بسازیم</span></h2>
+        <p class="cover-sub" style="margin-bottom:20px" data-i18n="s9Sub">
+          برای مشاوره معماری، ساخت پلتفرم اختصاصی، اتوماسیون هوش مصنوعی یا همکاری اجرایی به‌صورت مستقیم در ارتباط باشید.
+        </p>
+
+        <div class="contact-grid">
+          <a href="tel:+905522799007" class="contact-card">
+            <span class="contact-ico">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <span class="contact-lbl" data-i18n="cCall">تماس مستقیم</span>
+            <span class="contact-val">+90 552 279 90 07</span>
+          </a>
+
+          <a id="linkWhatsApp" href="https://wa.me/905522799007" target="_blank" rel="noopener" class="contact-card">
+            <span class="contact-ico">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </span>
+            <span class="contact-lbl">WhatsApp</span>
+            <span class="contact-val">+90 552 279 90 07</span>
+          </a>
+
+          <a id="linkTelegram" href="https://t.me/TrAli2024" target="_blank" rel="noopener" class="contact-card">
+            <span class="contact-ico">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </span>
+            <span class="contact-lbl">Telegram</span>
+            <span class="contact-val">@TrAli2024</span>
+          </a>
+
+          <a id="linkEmail" href="mailto:alirezahajiali@gmail.com" class="contact-card">
+            <span class="contact-ico">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <span class="contact-lbl" data-i18n="cMail">ایمیل</span>
+            <span class="contact-val">alirezahajiali@gmail.com</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/alirezahajiali/" target="_blank" rel="noopener" class="contact-card">
+            <span class="contact-ico">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </span>
+            <span class="contact-lbl">LinkedIn</span>
+            <span class="contact-val">/in/alirezahajiali</span>
+          </a>
+        </div>
+
+        <div class="cover-actions" style="margin-bottom:0">
+          <button type="button" class="btn-ghost" id="btnCopyLink" data-i18n="copyLink">کپی لینک رزومه</button>
+          <button type="button" class="btn-ghost" id="btnPrintBottom" data-i18n="savePdf">ذخیره نسخه PDF</button>
+        </div>
+
+        <div class="closing-meta">
+          <span>Alireza Hajiali · Executive Portfolio</span>
+          <span>•</span>
+          <span data-i18n="privacyNote">تمامی اسکرین‌شات‌ها از سیستم‌های واقعی تولید بوده و اطلاعات محرمانه مشتریان ناشناس‌سازی شده است.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Crisp Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full screen preview">
+    <div class="lb-top">
+      <div class="lb-caption" id="lbCaption"></div>
+      <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    </div>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">&#8592;</button>
+    <div class="lb-img-wrap">
+      <img id="lbImg" src="" alt="Full screen preview" />
+    </div>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">&#8594;</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const I18N = {
+        fa: {
+          dir: 'rtl',
+          brandName: 'علیرضا حاجی‌علی',
+          navContact: 'ارتباط مستقیم',
+          zoomBtn: 'نمای تمام‌صفحه',
+          logicLbl: 'معماری جریان',
+          rails: ['معرفی', 'ساختمان 3D و CAD', 'دیوار فرمان زنده', 'پورتال فرآیند و HRIS', 'وفاداری ضدهک', 'OCR و هوش مصنوعی', 'کلود و Zero-Trust', 'تخصص‌ها', 'ارتباط مستقیم'],
+          coverBadge: 'معمار سیستم‌های عملیاتی · مهندس محصول Full-Stack · مشاور هوش مصنوعی',
+          coverTitle: 'من نرم‌افزارهای <strong>واقعی و زنده</strong> می‌سازم که کسب‌وکارها را <span class="accent">متحول می‌کنند</span>',
+          coverSub: 'بیش از ۱۰ سال تجربه در طراحی، ساخت و استقرار پلتفرم‌های سفارشی — از دوقلوی دیجیتال سه‌بعدی ساختمان و اتاق فرمان مدیریتی تا HRIS سازمانی، وفاداری ضدهک و اتوماسیون هوشمند — هر سیستم با اسکرین واقعی و معماری شفاف.',
+          st1: 'سال تجربه عملی IT و مهندسی',
+          st2: 'صنعت و حوزه عملیاتی متفاوت',
+          st3: 'سرویس و سامانه زنده روی کلود',
+          st4: 'زبان کاری (FA · TR · EN · RU)',
+          coverStart: 'مشاهده سیستم‌های واقعی',
+          coverTalk: 'شروع گفتگو و همکاری',
+          j2: 'ساختمان سه‌بعدی و CAD',
+          j3: 'دیوار فرمان و رادار فروش',
+          j4: 'پورتال فرآیند و HRIS',
+          j5: 'وفاداری ضدهک و کافه',
+          j6: 'OCR هوشمند و بات‌ها',
+          j7: 'گیت‌وی امن و کلود ۲۵+',
+          s2Eye: 'هوش ساختمانی و دوقلوی دیجیتال',
+          s2Title: 'نظارت <strong>سه‌بعدی و مقطعی</strong> پروژه ساختمانی',
+          s2Imp1: 'تبدیل گزارش‌های پراکنده کارگاهی به مدل زنده سه‌بعدی، نقشه CAD تعاملی و برش طبقه‌به‌طبقه هر بلوک.',
+          s2Imp2: 'مدیرعامل در ۱۰ ثانیه پیشرفت واقعی ۱۰ بلوک، ۸ رسته فنی و ۲۰ مورد نقص اجرایی را دقیقاً روی نقشه می‌بیند.',
+          s2M1: '۱۰ بلوک تعاملی', s2M2: '۸ رسته اجرایی', s2M3: 'ثبت روزانه نواقص',
+          t3d: 'مدل سه‌بعدی سایت (3D)', tcad: 'نقشه سایت تعاملی (2D CAD)', tsec: 'برش طبقات و کنترل نواقص',
+          c3d: 'مدل سه‌بعدی زنده با درصد پیشرفت هر بلوک (اطلاعات اختصاصی محرمانه است)',
+          ccad: 'نقشه مهندسی 2D CAD تعاملی با فیلتر آنی رسته‌های ساختمانی',
+          csec: 'برش طبقه‌به‌طبقه هر بلوک + ماتریس ۸ رسته اصلی و لیست ۲۰ نقص اجرایی',
+          s2L1: 'ثبت پیشرفت از کارگاه', s2L2: 'موتور همگام‌سازی 3D / CAD', s2L3: 'ماتریس ۸ رسته و ۲۰ چک‌لیست نقص', s2L4: 'گزارش لحظه‌ای مدیرعامل',
+          s3Eye: 'اتاق فرمان زنده و تله‌متری',
+          s3Title: 'دیوار فرمان <strong>۱۶:۹ زنده</strong> و رادار فروش',
+          s3Imp1: 'تجمیع فروش، لیدهای بین‌المللی، امنیت WAF، سلامت ۲۰ وب‌سایت و عملکرد تیم روی یک نمایشگر بزرگ.',
+          s3Imp2: 'به محض ثبت لید جدید یا هشدار زیرساخت، رادار اوراسیا و اروپا در لحظه بدون رفرش صفحه واکنش نشان می‌دهد.',
+          s3M1: 'مانیتور ۲۰ سایت هم‌زمان', s3M2: 'رادار اوراسیا و اروپا', s3M3: 'تله‌متری ۸ شهر جهان',
+          tcw1: 'دیوار فرمان ۱۶:۹ مدیریتی', tcw2: 'رادار زنده لیدهای بین‌المللی', tcw3: 'ساعت جهانی و تله‌متری ۸ شهر',
+          cw1: 'دیوار فرمان ۱۶:۹ — تجمیع ترافیک امنیتی، CRM، سرورها و وضعیت تیم در یک قاب',
+          cw2: 'رادار زنده لیدهای بین‌المللی روی نقشه اوراسیا و اروپا',
+          cw3: 'ساعت جهانی، مسیر خورشید و وضعیت آب‌وهوای ۸ کلان‌شهر کلیدی',
+          s3L1: 'CRM + WAF + ۲۰ سایت + سرور', s3L2: 'موتور استریم زنده (Zero-Refresh)', s3L3: 'نقشه جغرافیایی و اولویت‌بندی', s3L4: 'نمایشگر ۲۴/۷ دفتر مدیریت',
+          s4Eye: 'سیستم جامع فرآیندها و منابع انسانی',
+          s4Title: 'پورتال <strong>فرآیند سازمانی، HRIS</strong> و ارتباطات یکپارچه',
+          s4Imp1: 'یکپارچه‌سازی کامل جلسات، مصوبات، روتین‌های SOP، برد کانبان، پیام‌رسان داخلی و اطلاع‌رسانی ۴ کاناله.',
+          s4Imp2: 'هر مصوبه تا بسته شدن کامل با ورود دو مرحله‌ای هم‌زمان (واتساپ، تلگرام، پیامک و ایمیل) پیگیری می‌شود.',
+          s4M1: '۷ ماژول واقعی زنده', s4M2: 'ماتریس ۹-ماژول اعلان', s4M3: 'ورود 2FA چهار کاناله',
+          th1: 'جلسات و مصوبات', th2: 'ماتریس ۹-ماژول اعلان', th3: 'ارسال انبوه Omni-Channel', th4: 'دیالوگ و پیام‌رسان داخلی', th5: 'روتین‌ها و چرخه SOP', th6: 'برد کانبان نتایج کار', th7: 'ورود 2FA چهار کاناله',
+          h1: 'مدیریت جلسات، درصد اجرای مصوبات و کنترل تاخیرها به تفکیک دپارتمان',
+          h2: 'ماتریس ۹-ماژوله هدایت اعلان‌ها بین پنل، واتساپ، تلگرام، ایمیل و پیامک',
+          h3: 'استودیو ارسال اطلاعیه چندکاناله شرکتی با پیش‌نمایش زنده و شخصی‌سازی خودکار',
+          h4: 'پیام‌رسان داخلی موضوع‌محور متصل به مصوبات و تاریخچه ارتباطات',
+          h5: 'پنل روتین‌های دوره‌ای SOP با کنترل چرخه، تایید کیفی و یادآور خودکار',
+          h6: 'برد کانبان نتایج اجرایی از تایید مدیریت تا تحویل نهایی و کارهای بحرانی',
+          h7: 'صفحه ورود امن با ارسال هم‌زمان کد 2FA از طریق واتساپ، تلگرام، پیامک و ایمیل',
+          s4L1: 'احراز ۴ کاناله 2FA', s4L2: 'ثبت جلسه، مصوبه و SOP', s4L3: 'توزیع هوشمند WA · TG · Mail · SMS', s4L4: 'تحویل تاییدشده در کانبان',
+          s5Eye: 'اکوسیستم مهمان‌نوازی و وفاداری امن',
+          s5Title: 'کیف‌پول <strong>ضداسکرین‌شات ۳۰ ثانیه‌ای</strong> و آنالیتیکس ۴.۸★',
+          s5Imp1: 'اتصال پنل مدیریت کافه و رستوران به کیف‌پول اختصاصی مشتری، Apple/Samsung Wallet و صندوق POS.',
+          s5Imp2: 'تقلب و ارسال اسکرین‌شات کد تخفیف با کد چرخشی ۳۰ ثانیه‌ای و قفل دستگاه کاملاً به صفر رسید.',
+          s5M1: 'TOTP ۳۰ ثانیه‌ای', s5M2: 'Apple & Samsung Wallet', s5M3: 'رضایت ۴.۸★ مستمر',
+          hsCap: 'پایش زنده رضایت ۴.۸★، رشد شبکه‌های اجتماعی و بازخورد مشتریان',
+          crTitle: 'معماری کیف‌پول ضدهک (RFC 6238)',
+          cr1T: 'قفل هویت به دستگاه و GPS', cr1D: 'عضویت به کلید رمزنگاری‌شده گوشی گره می‌خورد؛ باز کردن هم‌زمان یا اسکرین‌شات بی‌اثر است.',
+          cr2T: 'تولید QR متغیر هر ۳۰ ثانیه', cr2D: 'کد وفاداری مشابه سیستم‌های بانکی هر ۳۰ ثانیه منقضی و با امضای جدید جایگزین می‌شود.',
+          cr3T: 'تایید آنی صندوق POS و پنل مرکزی', cr3D: 'اسکن در صندوق امتیاز را در لحظه اعمال کرده و گزارش سود، کمپین و نظرسنجی را به‌روز می‌کند.',
+          crLive: 'نمونه چرخش توکن زنده',
+          s5L1: 'کیف‌پول موبایل + GPS', s5L2: 'کد چرخشی ۳۰ ثانیه‌ای', s5L3: 'تایید صندوق POS', s5L4: 'پنل مدیریت و امتیاز ۴.۸★',
+          s6Eye: 'هوش مصنوعی و اتوماسیون بدون خطا',
+          s6Title: 'پردازش هوشمند <strong>۲٬۰۰۰+ مدرک</strong> و پایش لحظه‌ای اعتبار برند',
+          s6Imp1: 'حذف کامل تایپ دستی پاسپورت و کارت هویت با چرخش خودکار تصویر، راستی‌آزمایی ریاضی MRZ و ثبت در شیت و درایو.',
+          s6Imp2: 'تحلیل هوش مصنوعی نظرات Google و اینستاگرام با ارسال هشدار فوری به مدیریت و فیلتر خودکار اسپم.',
+          s6M1: '۲٬۰۰۰+ پاسپورت و مدرک', s6M2: 'چرخش خودکار 360°', s6M3: 'پایش Google & IG',
+          bp1Title: 'موتور خوداصلاح‌گر OCR پاسپورت و مدارک',
+          bp1Desc: 'ارسال عکس حتی به‌صورت کج یا وارونه از تلگرام یا وب؛ سیستم به‌طور خودکار زاویه را اصلاح، کد MRZ را چک، موارد تکراری را حذف و پرونده را در Google Sheets و Drive بایگانی می‌کند.',
+          bp2Title: 'هوش مصنوعی پایش نظرات، اینستاگرام و RAG',
+          bp2Desc: 'پایش مداوم نظرات گوگل و بازخورد مشتریان، تحلیل احساسات، رصد محتوای وایرال رقبا در اینستاگرام، پاکسازی خودکار کامنت‌های اسپم و پاسخ‌گویی هوشمند با پایگاه دانش Pinecone.',
+          s7Eye: 'زیرساخت امن، کلود و امنیت Zero-Trust',
+          s7Title: 'گیت‌وی <strong>Zero-Trust واتساپ</strong>، QR میدانی و کلود ۲۵+ سرویس',
+          s7Imp1: 'زیرساخت اختصاصی با بیش از ۲۵ کانتینر ایزوله داکر، گواهی SSL خودکار، محافظت HTTP 429 و لاگ‌های ماسک‌شده KVKK.',
+          s7Imp2: 'ساختار دفاع لایه‌به‌لایه همراه با بکاپ رمزنگاری‌شده شبانه ساعت ۰۰:۰۰ روی Cloudflare R2 و ردیابی دقیق QRهای تبلیغاتی.',
+          s7M1: '۲۵+ سرویس ایزوله', s7M2: 'بکاپ شبانه R2', s7M3: 'انطباق KVKK & 429',
+          d1T: 'گیت‌وی OTP چندمستأجره', d1D: 'ارسال امن کدهای تایید واتساپ برای چندین سامانه مجزا با سپر ضدحمله 429 و مخفی‌سازی کامل شماره کاربران در لاگ‌ها.',
+          d2T: 'ردیابی پویای QRهای میدانی', d2D: 'اتصال بیلبورد، بروشور و استندهای نمایشگاهی به لینک‌های پویا برای اندازه‌گیری واقعی نرخ اسکن و فروش هر کمپین.',
+          d3T: 'شبکه و کلود ایزوله', d3D: 'مدیریت بیش از ۲۵ سرویس Docker روی Coolify و PostgreSQL در کنار معماری فایروال و شبکه MikroTik / Cisco / WatchGuard.',
+          d4T: 'بکاپ رمزنگاری‌شده نیمه‌شب', d4D: 'نسخه‌برداری خودکار و رمزنگاری‌شده از تمام دیتابیس‌ها راس ساعت ۰۰:۰۰ به فضای خارج از سرور در Cloudflare R2.',
+          s8Eye: 'ارزش محوری و تخصص‌ها',
+          s8Title: 'از <strong>ایده مدیریتی</strong> تا سیستم زنده، امن و مقیاس‌پذیر',
+          p1T: 'معماری و محصول Full-Stack', p1D: 'تبدیل نیازهای پیچیده اجرایی به پلتفرم‌های سریع، زیبا و کاربرپسند که تیم‌های غیرفنی بدون آموزش طولانی عاشق کار با آن می‌شوند.',
+          p2T: 'هوش مصنوعی و اتوماسیون واقعی', p2D: 'ساخت جریان‌های خودکار پردازش اسناد، پایش نظرات، ارتباط چندکاناله و دستیارهای RAG که هر هفته ده‌ها ساعت کار تکراری را حذف می‌کنند.',
+          p3T: 'امنیت، شبکه و کلود اختصاصی', p3D: 'راه‌اندازی و نگهداشت صفر تا صد زیرساخت، احراز هویت چندکاناله، معماری ضدتقلب و بکاپ خارج از سرور با دسترسی‌پذیری ۲۴/۷.',
+          s9Eye: 'آماده پروژه بعدی',
+          s9Title: 'بیایید سیستم بعدی شما را <span class="accent">متفاوت بسازیم</span>',
+          s9Sub: 'برای مشاوره معماری، ساخت پلتفرم اختصاصی، اتوماسیون هوش مصنوعی یا همکاری اجرایی به‌صورت مستقیم در ارتباط باشید.',
+          cCall: 'تماس مستقیم', cMail: 'ایمیل', copyLink: 'کپی لینک رزومه', savePdf: 'ذخیره نسخه PDF',
+          copied: 'لینک رزومه کپی شد',
+          privacyNote: 'تمامی اسکرین‌شات‌ها از سیستم‌های واقعی تولید بوده و اطلاعات محرمانه مشتریان ناشناس‌سازی شده است.',
+          msgWa: 'سلام علیرضا جان، پورتفولیو شما را دیدم و مایلم درباره یک پروژه / همکاری صحبت کنیم.',
+          msgSub: 'درخواست همکاری / پروژه — Alireza Hajiali'
+        },
+        en: {
+          dir: 'ltr',
+          brandName: 'Alireza Hajiali',
+          navContact: 'Direct Contact',
+          zoomBtn: 'Full Screen',
+          logicLbl: 'SYSTEM LOGIC',
+          rails: ['Overview', '3D & CAD Construction', 'Live Command Wall', 'Enterprise HRIS', 'Anti-Fraud Loyalty', 'AI OCR & Bots', 'Zero-Trust Cloud', 'Capabilities', 'Contact'],
+          coverBadge: 'Systems Architect · Full-Stack Product Engineer · AI Automation Lead',
+          coverTitle: 'I architect <strong>live production systems</strong> that run <span class="accent">real businesses</span>',
+          coverSub: '10+ years designing, building, and operating bespoke platforms — from 3D construction digital twins and 16:9 command walls to enterprise HRIS, anti-fraud loyalty wallets, and AI OCR pipelines.',
+          st1: 'Years Hands-On IT & Engineering',
+          st2: 'Distinct Industries Delivered',
+          st3: 'Live Self-Hosted Cloud Services',
+          st4: 'Working Languages (FA · TR · EN · RU)',
+          coverStart: 'Explore Live Systems',
+          coverTalk: 'Start a Conversation',
+          j2: '3D & CAD Construction',
+          j3: 'Command Wall & Radar',
+          j4: 'Enterprise HRIS Suite',
+          j5: 'Anti-Fraud Hospitality',
+          j6: 'AI Vision OCR & Bots',
+          j7: 'Zero-Trust Cloud 25+',
+          s2Eye: 'CONSTRUCTION INTELLIGENCE & DIGITAL TWIN',
+          s2Title: '<strong>3D, CAD &amp; Cross-Section</strong> Site Intelligence',
+          s2Imp1: 'Replaces scattered site spreadsheets with a live 3D block model, interactive 2D CAD master plan, and floor-by-floor cross-sections.',
+          s2Imp2: 'Executives inspect real progress across 10 blocks, 8 trades, and 20 active defect checks in under 10 seconds.',
+          s2M1: '10 Interactive Blocks', s2M2: '8 Construction Trades', s2M3: 'Daily Defect Snapshots',
+          t3d: '3D Site Model', tcad: '2D CAD Master Plan', tsec: 'Cross-Section & Defects',
+          c3d: 'Live 3D digital twin tracking block-by-block completion (client identifiers anonymized)',
+          ccad: 'Interactive 2D CAD master plan with instant trade filtering',
+          csec: 'Floor-by-floor cross-section + 8-trade matrix & 20-item defect checklist',
+          s2L1: 'Field Progress Input', s2L2: '3D / CAD Sync Engine', s2L3: '8-Trade & 20-Defect Matrix', s2L4: 'Executive Daily Snapshot',
+          s3Eye: 'EXECUTIVE TELEMETRY & COMMAND WALL',
+          s3Title: '<strong>16:9 Live Command Wall</strong> &amp; Lead Radar',
+          s3Imp1: 'Unifies sales leads, security WAF traffic, 20-site uptime, team KPIs, and VPS telemetry onto a single zero-refresh wall display.',
+          s3Imp2: 'Incoming international leads and infrastructure alerts light up the Eurasia & Europe tactical radar the instant they occur.',
+          s3M1: '20/20 Live Site Monitor', s3M2: 'Eurasia & Europe Radar', s3M3: '8-City Solar Telemetry',
+          tcw1: '16:9 Executive Wall', tcw2: 'Tactical Lead Radar', tcw3: '8-City World Telemetry',
+          cw1: '16:9 Executive Command Wall — WAF traffic, CRM pipeline, 20 sites, and team telemetry in real time',
+          cw2: 'Live international lead radar across Eurasia & Europe',
+          cw3: '8-city synchronized world clocks, solar trajectory, and weather telemetry',
+          s3L1: 'CRM + WAF + 20 Sites + VPS', s3L2: 'Zero-Refresh Stream Engine', s3L3: 'Geo-Radar & Priority Routing', s3L4: '24/7 Executive Wall',
+          s4Eye: 'ENTERPRISE PROCESS & HRIS PLATFORM',
+          s4Title: '<strong>Enterprise HRIS</strong> &amp; Omni-Channel Operations',
+          s4Imp1: 'Consolidates executive meetings, decision accountability, recurring SOP cycles, Kanban execution, threaded chat, and 4-channel broadcasts.',
+          s4Imp2: 'Protected by simultaneous 4-channel 2FA login (WhatsApp, Telegram, SMS & Email) and a 9-module smart notification matrix.',
+          s4M1: '7 Live Modules Shown', s4M2: '9-Module Routing Matrix', s4M3: '4-Channel 2FA Login',
+          th1: 'Meetings & Decisions', th2: '9-Module Routing', th3: 'Omni-Channel Studio', th4: 'Threaded Messaging', th5: 'Routine SOP Cycles', th6: 'Action Kanban Board', th7: '4-Channel 2FA',
+          h1: 'Executive meetings ledger tracking decision completion rates and overdue alerts per unit',
+          h2: '9-module notification routing matrix across Panel, WhatsApp, Telegram, Email & SMS',
+          h3: 'Company-wide Omni-Channel broadcast studio with live personalized message preview',
+          h4: 'Decision-linked internal dialogue hub bridged with external messaging channels',
+          h5: 'Recurring SOP routine panel with cycle tracking, QC approval, and escalation',
+          h6: 'Action results Kanban board from executive sign-off and critical issues to completion',
+          h7: 'Simultaneous 4-channel 2FA verification (WhatsApp + Telegram + SMS + Email)',
+          s4L1: '4-Channel 2FA Gate', s4L2: 'Meetings, Decisions & SOPs', s4L3: 'Smart WA · TG · Mail · SMS', s4L4: 'Verified Kanban Closure',
+          s5Eye: 'HOSPITALITY LOYALTY & SENTIMENT ANALYTICS',
+          s5Title: '<strong>30s Anti-Fraud Wallet</strong> &amp; 4.8★ Analytics',
+          s5Imp1: 'Connects hospitality admin controls directly to customer mobile wallets (Apple & Samsung Wallet) and live POS checkout.',
+          s5Imp2: 'Eliminated screenshot discount abuse to zero using bank-grade 30-second rotating TOTP QR codes bound to device & GPS.',
+          s5M1: '30s Rotating TOTP', s5M2: 'Apple & Samsung Wallet', s5M3: '4.8★ Guest Satisfaction',
+          hsCap: 'Live 4.8★ hospitality satisfaction analytics and multi-platform social growth dashboard',
+          crTitle: 'Anti-Fraud Wallet Protocol (RFC 6238)',
+          cr1T: 'Device Key & GPS Binding', cr1D: 'Membership is cryptographically bound to the user device — shared screenshots or cloned sessions fail immediately.',
+          cr2T: '30-Second Rotating QR Token', cr2D: 'Like banking hardware tokens, every QR code expires after 30 seconds and rotates with a fresh cryptographic signature.',
+          cr3T: 'Instant POS & Admin Sync', cr3D: 'Checkout scans verify points in real time and update revenue, campaign ROI, and guest satisfaction scores.',
+          crLive: 'Live Rotating Token Demo',
+          s5L1: 'Mobile Wallet + GPS', s5L2: '30s Rotating TOTP QR', s5L3: 'POS Instant Verification', s5L4: 'Admin & 4.8★ Analytics',
+          s6Eye: 'AI VISION OCR & AUTONOMOUS WORKFLOWS',
+          s6Title: '<strong>2,000+ Auto-OCR Docs</strong> &amp; Brand Intelligence',
+          s6Imp1: 'Eliminates manual passport & ID data entry with self-healing 360° auto-rotation, MRZ math validation, dedup, and Drive filing.',
+          s6Imp2: 'Continuous AI triage across Google Reviews, guest feedback, and Instagram competitor/viral monitoring with spam shielding.',
+          s6M1: '2,000+ Passports & IDs', s6M2: 'Self-Healing 360° OCR', s6M3: 'Google & IG AI Bots',
+          bp1Title: 'Self-Healing Passport & ID OCR Engine',
+          bp1Desc: 'Even sideways or upside-down photos sent via Telegram or Web are auto-rotated, verified against MRZ check-digits, deduplicated, and filed into Google Sheets & Drive.',
+          bp2Title: 'AI Reputation, IG Viral Radar & RAG',
+          bp2Desc: 'Real-time sentiment analysis on Google Business & in-app reviews, competitor viral tracking on Instagram, automated comment spam shield, and Pinecone RAG knowledge retrieval.',
+          s7Eye: 'ZERO-TRUST GATEWAY & SELF-HOSTED CLOUD',
+          s7Title: '<strong>Zero-Trust WA-OTP</strong>, Field QR &amp; 25+ Cloud',
+          s7Imp1: 'Dedicated infrastructure running 25+ isolated Docker services with Traefik SSL, HTTP 429 rate-limit shields, and KVKK masked logs.',
+          s7Imp2: 'Defense-in-depth architecture backed by midnight 00:00 encrypted Cloudflare R2 snapshots and dynamic offline-to-online QR attribution.',
+          s7M1: '25+ Isolated Containers', s7M2: '00:00 Encrypted R2', s7M3: 'KVKK & HTTP 429 Shield',
+          d1T: 'Multi-Tenant WA-OTP Gateway', d1D: 'Centralized WhatsApp OTP delivery serving multiple apps with HTTP 429 abuse shields and strict KVKK phone-number log masking.',
+          d2T: 'Dynamic Field QR Attribution', d2D: 'Connects billboards, print brochures, and expo stands to live tracked links to measure real scan-to-lead conversion.',
+          d3T: 'Isolated Docker & Network', d3D: '25+ containerized services orchestrated via Coolify & PostgreSQL, backed by MikroTik, Cisco, and WatchGuard network security.',
+          d4T: '00:00 Encrypted R2 Vault', d4D: 'Automated midnight encrypted database and configuration backups streamed offsite to Cloudflare R2 for rapid recovery.',
+          s8Eye: 'CORE CAPABILITIES & ECOSYSTEM',
+          s8Title: 'From <strong>Executive Vision</strong> to Live, Secure Systems',
+          p1T: 'Full-Stack Product Architecture', p1D: 'Turning complex operational bottlenecks into calm, fast interfaces that non-technical teams adopt effortlessly from day one.',
+          p2T: 'Practical AI & Automation', p2D: 'Document OCR, reputation triage, omni-channel bots, and RAG knowledge pipelines that reclaim dozens of manual team hours every week.',
+          p3T: 'Zero-Trust Cloud & Network', p3D: 'End-to-end ownership of private cloud deployment, multi-channel auth, anti-fraud protocols, and encrypted offsite backups.',
+          s9Eye: 'OPEN FOR SELECT PROJECTS',
+          s9Title: 'Let’s build your next system <span class="accent">differently</span>',
+          s9Sub: 'Reach out directly for system architecture, custom enterprise software, AI workflow automation, or technical advisory.',
+          cCall: 'Direct Call', cMail: 'Email', copyLink: 'Copy Portfolio Link', savePdf: 'Save as PDF',
+          copied: 'Portfolio link copied',
+          privacyNote: 'All screenshots are captured from live production systems with private client data strictly anonymized.',
+          msgWa: 'Hi Alireza, I reviewed your portfolio and would like to discuss a project / collaboration.',
+          msgSub: 'Project / Collaboration Inquiry — Alireza Hajiali'
+        },
+        tr: {
+          dir: 'ltr',
+          brandName: 'Alireza Hajiali',
+          navContact: 'Doğrudan İletişim',
+          zoomBtn: 'Tam Ekran',
+          logicLbl: 'SİSTEM MİMARİSİ',
+          rails: ['Giriş', '3D & CAD Şantiye', 'Canlı Komuta Duvarı', 'Kurumsal HRIS', 'Anti-Fraud Sadakat', 'AI OCR & Botlar', 'Zero-Trust Bulut', 'Yetkinlikler', 'İletişim'],
+          coverBadge: 'Sistem Mimarı · Full-Stack Ürün Mühendisi · Yapay Zeka Otomasyon Lideri',
+          coverTitle: 'İşletmeleri büyüten <strong>gerçek ve canlı sistemler</strong> <span class="accent">inşa ediyorum</span>',
+          coverSub: '10+ yıllık tecrübe ile 3D şantiye dijital ikizinden 16:9 yönetim komuta duvarına, kurumsal HRIS ve 30 sn anti-fraud sadakat cüzdanından AI OCR hatlarına kadar uçtan uca canlı sistemler.',
+          st1: 'Yıl Saha IT ve Mühendislik',
+          st2: 'Farklı Sektörde Canlı Sistem',
+          st3: 'İzole Bulut Servisi',
+          st4: 'İş Dili (FA · TR · EN · RU)',
+          coverStart: 'Canlı Sistemleri İncele',
+          coverTalk: 'İletişime Geç',
+          j2: '3D & CAD Şantiye',
+          j3: 'Komuta Duvarı & Radar',
+          j4: 'Kurumsal HRIS Portalı',
+          j5: 'Anti-Fraud Sadakat',
+          j6: 'AI OCR & Botlar',
+          j7: 'Zero-Trust Bulut 25+',
+          s2Eye: 'ŞANTİYE İSTİHBARATI VE DİJİTAL İKİZ',
+          s2Title: '<strong>3D, CAD ve Kesit</strong> Şantiye Takibi',
+          s2Imp1: 'Dağınık şantiye tablolarını canlı 3D blok modeline, etkileşimli 2D CAD vaziyet planına ve kat kesitlerine dönüştürür.',
+          s2Imp2: 'Üst yönetim 10 saniye içinde 10 blok, 8 ana imalat grubu ve 20 eksik kalemi doğrudan model üzerinden görür.',
+          s2M1: '10 Etkileşimli Blok', s2M2: '8 Ana İmalat Grubu', s2M3: 'Günlük Eksik Takibi',
+          t3d: '3D Site Modeli', tcad: '2D CAD Vaziyet Planı', tsec: 'Bina Kesiti & Eksikler',
+          c3d: 'Blok bazlı ilerlemeyi canlı gösteren 3D şantiye modeli (özel proje bilgileri gizlenmiştir)',
+          ccad: 'Anlık imalat filtresine sahip etkileşimli 2D CAD vaziyet planı',
+          csec: 'Kat bazlı bina kesiti + 8 ana imalat matrisi ve 20 kalem eksik listesi',
+          s2L1: 'Sahadan İlerleme Girişi', s2L2: '3D / CAD Senkron Motoru', s2L3: '8 İmalat & 20 Eksik Matrisi', s2L4: 'Anlık Yönetim Özeti',
+          s3Eye: 'CANLI KOMUTA DUVARI VE TELEMETRİ',
+          s3Title: '<strong>16:9 Canlı Komuta Duvarı</strong> ve Satış Radarı',
+          s3Imp1: 'Uluslararası satış lead’leri, WAF güvenlik trafiği, 20 site sağlığı, ekip KPI’ları ve sunucu telemetrisi tek ekranda birleşir.',
+          s3Imp2: 'Yeni bir lead veya sistem uyarısı geldiği anda sayfa yenilenmeden Avrasya & Avrupa radarında anlık görünür.',
+          s3M1: '20/20 Canlı Site Takibi', s3M2: 'Avrasya & Avrupa Radarı', s3M3: '8 Şehir Telemetrisi',
+          tcw1: '16:9 Komuta Duvarı', tcw2: 'Canlı Lead Radarı', tcw3: '8 Şehir Dünya Saati',
+          cw1: '16:9 Yönetim Komuta Duvarı — WAF trafiği, CRM, 20 web sitesi ve ekip kokpiti tek karede',
+          cw2: 'Avrasya ve Avrupa genelinde canlı uluslararası lead radarı',
+          cw3: '8 stratejik şehir için dünya saatleri, güneş yörüngesi ve hava telemetrisi',
+          s3L1: 'CRM + WAF + 20 Site + Sunucu', s3L2: 'Sıfır-Yenileme Canlı Akış', s3L3: 'Coğrafi Radar & Önceliklendirme', s3L4: '7/24 Yönetim Ekranı',
+          s4Eye: 'KURUMSAL İŞ PROSES VE HRIS PLATFORMU',
+          s4Title: '<strong>Kurumsal HRIS</strong> ve Çok Kanallı Operasyon',
+          s4Imp1: 'Yönetim toplantıları, karar takibi, periyodik SOP rutinleri, Kanban panosu, kurum içi mesajlaşma ve 4 kanallı duyurular tek çatı altında.',
+          s4Imp2: 'Eş zamanlı 4 kanallı 2FA girişi (WhatsApp, Telegram, SMS, E-posta) ve 9 modüllü akıllı yönlendirme matrisi ile korunur.',
+          s4M1: '7 Gerçek Canlı Modül', s4M2: '9 Modüllü Bildirim Matrisi', s4M3: '4 Kanallı 2FA Giriş',
+          th1: 'Toplantılar & Kararlar', th2: '9 Modüllü Yönlendirme', th3: 'Omni-Channel Duyuru', th4: 'Kurum İçi Mesajlaşma', th5: 'Rutin SOP Döngüsü', th6: 'İş Sonuçları Kanban', th7: '4 Kanallı 2FA',
+          h1: 'Birim bazlı karar tamamlanma yüzdeleri ve gecikme kontrolü sunan toplantı yönetimi',
+          h2: 'Panel, WhatsApp, Telegram, E-posta ve SMS arasında 9 modüllü akıllı bildirim matrisi',
+          h3: 'Canlı kişiselleştirilmiş mesaj önizlemeli şirket geneli Omni-Channel duyuru stüdyosu',
+          h4: 'Kararlara ve süreçlere bağlı kurum içi konu bazlı diyalog merkezi',
+          h5: 'Döngü takibi, kalite kontrol onayı ve otomatik hatırlatmalı Rutin SOP paneli',
+          h6: 'Yönetim onayından kritik konulara ve tamamlanan işlere kadar canlı Kanban panosu',
+          h7: 'WhatsApp + Telegram + SMS + E-posta üzerinden eş zamanlı 4 kanallı 2FA doğrulama',
+          s4L1: '4 Kanallı 2FA Güvenliği', s4L2: 'Toplantı, Karar & SOP', s4L3: 'Akıllı WA · TG · Mail · SMS', s4L4: 'Onaylı Kanban Kapanışı',
+          s5Eye: 'MİSAFİRPERVERLİK SADAKAT VE ANALİTİK',
+          s5Title: '<strong>30 sn Anti-Fraud Cüzdan</strong> ve 4.8★ Analitik',
+          s5Imp1: 'Kafe/restoran yönetim panelini müşteri mobil cüzdanı (Apple & Samsung Wallet) ve kasa POS sistemiyle anlık birleştirir.',
+          s5Imp2: 'Cihaza ve GPS’e kilitli, her 30 saniyede değişen TOTP QR kodları ile ekran görüntüsü suistimalini sıfıra indirir.',
+          s5M1: '30 sn Dönen TOTP QR', s5M2: 'Apple & Samsung Wallet', s5M3: '4.8★ Misafir Memnuniyeti',
+          hsCap: '4.8★ canlı misafir memnuniyeti ve çoklu sosyal medya büyüme analitik ekranı',
+          crTitle: 'Anti-Fraud Cüzdan Protokolü (RFC 6238)',
+          cr1T: 'Cihaz Anahtarı ve GPS Kilidi', cr1D: 'Üyelik kullanıcının cihazına kriptografik olarak bağlanır; paylaşılan ekran görüntüleri anında reddedilir.',
+          cr2T: '30 Saniyede Yenilenen QR', cr2D: 'Bankacılık standartlarındaki gibi her QR kod 30 saniyede bir geçersiz olup yeni imzayla üretilir.',
+          cr3T: 'Anlık POS ve Merkez Senkronu', cr3D: 'Kasadaki okutma puanı anında işler; ciro, kampanya verimi ve memnuniyet skorunu canlı günceller.',
+          crLive: 'Canlı Dönen Token Örneği',
+          s5L1: 'Mobil Cüzdan + GPS', s5L2: '30 sn Dönen TOTP QR', s5L3: 'Kasa POS Anlık Doğrulama', s5L4: 'Yönetim & 4.8★ Analitik',
+          s6Eye: 'YAPAY ZEKA OCR VE OTONOM AKIŞLAR',
+          s6Title: '<strong>2.000+ Akıllı Belge OCR</strong> ve Marka Radarı',
+          s6Imp1: 'Pasaport ve kimlik girişinde manuel yazımı sıfırlar: 360° otomatik döndürme, MRZ matematiksel kontrol ve Sheets/Drive arşivleme.',
+          s6Imp2: 'Google yorumları, uygulama içi geri bildirimler ve Instagram rakip/viral takibinde AI duygu analizi ve spam kalkanı.',
+          s6M1: '2.000+ Pasaport & Kimlik', s6M2: 'Kendi Kendini Düzelten OCR', s6M3: 'Google & IG AI Botları',
+          bp1Title: 'Kendi Kendini Düzelten Pasaport & Kimlik OCR',
+          bp1Desc: 'Telegram veya web’den ters ya da eğik gönderilen fotoğraflar bile otomatik düzeltilir, MRZ sağlama toplamı doğrulanır, mükerrer kayıtlar elenir ve Google Sheets & Drive’a işlenir.',
+          bp2Title: 'AI İtibar, IG Viral Radarı ve RAG',
+          bp2Desc: 'Google Business ve müşteri yorumlarının canlı duygu analizi, Instagram’da rakip viral içerik takibi, otomatik spam yorum filtresi ve Pinecone RAG bilgi tabanı.',
+          s7Eye: 'ZERO-TRUST GATEWAY VE ÖZEL BULUT',
+          s7Title: '<strong>Zero-Trust WA-OTP</strong>, Saha QR ve 25+ Bulut',
+          s7Imp1: 'Traefik SSL, HTTP 429 hız limiti kalkanı ve KVKK maskeli loglarla çalışan 25+ izole Docker servisi.',
+          s7Imp2: 'Gece 00:00 şifreli Cloudflare R2 uzak yedekleme ve basılı saha materyalleri için dinamik QR ölçümleme altyapısı.',
+          s7M1: '25+ İzole Konteyner', s7M2: '00:00 Şifreli R2 Yedek', s7M3: 'KVKK & HTTP 429 Kalkanı',
+          d1T: 'Çok Kiracılı WA-OTP Gateway', d1D: 'Birden fazla uygulama için merkezi WhatsApp doğrulama kodu dağıtımı, HTTP 429 saldırı kalkanı ve KVKK uyumlu numara maskeleme.',
+          d2T: 'Dinamik Saha QR Ölçümleme', d2D: 'Billboard, katalog ve fuar stantlarını canlı takip linklerine bağlayarak gerçek tarama ve satış dönüşümünü ölçer.',
+          d3T: 'İzole Docker ve Ağ Güvenliği', d3D: 'Coolify & PostgreSQL üzerinde 25+ servis orkestrasyonu ve MikroTik, Cisco, WatchGuard tabanlı kurumsal ağ mimarisi.',
+          d4T: '00:00 Şifreli R2 Kasası', d4D: 'Tüm veritabanları ve yapılandırmalar her gece 00:00’da otomatik şifrelenip sunucu dışı Cloudflare R2 kasasına yedeklenir.',
+          s8Eye: 'TEMEL YETKİNLİKLER VE EKOSİSTEM',
+          s8Title: '<strong>Yönetim Vizyonundan</strong> Canlı ve Güvenli Sistemlere',
+          p1T: 'Full-Stack Ürün Mimarisi', p1D: 'Karmaşık operasyonel darboğazları teknik olmayan ekiplerin ilk günden severek kullandığı hızlı ve sade ürünlere dönüştürürüm.',
+          p2T: 'Pratik Yapay Zeka & Otomasyon', p2D: 'Belge OCR, itibar analizi, çok kanallı botlar ve RAG akışlarıyla her hafta onlarca saatlik manuel işi ortadan kaldırırım.',
+          p3T: 'Zero-Trust Bulut & Ağ', p3D: 'Özel bulut kurulumu, çok kanallı kimlik doğrulama, anti-fraud protokolleri ve şifreli uzak yedeklemede uçtan uca sorumluluk.',
+          s9Eye: 'SEÇİLİ PROJELERE AÇIK',
+          s9Title: 'Bir sonraki sisteminizi <span class="accent">farklı kuralım</span>',
+          s9Sub: 'Sistem mimarisi, kurumsal özel yazılım, yapay zeka otomasyonu veya teknik danışmanlık için doğrudan ulaşabilirsiniz.',
+          cCall: 'Doğrudan Ara', cMail: 'E-Posta', copyLink: 'Portföy Linkini Kopyala', savePdf: 'PDF Olarak Kaydet',
+          copied: 'Portföy linki kopyalandı',
+          privacyNote: 'Tüm ekran görüntüleri gerçek canlı sistemlerden alınmış olup özel müşteri bilgileri gizlenmiştir.',
+          msgWa: 'Merhaba Alireza, portföyünüzü inceledim ve bir proje / iş birliği hakkında görüşmek istiyorum.',
+          msgSub: 'Proje / İş Birliği Talebi — Alireza Hajiali'
+        }
+      };
+
+      let currentLang = 'fa';
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const railDots = Array.from(document.querySelectorAll('.rail-dot'));
+      const whisperNum = document.getElementById('whisperNum');
+      const whisperTitle = document.getElementById('whisperTitle');
+      const progressBar = document.getElementById('progressBar');
+      let activeSlideIdx = 0;
+
+      // Gallery state for each showcase slide
+      const galleries = {};
+      document.querySelectorAll('.view-tabs').forEach((tabsEl) => {
+        const key = tabsEl.dataset.gallery;
+        const buttons = Array.from(tabsEl.querySelectorAll('.view-tab'));
+        galleries[key] = {
+          index: 0,
+          items: buttons.map((b) => ({ src: b.dataset.src, capKey: b.dataset.capKey, btn: b }))
+        };
+        buttons.forEach((btn, idx) => {
+          btn.addEventListener('click', () => setGalleryIndex(key, idx));
+        });
+      });
+
+      // Single-screen hospitality gallery
+      galleries.hospitality = {
+        index: 0,
+        items: [{ src: '../screens/screen-social.webp', capKey: 'hsCap' }]
+      };
+
+      function setGalleryIndex(key, idx) {
+        const g = galleries[key];
+        if (!g) return;
+        g.index = (idx + g.items.length) % g.items.length;
+        const item = g.items[g.index];
+        const stage = document.querySelector('[data-stage="' + key + '"]');
+        const capEl = document.querySelector('[data-cap="' + key + '"]');
+        if (g.items[0].btn) {
+          g.items.forEach((it, i) => it.btn.classList.toggle('active', i === g.index));
+        }
+        if (stage) {
+          const img = stage.querySelector('img');
+          stage.classList.add('switching');
+          setTimeout(() => {
+            img.src = item.src;
+            if (capEl) capEl.textContent = I18N[currentLang][item.capKey] || '';
+            stage.classList.remove('switching');
+          }, 150);
+        }
+      }
+
+      // Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbCaption = document.getElementById('lbCaption');
+      let lbGalleryKey = null;
+
+      function openLightbox(key) {
+        lbGalleryKey = key;
+        renderLightbox();
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function renderLightbox() {
+        const g = galleries[lbGalleryKey];
+        if (!g) return;
+        const item = g.items[g.index];
+        lbImg.src = item.src;
+        lbCaption.textContent = I18N[currentLang][item.capKey] || '';
+        const showNav = g.items.length > 1;
+        document.getElementById('lbPrev').style.display = showNav ? 'grid' : 'none';
+        document.getElementById('lbNext').style.display = showNav ? 'grid' : 'none';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.stage-viewport').forEach((vp) => {
+        const key = vp.dataset.stage;
+        vp.addEventListener('click', () => openLightbox(key));
+      });
+
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+      document.getElementById('lbPrev').addEventListener('click', () => {
+        if (!lbGalleryKey) return;
+        setGalleryIndex(lbGalleryKey, galleries[lbGalleryKey].index - 1);
+        renderLightbox();
+      });
+      document.getElementById('lbNext').addEventListener('click', () => {
+        if (!lbGalleryKey) return;
+        setGalleryIndex(lbGalleryKey, galleries[lbGalleryKey].index + 1);
+        renderLightbox();
+      });
+
+      // Language Switcher
+      function applyLang(lang) {
+        currentLang = lang;
+        const dict = I18N[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = dict.dir;
+
+        document.querySelectorAll('.lang-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.lang === lang);
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.dataset.i18n;
+          if (dict[k] !== undefined) el.innerHTML = dict[k];
+        });
+
+        // Update active gallery captions
+        Object.keys(galleries).forEach((key) => {
+          const g = galleries[key];
+          const capEl = document.querySelector('[data-cap="' + key + '"]');
+          if (capEl && g.items[g.index]) {
+            capEl.textContent = dict[g.items[g.index].capKey] || '';
+          }
+        });
+
+        // Update rail hover labels & whisper
+        railDots.forEach((dot, i) => {
+          dot.setAttribute('data-label', '0' + (i + 1) + ' · ' + dict.rails[i]);
+        });
+        updateSlideIndicators(activeSlideIdx);
+
+        // Localized Contact Pre-filled Templates
+        const waEnc = encodeURIComponent(dict.msgWa);
+        const subEnc = encodeURIComponent(dict.msgSub);
+        document.getElementById('linkWhatsApp').href = 'https://wa.me/905522799007?text=' + waEnc;
+        document.getElementById('linkTelegram').href = 'https://t.me/TrAli2024?text=' + waEnc;
+        document.getElementById('linkEmail').href = 'mailto:alirezahajiali@gmail.com?subject=' + subEnc + '&body=' + waEnc;
+      }
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+      });
+
+      // Slide Observer & Rail Sync
+      function updateSlideIndicators(idx) {
+        activeSlideIdx = idx;
+        whisperNum.textContent = '0' + (idx + 1) + ' / 0' + slides.length;
+        whisperTitle.textContent = I18N[currentLang].rails[idx] || '';
+        progressBar.style.width = (((idx + 1) / slides.length) * 100) + '%';
+        railDots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
+      }
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            if (entry.intersectionRatio >= 0.45) {
+              updateSlideIndicators(Number(entry.target.dataset.idx));
+            }
+          }
+        });
+      }, { threshold: [0.2, 0.5] });
+
+      slides.forEach((s) => io.observe(s));
+
+      railDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const target = document.getElementById(dot.dataset.target);
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Keynote Keyboard Navigation
+      document.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('open')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowRight' && lbGalleryKey) {
+            setGalleryIndex(lbGalleryKey, galleries[lbGalleryKey].index + 1);
+            renderLightbox();
+          }
+          if (e.key === 'ArrowLeft' && lbGalleryKey) {
+            setGalleryIndex(lbGalleryKey, galleries[lbGalleryKey].index - 1);
+            renderLightbox();
+          }
+          return;
+        }
+        if (e.key === 'PageDown') {
+          e.preventDefault();
+          const next = Math.min(slides.length - 1, activeSlideIdx + 1);
+          slides[next].scrollIntoView({ behavior: 'smooth' });
+        } else if (e.key === 'PageUp') {
+          e.preventDefault();
+          const prev = Math.max(0, activeSlideIdx - 1);
+          slides[prev].scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      // Calm live 30s TOTP visual ticker on Slide 05
+      function updateTotpVisual() {
+        const now = Math.floor(Date.now() / 1000);
+        const rem = 30 - (now % 30);
+        const slot = Math.floor(now / 30);
+        const pseudo = String(((slot * 2654435761) >>> 0) % 900000 + 100000);
+        const codeEl = document.getElementById('totpCode');
+        const timerEl = document.getElementById('totpTimer');
+        if (codeEl) codeEl.textContent = pseudo.slice(0, 3) + ' · ' + pseudo.slice(3);
+        if (timerEl) timerEl.textContent = rem + 's';
+      }
+      updateTotpVisual();
+      setInterval(updateTotpVisual, 1000);
+
+      // Copy Link & Print PDF
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2600);
+      }
+
+      document.getElementById('btnCopyLink').addEventListener('click', () => {
+        const url = window.location.href.split('#')[0];
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(() => showToast(I18N[currentLang].copied));
+        } else {
+          showToast(url);
+        }
+      });
+
+      document.getElementById('btnPrint').addEventListener('click', () => window.print());
+      document.getElementById('btnPrintBottom').addEventListener('click', () => window.print());
+
+      // Initialize default language (FA)
+      applyLang('fa');
+    })();
+  </script>
+</body>
+</html>

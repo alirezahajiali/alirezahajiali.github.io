@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;8&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -48,7 +48,6 @@
     html[dir="rtl"] body { font-family: 'Vazirmatn', system-ui, sans-serif; }
     html[dir="ltr"] body { font-family: 'Inter', system-ui, sans-serif; }
 
-    /* Ambient Spotlight */
     .ambient-glow {
       background:
         radial-gradient(60% 45% at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 70%),
@@ -70,11 +69,10 @@
 
     .card-fluid:hover {
       transform: translateY(-3px);
-      border-color: rgba(212, 175, 55, 0.35);
+      border-color: rgba(212, 175, 55, 0.38);
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.048) 0%, rgba(255, 255, 255, 0.018) 100%);
     }
 
-    /* Smooth Scroll Reveal */
     .reveal {
       opacity: 0;
       transform: translateY(16px);
@@ -85,13 +83,23 @@
       transform: translateY(0);
     }
 
-    /* Animated SVG Flowchart Pulses */
     @keyframes flowPulse {
       to { stroke-dashoffset: -28; }
+    }
+    @keyframes flowReverse {
+      to { stroke-dashoffset: 28; }
     }
     .flow-line {
       stroke-dasharray: 5 5;
       animation: flowPulse 1.8s linear infinite;
+    }
+    .flow-line-slow {
+      stroke-dasharray: 4 6;
+      animation: flowPulse 2.8s linear infinite;
+    }
+    .flow-loop {
+      stroke-dasharray: 4 4;
+      animation: flowReverse 2.2s linear infinite;
     }
 
     @media print {
@@ -124,7 +132,7 @@
 
       <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-gray-400">
         <a href="#resume" data-i18n="navResume" class="hover:text-white transition-colors">رزومه و سوابق</a>
-        <a href="#flowcharts" data-i18n="navFlows" class="hover:text-white transition-colors">فلوچارت پروژه‌ها</a>
+        <a href="#flowcharts" data-i18n="navFlows" class="hover:text-white transition-colors">معماری و فلوچارت‌ها</a>
         <a href="#metrics" data-i18n="navMetrics" class="hover:text-white transition-colors">نمودار دستاوردها</a>
         <a href="#stack" data-i18n="navStack" class="hover:text-white transition-colors">پلتفرم‌ها</a>
       </nav>
@@ -153,7 +161,7 @@
 
     <div id="mobileMenu" class="hidden md:hidden border-t border-white/[0.06] bg-obsidian/95 px-5 py-4 space-y-3 text-sm">
       <a href="#resume" onclick="toggleMobileMenu()" data-i18n="navResume" class="block text-gray-300">رزومه و سوابق</a>
-      <a href="#flowcharts" onclick="toggleMobileMenu()" data-i18n="navFlows" class="block text-gray-300">فلوچارت پروژه‌ها</a>
+      <a href="#flowcharts" onclick="toggleMobileMenu()" data-i18n="navFlows" class="block text-gray-300">معماری و فلوچارت‌ها</a>
       <a href="#metrics" onclick="toggleMobileMenu()" data-i18n="navMetrics" class="block text-gray-300">نمودار دستاوردها</a>
       <a href="#stack" onclick="toggleMobileMenu()" data-i18n="navStack" class="block text-gray-300">پلتفرم‌ها</a>
       <a href="#contact" onclick="toggleMobileMenu()" data-i18n="navCta" class="block text-gold font-medium">ارتباط مستقیم</a>
@@ -179,7 +187,6 @@
             بیش از ۱۰ سال تجربه در شبکه، زیرساخت، نرم‌افزارهای اختصاصی، هوش مصنوعی و دیجیتال مارکتینگ. تخصص اصلی من دیدنِ تصویر بزرگ و طراحی الگوریتم‌هایی است که ابزارهای مختلف را به‌شکل خودکار و کم‌هزینه به هم متصل می‌کنند.
           </p>
 
-          <!-- Clean Resume Highlights -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
             <div class="card-fluid rounded-xl p-3.5">
               <div class="text-xl font-bold text-gold font-latin">10+ yrs</div>
@@ -195,15 +202,14 @@
             </div>
             <div class="card-fluid rounded-xl p-3.5">
               <div class="text-xl font-bold text-emeraldAccent font-latin">4 Langs</div>
-              <div class="text-[11px] text-gray-400 mt-0.5">FA · TR · EN · DE</div>
+              <div data-i18n="kpi4" class="text-[11px] text-gray-400 mt-0.5">FA · TR · EN · DE</div>
             </div>
           </div>
 
-          <!-- Platform Icons Strip -->
           <div class="flex flex-wrap items-center gap-2" id="heroIconStrip"></div>
         </div>
 
-        <!-- Right Column: Algorithmic Mindset Card (Resume Career & Logic) -->
+        <!-- Right Column: Algorithmic Mindset Card -->
         <div class="lg:col-span-5 reveal">
           <div class="card-fluid rounded-2xl p-6">
             <div class="flex items-center justify-between mb-5">
@@ -211,9 +217,8 @@
               <span class="font-latin text-[11px] text-gray-500">Algorithmic Loop</span>
             </div>
 
-            <!-- Vertical Clean SVG Flowchart -->
             <div dir="ltr" class="bg-obsidian/70 rounded-xl p-4 border border-white/[0.06] mb-5">
-              <svg viewBox="0 0 340 210" class="w-full h-auto">
+              <svg viewBox="0 0 340 205" class="w-full h-auto">
                 <defs>
                   <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
                     <path d="M 0 1 L 10 5 L 0 9 z" fill="#D4AF37"/>
@@ -223,50 +228,43 @@
                   </marker>
                 </defs>
 
-                <!-- Node 1: Input -->
-                <rect x="95" y="6" width="150" height="32" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.18)"/>
-                <text x="170" y="26" text-anchor="middle" fill="#fff" font-size="11" font-family="Inter" font-weight="600">01 · Manual / Siloed Work</text>
+                <rect x="92" y="6" width="156" height="32" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.18)"/>
+                <text x="170" y="26" text-anchor="middle" fill="#fff" font-size="10.5" font-family="Inter" font-weight="600">01 · Manual / Siloed Work</text>
 
-                <line x1="170" y1="38" x2="170" y2="62" stroke="#D4AF37" stroke-width="1.5" class="flow-line" marker-end="url(#arrowGold)"/>
+                <line x1="170" y1="38" x2="170" y2="60" stroke="#D4AF37" stroke-width="1.5" class="flow-line" marker-end="url(#arrowGold)"/>
 
-                <!-- Decision Diamond -->
-                <polygon points="170,66 242,98 170,130 98,98" fill="rgba(212,175,55,0.09)" stroke="#D4AF37" stroke-width="1.3"/>
-                <text x="170" y="96" text-anchor="middle" fill="#D4AF37" font-size="10" font-family="Inter" font-weight="600">Can AI + Rules</text>
-                <text x="170" y="108" text-anchor="middle" fill="#D4AF37" font-size="10" font-family="Inter" font-weight="600">Automate It?</text>
+                <polygon points="170,64 242,96 170,128 98,96" fill="rgba(212,175,55,0.09)" stroke="#D4AF37" stroke-width="1.3"/>
+                <text x="170" y="94" text-anchor="middle" fill="#D4AF37" font-size="9.5" font-family="Inter" font-weight="600">Automate or</text>
+                <text x="170" y="106" text-anchor="middle" fill="#D4AF37" font-size="9.5" font-family="Inter" font-weight="600">Build Custom?</text>
 
-                <!-- Branch YES (Right) -->
-                <path d="M 242 98 L 285 98 L 285 152" fill="none" stroke="#10B981" stroke-width="1.5" class="flow-line" marker-end="url(#arrowGreen)"/>
-                <text x="266" y="91" fill="#10B981" font-size="9" font-family="Inter" font-weight="700">YES</text>
+                <path d="M 242 96 L 282 96 L 282 150" fill="none" stroke="#10B981" stroke-width="1.5" class="flow-line" marker-end="url(#arrowGreen)"/>
+                <text x="262" y="89" fill="#10B981" font-size="8.5" font-family="Inter" font-weight="700">AUTO</text>
 
-                <!-- Branch NO (Left) -->
-                <path d="M 98 98 L 55 98 L 55 152" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.3" stroke-dasharray="3 3"/>
-                <text x="64" y="91" fill="#9CA3AF" font-size="9" font-family="Inter" font-weight="600">CUSTOM</text>
+                <path d="M 98 96 L 58 96 L 58 150" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.3" stroke-dasharray="3 3"/>
+                <text x="64" y="89" fill="#9CA3AF" font-size="8.5" font-family="Inter" font-weight="600">APP</text>
 
-                <!-- Bottom Left: Custom App -->
-                <rect x="8" y="156" width="118" height="36" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.14)"/>
-                <text x="67" y="172" text-anchor="middle" fill="#E5E7EB" font-size="10" font-family="Inter" font-weight="600">Build Custom App</text>
-                <text x="67" y="184" text-anchor="middle" fill="#9CA3AF" font-size="8.5" font-family="Inter">Portal · Wall · Wallet</text>
+                <rect x="8" y="154" width="122" height="36" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.14)"/>
+                <text x="69" y="170" text-anchor="middle" fill="#E5E7EB" font-size="9.5" font-family="Inter" font-weight="600">Custom Platform</text>
+                <text x="69" y="182" text-anchor="middle" fill="#9CA3AF" font-size="8" font-family="Inter">Portal · Wall · Wallet</text>
 
-                <!-- Bottom Right: Automated Pipeline -->
-                <rect x="204" y="156" width="128" height="36" rx="8" fill="rgba(16,185,129,0.1)" stroke="#10B981"/>
-                <text x="268" y="172" text-anchor="middle" fill="#fff" font-size="10" font-family="Inter" font-weight="600">Auto Pipeline + Alert</text>
-                <text x="268" y="184" text-anchor="middle" fill="#10B981" font-size="8.5" font-family="Inter">n8n · Telegram · CRM</text>
+                <rect x="206" y="154" width="126" height="36" rx="8" fill="rgba(16,185,129,0.1)" stroke="#10B981"/>
+                <text x="269" y="170" text-anchor="middle" fill="#fff" font-size="9.5" font-family="Inter" font-weight="600">AI Flow + Alert</text>
+                <text x="269" y="182" text-anchor="middle" fill="#10B981" font-size="8" font-family="Inter">n8n · Telegram · CRM</text>
               </svg>
             </div>
 
-            <!-- Experience Pillars (Resume Style) -->
             <div id="resumePillars" class="space-y-2.5"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Every Project with a Real SVG Flowchart -->
+    <!-- 2. Every Project with Its OWN Bespoke Context-Driven Schematic -->
     <section id="flowcharts" class="py-16 sm:py-20 border-b border-white/[0.06]">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
         <div>
-          <p data-i18n="flowsEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1.5">فلوچارت و منطق هر پروژه</p>
-          <h2 data-i18n="flowsHeading" class="text-2xl sm:text-3xl font-bold text-white">هر پروژه، یک الگوریتم واقعی (با فلوچارت اختصاصی)</h2>
+          <p data-i18n="flowsEyebrow" class="text-xs font-medium uppercase tracking-widest text-gold mb-1.5">معماری و فلوچارت اختصاصی هر پروژه</p>
+          <h2 data-i18n="flowsHeading" class="text-2xl sm:text-3xl font-bold text-white">۶ سیستم واقعی، ۶ معماری و منطق کاملاً متفاوت</h2>
         </div>
         <div id="capabilityTabs" class="flex flex-wrap gap-1.5"></div>
       </div>
@@ -282,7 +280,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 reveal">
-        <!-- Chart 1: Speed Bars -->
         <div class="card-fluid rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-5">
@@ -296,7 +293,6 @@
           </p>
         </div>
 
-        <!-- Chart 2: Smooth Cost Area Chart -->
         <div class="card-fluid rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-5">
@@ -331,7 +327,6 @@
           </p>
         </div>
 
-        <!-- Chart 3: 5-Pillar Donut -->
         <div class="card-fluid rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-5">
@@ -452,9 +447,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // CONTACT & MESSAGE TEMPLATES
-    // =========================================================================
     const SITE_CONFIG = {
       phone: "+905522799007",
       whatsapp: "https://wa.me/905522799007",
@@ -465,8 +457,8 @@
 
     const MESSAGE_TEMPLATES = {
       fa: "سلام علیرضا جان، رزومه و فلوچارت‌های کاری شما را دیدم و برای همکاری یا مشاوره پیام می‌دهم.",
-      en: "Hi Alireza, I reviewed your interactive resume and system flowcharts and would like to discuss a collaboration.",
-      tr: "Merhaba Alireza Bey, interaktif özgeçmişinizi ve algoritma akışlarınızı inceledim; bir proje veya iş birliği için yazıyorum."
+      en: "Hi Alireza, I reviewed your interactive resume and system architectures and would like to discuss a collaboration.",
+      tr: "Merhaba Alireza Bey, interaktif özgeçmişinizi ve sistem mimarilerinizi inceledim; bir proje veya iş birliği için yazıyorum."
     };
 
     const EMAIL_SUBJECTS = {
@@ -494,7 +486,7 @@
       fa: {
         navRole: "معماری سیستم‌ها · اتوماسیون · رشد",
         navResume: "رزومه و سوابق",
-        navFlows: "فلوچارت پروژه‌ها",
+        navFlows: "معماری و فلوچارت‌ها",
         navMetrics: "نمودار دستاوردها",
         navStack: "پلتفرم‌ها",
         navCta: "ارتباط",
@@ -506,8 +498,8 @@
         kpi2: "سرویس و کانتینر زنده",
         kpi3: "سند OCR خودکار",
         mindsetEyebrow: "الگوی ذهنی من در هر پروژه",
-        flowsEyebrow: "فلوچارت و منطق هر پروژه",
-        flowsHeading: "هر پروژه، یک الگوریتم واقعی (با فلوچارت اختصاصی)",
+        flowsEyebrow: "معماری و فلوچارت اختصاصی هر پروژه",
+        flowsHeading: "۶ سیستم واقعی، ۶ معماری و منطق کاملاً متفاوت",
         viewDetails: "جزئیات کامل",
         chartsEyebrow: "نمودارهای مقایسه و بهره‌وری",
         chartsHeading: "چرا تفکر سیستماتیک هزینه و زمان را کاهش می‌دهد؟",
@@ -535,7 +527,7 @@
       en: {
         navRole: "Systems Architect · Automation · Growth",
         navResume: "Resume",
-        navFlows: "Project Flowcharts",
+        navFlows: "System Architectures",
         navMetrics: "Impact Charts",
         navStack: "Platforms",
         navCta: "Contact",
@@ -547,8 +539,8 @@
         kpi2: "Live Containers",
         kpi3: "OCR Docs Auto",
         mindsetEyebrow: "My Algorithmic Approach",
-        flowsEyebrow: "Flowchart & Logic Per Project",
-        flowsHeading: "Every Project, Backed by a Real Flowchart",
+        flowsEyebrow: "Bespoke Architecture Per Project",
+        flowsHeading: "6 Real Systems, 6 Distinct Engineering Topologies",
         viewDetails: "Full Case Study",
         chartsEyebrow: "Visual Impact & Efficiency",
         chartsHeading: "How Systematic Thinking Cuts Time & Cost",
@@ -576,7 +568,7 @@
       tr: {
         navRole: "Sistem Mimarisi · Otomasyon · Büyüme",
         navResume: "Özgeçmiş",
-        navFlows: "Proje Akış Şemaları",
+        navFlows: "Mimariler & Şemalar",
         navMetrics: "Etki Grafikleri",
         navStack: "Platformlar",
         navCta: "İletişim",
@@ -588,8 +580,8 @@
         kpi2: "Aktif Konteyner",
         kpi3: "Otomatik OCR",
         mindsetEyebrow: "Her Projeye Yaklaşımım",
-        flowsEyebrow: "Her Proje İçin Gerçek Akış Şeması",
-        flowsHeading: "Her Projenin Arkasındaki Algoritma ve Akış Şeması",
+        flowsEyebrow: "Her Proje İçin Bağlama Özel Mimari",
+        flowsHeading: "6 Gerçek Sistem, 6 Özgün Akış ve Topoloji",
         viewDetails: "Detayları İncele",
         chartsEyebrow: "Görsel Etki & Verimlilik",
         chartsHeading: "Sistematik Bakış Zamanı ve Maliyeti Nasıl Düşürür?",
@@ -648,47 +640,277 @@
       { label: "Apple Wallet", svg: BRAND_ICONS.apple }
     ];
 
-    // Real SVG Flowchart Generator for EVERY project!
-    function renderFlowchartSVG(flow) {
-      return `
-        <div dir="ltr" class="mt-3 p-2.5 rounded-xl bg-obsidian/80 border border-white/[0.06]">
-          <svg viewBox="0 0 460 128" class="w-full h-auto">
-            <!-- Input Node -->
-            <rect x="4" y="46" width="96" height="36" rx="18" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.2)"/>
-            <text x="52" y="62" text-anchor="middle" fill="#fff" font-size="9.5" font-family="Inter" font-weight="600">${flow.inTop}</text>
-            <text x="52" y="74" text-anchor="middle" fill="#9CA3AF" font-size="8" font-family="Inter">${flow.inBot}</text>
+    // =========================================================================
+    // 6 BESPOKE, CONTEXT-NATIVE SVG ARCHITECTURES (ZERO REPETITION)
+    // =========================================================================
+    const BESPOKE_SVGS = {
+      // 1. Multi-Source Funnel → AI Triage Switchboard → 3 Priority Lanes
+      "reviews-feedback-tg": () => `
+        <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06]">
+          <svg viewBox="0 0 460 136" class="w-full h-auto">
+            <!-- Dual Sources -->
+            <rect x="6" y="18" width="108" height="36" rx="8" fill="rgba(66,133,244,0.1)" stroke="rgba(66,133,244,0.45)"/>
+            <text x="60" y="34" text-anchor="middle" fill="#fff" font-size="9.5" font-family="Inter" font-weight="600">Google Reviews</text>
+            <text x="60" y="46" text-anchor="middle" fill="#93C5FD" font-size="7.5" font-family="Inter">★ Rating + Text</text>
 
-            <line x1="100" y1="64" x2="128" y2="64" stroke="#D4AF37" stroke-width="1.4" class="flow-line"/>
+            <rect x="6" y="82" width="108" height="36" rx="8" fill="rgba(212,175,55,0.08)" stroke="rgba(212,175,55,0.4)"/>
+            <text x="60" y="98" text-anchor="middle" fill="#fff" font-size="9.5" font-family="Inter" font-weight="600">App Feedback</text>
+            <text x="60" y="110" text-anchor="middle" fill="#FDE68A" font-size="7.5" font-family="Inter">Bug / UX Report</text>
 
-            <!-- Process Node -->
-            <rect x="128" y="46" width="92" height="36" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)"/>
-            <text x="174" y="62" text-anchor="middle" fill="#E5E7EB" font-size="9.5" font-family="Inter" font-weight="600">${flow.procTop}</text>
-            <text x="174" y="74" text-anchor="middle" fill="#D4AF37" font-size="8" font-family="Inter">${flow.procBot}</text>
+            <!-- Converging Curves -->
+            <path d="M 114 36 C 145 36, 145 68, 172 68" fill="none" stroke="#60A5FA" stroke-width="1.4" class="flow-line"/>
+            <path d="M 114 100 C 145 100, 145 68, 172 68" fill="none" stroke="#D4AF37" stroke-width="1.4" class="flow-line"/>
 
-            <line x1="220" y1="64" x2="246" y2="64" stroke="#D4AF37" stroke-width="1.4" class="flow-line"/>
+            <!-- Central AI Router Circle/Hex -->
+            <rect x="172" y="42" width="104" height="52" rx="12" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-width="1.3"/>
+            <text x="224" y="62" text-anchor="middle" fill="#10B981" font-size="9.5" font-family="Inter" font-weight="700">AI Sentiment</text>
+            <text x="224" y="74" text-anchor="middle" fill="#fff" font-size="8.5" font-family="Inter">Priority Router</text>
+            <!-- Mini mood meter bar -->
+            <rect x="188" y="82" width="22" height="4" rx="2" fill="#EF4444"/>
+            <rect x="213" y="82" width="22" height="4" rx="2" fill="#F59E0B"/>
+            <rect x="238" y="82" width="22" height="4" rx="2" fill="#10B981"/>
 
-            <!-- Diamond Decision Gate -->
-            <polygon points="286,32 326,64 286,96 246,64" fill="rgba(212,175,55,0.1)" stroke="#D4AF37" stroke-width="1.3"/>
-            <text x="286" y="62" text-anchor="middle" fill="#D4AF37" font-size="8.5" font-family="Inter" font-weight="700">${flow.gateTop}</text>
-            <text x="286" y="72" text-anchor="middle" fill="#D4AF37" font-size="8" font-family="Inter">${flow.gateBot}</text>
+            <!-- 3 Priority Lanes Out -->
+            <path d="M 276 58 C 302 58, 302 22, 326 22" fill="none" stroke="#EF4444" stroke-width="1.5" class="flow-line"/>
+            <path d="M 276 68 L 326 68" fill="none" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <path d="M 276 78 C 302 78, 302 114, 326 114" fill="none" stroke="#10B981" stroke-width="1.4" class="flow-line-slow"/>
 
-            <!-- YES Branch (Top) -->
-            <path d="M 326 64 C 344 64, 344 28, 364 28" fill="none" stroke="#10B981" stroke-width="1.5" class="flow-line"/>
-            <text x="342" y="23" fill="#10B981" font-size="8" font-family="Inter" font-weight="700">YES</text>
-            <rect x="364" y="10" width="92" height="36" rx="8" fill="rgba(16,185,129,0.12)" stroke="#10B981"/>
-            <text x="410" y="26" text-anchor="middle" fill="#fff" font-size="9" font-family="Inter" font-weight="600">${flow.yesTop}</text>
-            <text x="410" y="38" text-anchor="middle" fill="#10B981" font-size="8" font-family="Inter">${flow.yesBot}</text>
+            <rect x="326" y="8" width="128" height="28" rx="6" fill="rgba(239,68,68,0.12)" stroke="rgba(239,68,68,0.5)"/>
+            <text x="390" y="25" text-anchor="middle" fill="#FCA5A5" font-size="8.5" font-family="Inter" font-weight="600">⚡ Urgent → Manager TG</text>
 
-            <!-- NO Branch (Bottom) -->
-            <path d="M 326 64 C 344 64, 344 100, 364 100" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.3" stroke-dasharray="3 3"/>
-            <text x="342" y="114" fill="#9CA3AF" font-size="8" font-family="Inter" font-weight="600">NO</text>
-            <rect x="364" y="82" width="92" height="36" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)"/>
-            <text x="410" y="98" text-anchor="middle" fill="#E5E7EB" font-size="9" font-family="Inter" font-weight="600">${flow.noTop}</text>
-            <text x="410" y="110" text-anchor="middle" fill="#9CA3AF" font-size="8" font-family="Inter">${flow.noBot}</text>
+            <rect x="326" y="54" width="128" height="28" rx="6" fill="rgba(245,158,11,0.1)" stroke="rgba(245,158,11,0.4)"/>
+            <text x="390" y="71" text-anchor="middle" fill="#FCD34D" font-size="8.5" font-family="Inter" font-weight="600">🛠 Bug → Dev Queue</text>
+
+            <rect x="326" y="100" width="128" height="28" rx="6" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.4)"/>
+            <text x="390" y="117" text-anchor="middle" fill="#6EE7B7" font-size="8.5" font-family="Inter" font-weight="600">✓ 5★ → Thank & Log</text>
           </svg>
         </div>
-      `;
-    }
+      `,
+
+      // 2. Computer Vision Pipeline with Self-Healing Feedback Loop
+      "ocr-rag-suite": () => `
+        <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06]">
+          <svg viewBox="0 0 460 136" class="w-full h-auto">
+            <!-- Stage 1: Tilted Doc Icon -->
+            <g transform="translate(10, 20)">
+              <rect x="0" y="0" width="76" height="54" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)"/>
+              <rect x="24" y="10" width="28" height="20" rx="2" fill="none" stroke="#26A5E4" stroke-width="1.3" transform="rotate(-10 38 20)"/>
+              <text x="38" y="45" text-anchor="middle" fill="#E5E7EB" font-size="8" font-family="Inter" font-weight="600">Raw Photo</text>
+            </g>
+
+            <line x1="86" y1="47" x2="112" y2="47" stroke="#D4AF37" stroke-width="1.4" class="flow-line"/>
+
+            <!-- Stage 2: Auto Deskew + Vision -->
+            <rect x="112" y="20" width="92" height="54" rx="8" fill="rgba(212,175,55,0.08)" stroke="#D4AF37"/>
+            <text x="158" y="41" text-anchor="middle" fill="#D4AF37" font-size="9" font-family="Inter" font-weight="700">Deskew + OCR</text>
+            <text x="158" y="54" text-anchor="middle" fill="#E5E7EB" font-size="7.5" font-family="Inter">0°/90°/180° Fix</text>
+            <text x="158" y="65" text-anchor="middle" fill="#9CA3AF" font-size="7" font-family="Inter">MRZ Extraction</text>
+
+            <line x1="204" y1="47" x2="230" y2="47" stroke="#D4AF37" stroke-width="1.4" class="flow-line"/>
+
+            <!-- Stage 3: Checksum & Duplicate Gate -->
+            <rect x="230" y="20" width="96" height="54" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.2)"/>
+            <text x="278" y="41" text-anchor="middle" fill="#fff" font-size="9" font-family="Inter" font-weight="600">Math & Dedup</text>
+            <text x="278" y="54" text-anchor="middle" fill="#10B981" font-size="7.5" font-family="Inter">Checksum ✓</text>
+            <text x="278" y="65" text-anchor="middle" fill="#9CA3AF" font-size="7" font-family="Inter">Unique ID Check</text>
+
+            <line x1="326" y1="47" x2="354" y2="47" stroke="#10B981" stroke-width="1.5" class="flow-line"/>
+
+            <!-- Stage 4: Clean Sheets + Drive -->
+            <rect x="354" y="20" width="98" height="54" rx="8" fill="rgba(16,185,129,0.12)" stroke="#10B981"/>
+            <text x="403" y="42" text-anchor="middle" fill="#fff" font-size="9" font-family="Inter" font-weight="600">Sheets + Drive</text>
+            <text x="403" y="55" text-anchor="middle" fill="#10B981" font-size="8" font-family="Inter" font-weight="700">~2,000+ Clean</text>
+            <text x="403" y="66" text-anchor="middle" fill="#6EE7B7" font-size="7" font-family="Inter">3s / Document</text>
+
+            <!-- Self-Healing Feedback Loop Underneath -->
+            <path d="M 278 74 L 278 112 Q 278 122, 266 122 L 60 122 Q 48 122, 48 112 L 48 76" fill="none" stroke="#F59E0B" stroke-width="1.3" class="flow-loop"/>
+            <rect x="118" y="110" width="124" height="20" rx="10" fill="#0D121D" stroke="rgba(245,158,11,0.5)"/>
+            <text x="180" y="123" text-anchor="middle" fill="#FCD34D" font-size="7.5" font-family="Inter" font-weight="600">↺ Fail: Auto-Ask Resend</text>
+          </svg>
+        </div>
+      `,
+
+      // 3. Time-Series Anomaly & Viral Spike Radar + Parallel Comment Shield
+      "ig-tracker": () => `
+        <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06]">
+          <svg viewBox="0 0 460 136" class="w-full h-auto">
+            <!-- Left: Live Sparkline Chart Box -->
+            <rect x="6" y="10" width="218" height="116" rx="10" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)"/>
+            <text x="18" y="27" fill="#E4405F" font-size="8.5" font-family="Inter" font-weight="700">IG & COMPETITOR PULSE</text>
+            <!-- Baseline -->
+            <line x1="18" y1="84" x2="212" y2="84" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 3"/>
+            <text x="18" y="96" fill="#6B7280" font-size="7" font-family="Inter">Normal Baseline</text>
+            <!-- Curve with Viral Spike -->
+            <path d="M 18 88 C 48 86, 68 80, 96 82 C 118 84, 134 74, 152 38 C 162 20, 174 44, 186 64 L 210 56" fill="none" stroke="#E4405F" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Glowing Viral Spike Node -->
+            <circle cx="156" cy="34" r="9" fill="rgba(212,175,55,0.2)"/>
+            <circle cx="156" cy="34" r="4" fill="#D4AF37"/>
+            <text x="156" y="114" text-anchor="middle" fill="#D4AF37" font-size="7.5" font-family="Inter" font-weight="600">▲ Viral Spike Detected</text>
+
+            <!-- Connector 1: Viral Spike -> AI Breakdown -->
+            <path d="M 160 34 C 245 34, 245 34, 272 34" fill="none" stroke="#D4AF37" stroke-width="1.5" class="flow-line"/>
+            <rect x="272" y="12" width="182" height="44" rx="8" fill="rgba(212,175,55,0.09)" stroke="rgba(212,175,55,0.45)"/>
+            <text x="363" y="31" text-anchor="middle" fill="#fff" font-size="9" font-family="Inter" font-weight="600">AI Viral Strategist Alert</text>
+            <text x="363" y="45" text-anchor="middle" fill="#D4AF37" font-size="7.5" font-family="Inter">Hook Analysis → Telegram</text>
+
+            <!-- Connector 2: Comment Stream -> Auto Moderation -->
+            <path d="M 224 98 L 272 98" fill="none" stroke="#10B981" stroke-width="1.4" class="flow-line-slow"/>
+            <rect x="272" y="74" width="182" height="48" rx="8" fill="rgba(16,185,129,0.09)" stroke="rgba(16,185,129,0.4)"/>
+            <text x="363" y="94" text-anchor="middle" fill="#fff" font-size="9" font-family="Inter" font-weight="600">Comment Shield + KPIs</text>
+            <text x="363" y="108" text-anchor="middle" fill="#10B981" font-size="7.5" font-family="Inter">Auto-Hide Spam · Weekly Sheet</text>
+          </svg>
+        </div>
+      `,
+
+      // 4. Hub-and-Spoke Fan-In → Live 16:9 Command Wall Display
+      "smart-monitoring": () => `
+        <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06]">
+          <svg viewBox="0 0 460 136" class="w-full h-auto">
+            <!-- 4 Telemetry Satellites Left -->
+            <rect x="6" y="8" width="102" height="24" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)"/>
+            <text x="57" y="23" text-anchor="middle" fill="#D4AF37" font-size="8" font-family="Inter" font-weight="600">Live Web Traffic</text>
+
+            <rect x="6" y="40" width="102" height="24" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)"/>
+            <text x="57" y="55" text-anchor="middle" fill="#10B981" font-size="8" font-family="Inter" font-weight="600">Hot CRM Leads</text>
+
+            <rect x="6" y="72" width="102" height="24" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)"/>
+            <text x="57" y="87" text-anchor="middle" fill="#93C5FD" font-size="8" font-family="Inter" font-weight="600">HRIS & Site Ops</text>
+
+            <rect x="6" y="104" width="102" height="24" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)"/>
+            <text x="57" y="119" text-anchor="middle" fill="#E5E7EB" font-size="8" font-family="Inter" font-weight="600">FX · Weather · VIP</text>
+
+            <!-- Fan-In Streams -->
+            <path d="M 108 20 C 148 20, 148 58, 186 58" fill="none" stroke="#D4AF37" stroke-width="1.3" class="flow-line"/>
+            <path d="M 108 52 C 145 52, 145 64, 186 64" fill="none" stroke="#10B981" stroke-width="1.3" class="flow-line"/>
+            <path d="M 108 84 C 145 84, 145 72, 186 72" fill="none" stroke="#60A5FA" stroke-width="1.3" class="flow-line"/>
+            <path d="M 108 116 C 148 116, 148 78, 186 78" fill="none" stroke="#9CA3AF" stroke-width="1.3" class="flow-line-slow"/>
+
+            <!-- Right: Miniature 16:9 Executive TV Display -->
+            <rect x="188" y="8" width="264" height="114" rx="10" fill="#0B101B" stroke="rgba(212,175,55,0.45)" stroke-width="1.4"/>
+            <!-- Top Telemetry Ticker -->
+            <rect x="196" y="15" width="248" height="14" rx="3" fill="rgba(255,255,255,0.04)"/>
+            <circle cx="204" cy="22" r="2.5" fill="#10B981"/>
+            <text x="212" y="25" fill="#9CA3AF" font-size="6.8" font-family="Inter">LIVE 16:9 COMMAND WALL · ZERO-SCROLL KIOSK</text>
+            <!-- 4 Mini Columns inside Screen -->
+            <rect x="196" y="34" width="58" height="62" rx="4" fill="rgba(212,175,55,0.06)" stroke="rgba(212,175,55,0.2)"/>
+            <text x="225" y="46" text-anchor="middle" fill="#D4AF37" font-size="7" font-family="Inter" font-weight="700">TRAFFIC</text>
+            <rect x="203" y="54" width="44" height="5" rx="2" fill="rgba(212,175,55,0.45)"/>
+            <rect x="203" y="64" width="32" height="5" rx="2" fill="rgba(255,255,255,0.15)"/>
+            <rect x="203" y="74" width="38" height="5" rx="2" fill="rgba(255,255,255,0.1)"/>
+
+            <rect x="259" y="34" width="58" height="62" rx="4" fill="rgba(16,185,129,0.07)" stroke="rgba(16,185,129,0.25)"/>
+            <text x="288" y="46" text-anchor="middle" fill="#10B981" font-size="7" font-family="Inter" font-weight="700">LEADS</text>
+            <rect x="266" y="54" width="44" height="5" rx="2" fill="rgba(16,185,129,0.55)"/>
+            <rect x="266" y="64" width="36" height="5" rx="2" fill="rgba(255,255,255,0.15)"/>
+            <rect x="266" y="74" width="28" height="5" rx="2" fill="rgba(255,255,255,0.1)"/>
+
+            <rect x="322" y="34" width="58" height="62" rx="4" fill="rgba(59,130,246,0.06)" stroke="rgba(59,130,246,0.2)"/>
+            <text x="351" y="46" text-anchor="middle" fill="#93C5FD" font-size="7" font-family="Inter" font-weight="700">OPS 84%</text>
+            <rect x="329" y="54" width="40" height="5" rx="2" fill="rgba(96,165,250,0.5)"/>
+            <rect x="329" y="64" width="44" height="5" rx="2" fill="rgba(255,255,255,0.15)"/>
+            <rect x="329" y="74" width="34" height="5" rx="2" fill="rgba(255,255,255,0.1)"/>
+
+            <rect x="385" y="34" width="59" height="62" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)"/>
+            <text x="414" y="46" text-anchor="middle" fill="#E5E7EB" font-size="7" font-family="Inter" font-weight="700">SOCIAL</text>
+            <rect x="392" y="54" width="42" height="5" rx="2" fill="rgba(255,255,255,0.25)"/>
+            <rect x="392" y="64" width="34" height="5" rx="2" fill="rgba(255,255,255,0.12)"/>
+            <rect x="392" y="74" width="40" height="5" rx="2" fill="rgba(255,255,255,0.1)"/>
+
+            <!-- Bottom VIP Overlay Bar -->
+            <rect x="196" y="102" width="248" height="13" rx="3" fill="rgba(16,185,129,0.15)" stroke="rgba(16,185,129,0.35)"/>
+            <text x="320" y="111" text-anchor="middle" fill="#6EE7B7" font-size="6.8" font-family="Inter" font-weight="600">★ INSTANT VIP WELCOME OVERLAY & REALTIME ALERTS</text>
+          </svg>
+        </div>
+      `,
+
+      // 5. Cryptographic 30s TOTP Handshake + Physical Billboard QR Attribution
+      "totp-qr-attribution": () => `
+        <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06]">
+          <svg viewBox="0 0 460 136" class="w-full h-auto">
+            <!-- Left: Mobile Wallet Pass Mockup -->
+            <rect x="8" y="12" width="116" height="112" rx="12" fill="rgba(255,255,255,0.03)" stroke="rgba(212,175,55,0.45)"/>
+            <text x="66" y="29" text-anchor="middle" fill="#D4AF37" font-size="8" font-family="Inter" font-weight="700">WALLET PASS</text>
+            <!-- Mini QR Grid -->
+            <rect x="44" y="36" width="44" height="44" rx="4" fill="#fff"/>
+            <rect x="49" y="41" width="10" height="10" fill="#070A11"/>
+            <rect x="73" y="41" width="10" height="10" fill="#070A11"/>
+            <rect x="49" y="65" width="10" height="10" fill="#070A11"/>
+            <rect x="63" y="55" width="8" height="8" fill="#070A11"/>
+            <rect x="74" y="65" width="8" height="9" fill="#070A11"/>
+            <text id="svgTotpCode" x="66" y="96" text-anchor="middle" fill="#fff" font-size="10" font-family="Inter" font-weight="700" letter-spacing="1.5">482 910</text>
+            <!-- Live 30s Bar -->
+            <rect x="24" y="104" width="84" height="4" rx="2" fill="rgba(255,255,255,0.12)"/>
+            <rect id="svgTotpBar" x="24" y="104" width="60" height="4" rx="2" fill="#D4AF37"/>
+            <text x="66" y="118" text-anchor="middle" fill="#9CA3AF" font-size="6.8" font-family="Inter">30s Rotating · Device Lock</text>
+
+            <!-- Handshake Line -->
+            <path d="M 124 68 L 170 68" stroke="#D4AF37" stroke-width="1.5" class="flow-line"/>
+
+            <!-- Center: Crypto Shield Gate -->
+            <polygon points="222,26 270,48 270,88 222,110 174,88 174,48" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-width="1.3"/>
+            <text x="222" y="63" text-anchor="middle" fill="#10B981" font-size="8.5" font-family="Inter" font-weight="700">VERIFY</text>
+            <text x="222" y="75" text-anchor="middle" fill="#fff" font-size="7.5" font-family="Inter">TOTP + GPS</text>
+            <text x="222" y="86" text-anchor="middle" fill="#9CA3AF" font-size="6.8" font-family="Inter">No Screenshot</text>
+
+            <!-- Dual Outputs: POS + Offline Ad ROI -->
+            <path d="M 270 54 C 296 54, 296 34, 320 34" fill="none" stroke="#10B981" stroke-width="1.5" class="flow-line"/>
+            <path d="M 270 82 C 296 82, 296 102, 320 102" fill="none" stroke="#D4AF37" stroke-width="1.4" class="flow-line-slow"/>
+
+            <rect x="320" y="14" width="132" height="42" rx="8" fill="rgba(16,185,129,0.12)" stroke="#10B981"/>
+            <text x="386" y="32" text-anchor="middle" fill="#fff" font-size="9" font-family="Inter" font-weight="600">POS Terminal Sync</text>
+            <text x="386" y="45" text-anchor="middle" fill="#10B981" font-size="7.5" font-family="Inter">Instant VIP / Stamp</text>
+
+            <rect x="320" y="80" width="132" height="42" rx="8" fill="rgba(212,175,55,0.09)" stroke="rgba(212,175,55,0.45)"/>
+            <text x="386" y="98" text-anchor="middle" fill="#fff" font-size="9" font-family="Inter" font-weight="600">Offline Ad QR → CRM</text>
+            <text x="386" y="111" text-anchor="middle" fill="#D4AF37" font-size="7.5" font-family="Inter">Exact Billboard ROI</text>
+          </svg>
+        </div>
+      `,
+
+      // 6. Layered Zero-Trust Cloud & Encrypted Disaster Recovery Vault
+      "infra-wa-gateway": () => `
+        <div dir="ltr" class="mt-3 p-3 rounded-xl bg-obsidian/80 border border-white/[0.06]">
+          <svg viewBox="0 0 460 136" class="w-full h-auto">
+            <!-- Edge Layer -->
+            <rect x="6" y="16" width="84" height="68" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)"/>
+            <text x="48" y="42" text-anchor="middle" fill="#fff" font-size="8.5" font-family="Inter" font-weight="600">Traefik SSL</text>
+            <text x="48" y="55" text-anchor="middle" fill="#9CA3AF" font-size="7.2" font-family="Inter">MikroTik / CF</text>
+            <text x="48" y="68" text-anchor="middle" fill="#10B981" font-size="7" font-family="Inter">Edge Firewall</text>
+
+            <line x1="90" y1="50" x2="118" y2="50" stroke="#D4AF37" stroke-width="1.5" class="flow-line"/>
+
+            <!-- Zero-Trust WA-OTP Shield -->
+            <rect x="118" y="16" width="124" height="68" rx="8" fill="rgba(212,175,55,0.08)" stroke="#D4AF37"/>
+            <text x="180" y="36" text-anchor="middle" fill="#D4AF37" font-size="8.5" font-family="Inter" font-weight="700">Zero-Trust Gateway</text>
+            <text x="180" y="50" text-anchor="middle" fill="#fff" font-size="7.8" font-family="Inter">WhatsApp OTP + HMAC</text>
+            <rect x="132" y="58" width="96" height="16" rx="4" fill="rgba(239,68,68,0.15)" stroke="rgba(239,68,68,0.4)"/>
+            <text x="180" y="69" text-anchor="middle" fill="#FCA5A5" font-size="7" font-family="Inter">Rate Limit 429 Shield</text>
+
+            <line x1="242" y1="50" x2="270" y2="50" stroke="#10B981" stroke-width="1.5" class="flow-line"/>
+
+            <!-- Isolated Docker Mesh -->
+            <rect x="270" y="10" width="184" height="76" rx="10" fill="rgba(36,150,237,0.07)" stroke="rgba(36,150,237,0.45)"/>
+            <text x="362" y="26" text-anchor="middle" fill="#60A5FA" font-size="8" font-family="Inter" font-weight="700">ISOLATED DOCKER MESH (25+)</text>
+            <!-- Mini Container Tiles -->
+            <rect x="280" y="34" width="50" height="20" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)"/>
+            <text x="305" y="47" text-anchor="middle" fill="#E5E7EB" font-size="7" font-family="Inter">Apps</text>
+
+            <rect x="337" y="34" width="50" height="20" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)"/>
+            <text x="362" y="47" text-anchor="middle" fill="#E5E7EB" font-size="7" font-family="Inter">Postgres</text>
+
+            <rect x="394" y="34" width="50" height="20" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)"/>
+            <text x="419" y="47" text-anchor="middle" fill="#E5E7EB" font-size="7" font-family="Inter">n8n / WA</text>
+
+            <text x="362" y="74" text-anchor="middle" fill="#9CA3AF" font-size="7" font-family="Inter">Separate Bridges · Uptime Kuma 24/7</text>
+
+            <!-- Nightly Encrypted Backup Bar -->
+            <path d="M 362 86 L 362 104" stroke="#F38020" stroke-width="1.4" class="flow-line"/>
+            <rect x="86" y="104" width="368" height="24" rx="6" fill="rgba(243,128,32,0.1)" stroke="rgba(243,128,32,0.45)"/>
+            <text x="270" y="119" text-anchor="middle" fill="#FDBA74" font-size="8" font-family="Inter" font-weight="600">🔒 00:00 Automated Zero-Knowledge Encrypted Backup → Cloudflare R2 + TG Alert</text>
+          </svg>
+        </div>
+      `
+    };
 
     const CAPABILITY_CATEGORIES = [
       { id: "all", fa: "همه پروژه‌ها", en: "All Projects", tr: "Tüm Projeler" },
@@ -703,29 +925,22 @@
         id: "reviews-feedback-tg",
         category: "automation",
         icon: "message-square-dot",
-        badge: { fa: "هوشمند · آنی", en: "Real-Time", tr: "Anlık" },
+        badge: { fa: "مسیریاب هوشمند", en: "AI Triage", tr: "Akıllı Yönlendirme" },
         title: {
           fa: "نظرات گوگل و بازخوردهای اپ ← تلگرام",
           en: "Google Reviews & App Feedback → Telegram",
           tr: "Google Yorum & App Feedback → Telegram"
         },
-        flow: {
-          inTop: "Reviews / App", inBot: "New Feedback",
-          procTop: "AI Mood Check", procBot: "Score & Topic",
-          gateTop: "Negative /", gateBot: "Urgent?",
-          yesTop: "Alert Manager", yesBot: "Telegram + Draft",
-          noTop: "Log Report", noBot: "Auto Thank You"
-        },
-        tags: ["Google Business", "App Feedback", "AI Triage", "Telegram"],
+        tags: ["Google Business", "App Feedback", "Sentiment Router", "Telegram"],
         problem: {
           fa: "نظرات مشتریان در گوگل یا گزارش خرابی در اپلیکیشن دیر دیده می‌شدند.",
           en: "Customer reviews and in-app bug reports sat unread in dashboards for days.",
           tr: "Müşteri yorumları ve uygulama içi hata bildirimleri günlerce fark edilmiyordu."
         },
         solution: {
-          fa: "الگوریتم هوشمند لحن پیام را می‌سنجد؛ موارد منفی یا فوری را بلافاصله با پیش‌نویس پاسخ به تلگرام مدیر می‌فرستد.",
-          en: "An AI decision gate scores sentiment; urgent/negative items trigger instant Telegram alerts with a draft reply.",
-          tr: "Yapay zeka tonu ölçer; olumsuz veya acil durumları taslak yanıtla birlikte anında yönetici Telegram'ına iletir."
+          fa: "ورودی‌ها به یک روتر هوش مصنوعی می‌رسند و در ۳ مسیر جداگانه (فوری به تلگرام مدیر، باگ به تیم فنی، مثبت به گزارش) هدایت می‌شوند.",
+          en: "All inputs converge into an AI sentiment switchboard routing into 3 priority lanes: urgent manager alerts, dev bug queue, or auto-thank log.",
+          tr: "Tüm geri bildirimler yapay zeka yönlendiricisinde toplanır; acil durumlar yönetici Telegram'ına, hatalar yazılıma, olumlular kayda akar."
         },
         impact: {
           fa: "کاهش زمان پاسخگویی از چند روز به چند دقیقه.",
@@ -739,168 +954,133 @@
         icon: "scan-line",
         badge: { fa: "~۲,۰۰۰+ سند", en: "~2,000+ Docs", tr: "~2.000+ Belge" },
         title: {
-          fa: "خواندن خودکار مدارک (OCR) و راستی‌آزمایی",
-          en: "Auto Passport & ID Reader (OCR)",
-          tr: "Otomatik Pasaport & Kimlik Okuma (OCR)"
+          fa: "خواندن خودکار مدارک (OCR) با حلقه اصلاح خطا",
+          en: "Self-Healing Passport & ID OCR Pipeline",
+          tr: "Hata Kontrollü Otomatik Pasaport & Kimlik OCR"
         },
-        flow: {
-          inTop: "TG / Web", inBot: "Photo Input",
-          procTop: "Auto-Rotate", procBot: "Vision OCR",
-          gateTop: "Valid &", gateBot: "Unique?",
-          yesTop: "Save Clean Row", yesBot: "Sheets & Drive",
-          noTop: "Ask Resend", noBot: "Flag Duplicate"
-        },
-        tags: ["Vision OCR", "Auto-Rotate", "Deduplication", "Google Sheets"],
+        tags: ["Vision OCR", "Auto-Deskew", "Checksum Loop", "Google Sheets"],
         problem: {
-          fa: "تایپ دستی هزاران پاسپورت و مدرک زمان‌بر و پرخطا بود.",
-          en: "Manual entry of thousands of passports caused bottlenecks and typos.",
-          tr: "Binlerce pasaportun elle girilmesi zaman kaybı ve yazım hatası yaratıyordu."
+          fa: "تایپ دستی هزاران پاسپورت و عکس‌های کج یا تکراری زمان‌بر و پرخطا بود.",
+          en: "Manual entry of thousands of tilted or duplicate passport photos caused errors.",
+          tr: "Binlerce eğik veya mükerrer pasaport fotoğrafının elle girilmesi hataya açıktı."
         },
         solution: {
-          fa: "عکس به‌صورت خودکار صاف می‌شود، کدها با فرمول ریاضی چک می‌شوند و در صورت تکراری نبودن در شیت ذخیره می‌گردد.",
-          en: "Auto-rotates images, validates checksums, deduplicates, and writes clean rows to Google Sheets.",
-          tr: "Görseli otomatik döndürür, kodları doğrular, mükerreri eler ve temiz satır olarak Google Sheets'e işler."
+          fa: "پایپ‌لاین بینایی ماشین با چرخش خودکار، اعتبارسنجی ریاضی کدها و حلقه بازخورد خودکار برای درخواست عکس واضح‌تر در صورت خطا.",
+          en: "Computer-vision pipeline with auto-rotation, math checksum validation, deduplication, and an automatic resend loop on blurry photos.",
+          tr: "Otomatik döndürme, matematiksel doğrulama, mükerrer eleme ve bulanık fotoğrafta otomatik yeniden isteme döngüsü kuruldu."
         },
         impact: {
-          fa: "پردازش خودکار حدود ۲٬۰۰۰ سند در چند ثانیه به جای ساعت‌ها تایپ.",
-          en: "Automated ~2,000+ documents in seconds instead of hours.",
-          tr: "Yaklaşık 2.000+ belge saatler yerine saniyeler içinde işlendi."
+          fa: "پردازش خودکار حدود ۲٬۰۰۰ سند در ۳ ثانیه به جای ساعت‌ها تایپ دستی.",
+          en: "Automated ~2,000+ documents at 3s each with zero manual typing.",
+          tr: "Yaklaşık 2.000+ belge manuel giriş olmadan 3 saniyede işlendi."
         }
       },
       {
         id: "ig-tracker",
         category: "automation",
         icon: "trending-up",
-        badge: { fa: "رصد پیج‌ها", en: "IG Radar", tr: "IG Takip" },
+        badge: { fa: "رادار رشد و اسپم", en: "Anomaly Radar", tr: "Trend Radarı" },
         title: {
-          fa: "پایش رشد اینستاگرام، رقبا و کامنت‌ها",
-          en: "Instagram Growth, Competitors & Moderation",
-          tr: "Instagram Büyüme, Rakip & Yorum Takibi"
+          fa: "پایش رشد اینستاگرام، رصد وایرال رقبا و سپر کامنت",
+          en: "Instagram Spike Radar & Comment Moderation Shield",
+          tr: "Instagram Viral Radarı & Otomatik Yorum Kalkanı"
         },
-        flow: {
-          inTop: "IG Pages", inBot: "Daily Fetch",
-          procTop: "Compare Stats", procBot: "vs. Baseline",
-          gateTop: "Viral or", gateBot: "Spam?",
-          yesTop: "TG Viral Alert", yesBot: "Hide Spam",
-          noTop: "Growth Log", noBot: "Weekly Chart"
-        },
-        tags: ["Instagram", "Competitor Radar", "Auto Moderation", "Analytics"],
+        tags: ["Instagram", "Time-Series", "Viral Alerts", "Spam Shield"],
         problem: {
-          fa: "بررسی دستی آمار پیج‌ها، پست‌های موفق رقبا و کامنت‌های اسپم وقت زیادی می‌گرفت.",
-          en: "Manually tracking page growth, competitor hits, and spam comments wasted hours.",
-          tr: "Sayfa istatistiklerini, rakip içeriklerini ve spam yorumları elle izlemek saatler alıyordu."
+          fa: "تشخیص دیرهنگام پست‌های موفق رقبا و پاک کردن دستی کامنت‌های نامناسب وقت زیادی می‌گرفت.",
+          en: "Spotting competitor viral hits late and manually hiding spam comments wasted hours.",
+          tr: "Rakip viral içeriklerini geç fark etmek ve spam yorumları elle silmek saatler alıyordu."
         },
         solution: {
-          fa: "رصد ۲۴ ساعته آمار؛ در صورت رشد ناگهانی رقیب تحلیل را به تلگرام می‌فرستد و کامنت‌های مزاحم را مخفی می‌کند.",
-          en: "24/7 tracker that flags competitor viral spikes to Telegram and auto-hides spam comments.",
-          tr: "7/24 izleme yaparak rakip viral sıçramalarını Telegram'a bildirir ve spam yorumları otomatik gizler."
+          fa: "ثبت سری زمانی رشد پیج‌ها؛ هر جهش غیرعادی به تحلیلگر هوش مصنوعی و تلگرام می‌رود و هم‌زمان سپر کامنت، اسپم‌ها را مخفی می‌کند.",
+          en: "Time-series baseline tracker alerting Telegram on viral spikes while a parallel moderation shield hides spam comments 24/7.",
+          tr: "Zaman serisi takibi viral sıçramaları Telegram'a bildirirken, paralel yorum kalkanı spamları 7/24 otomatik gizler."
         },
         impact: {
-          fa: "تصمیم‌گیری سریع‌تر تیم محتوا با گزارش‌های خودکار هفتگی.",
-          en: "Automated weekly reports with zero manual spreadsheet tracking.",
-          tr: "Manuel takip olmadan otomatik haftalık büyüme raporları."
+          fa: "واکنش سریع تیم محتوا به ترندها و گزارش‌گیری کاملاً خودکار.",
+          en: "Faster content reactions and zero manual weekly KPI spreadsheets.",
+          tr: "Trendlere hızlı tepki ve manuel uğraş olmadan otomatik haftalık raporlar."
         }
       },
       {
         id: "smart-monitoring",
         category: "monitoring",
         icon: "monitor",
-        badge: { fa: "مانیتورینگ زنده", en: "Smart Wall", tr: "Akıllı Ekran" },
+        badge: { fa: "دیوار زنده ۱۶:۹", en: "Live 16:9 Wall", tr: "Canlı 16:9 Duvar" },
         title: {
           fa: "دیوار مانیتورینگ هوشمند (Smart Command Wall)",
           en: "Smart Live Executive Monitoring Wall",
           tr: "Akıllı Canlı Yönetici İzleme Duvarı"
         },
-        flow: {
-          inTop: "Site / CRM", inBot: "Live Events",
-          procTop: "Stream Engine", procBot: "16:9 Kiosk",
-          gateTop: "VIP or", gateBot: "Hot Lead?",
-          yesTop: "Screen Popup", yesBot: "Highlight Row",
-          noTop: "Live Feed", noBot: "Update Metrics"
-        },
-        tags: ["Live Wall", "Zero-Scroll", "VIP Alerts", "Team Ops"],
+        tags: ["Realtime Fan-In", "Zero-Scroll Kiosk", "VIP Overlay", "HRIS & Ops"],
         problem: {
-          fa: "مدیران برای دیدن نبض روزانه کسب‌وکار مجبور به چک کردن چند برنامه جداگانه بودند.",
-          en: "Managers had to open 5 separate apps to see daily traffic, leads, and team status.",
-          tr: "Yöneticiler günlük trafik, talep ve ekip durumunu görmek için 5 ayrı uygulamaya bakıyordu."
+          fa: "داده‌های فروش، ترافیک سایت، حضور تیم و پیشرفت پروژه‌ها در پنل‌های جداگانه پراکنده بودند.",
+          en: "Sales leads, traffic, team ops, and site progress lived in disconnected dashboards.",
+          tr: "Satış, trafik, ekip durumu ve saha ilerlemesi birbirinden kopuk panellerdeydi."
         },
         solution: {
-          fa: "یک دیوار نمایش زنده که رویدادهای سایت، فروش و حضور تیم را یکجا و با هشدارهای لحظه‌ای نمایش می‌دهد.",
-          en: "A zero-scroll 16:9 live wall unifying traffic, leads, team status, and instant VIP arrival alerts.",
-          tr: "Trafik, satış talepleri, ekip durumu ve anlık VIP uyarılarını tek 16:9 ekranda birleştiren canlı duvar."
+          fa: "معماری Fan-In که ۴ جریان زنده را به یک نمایشگر ۱۶:۹ بدون اسکرول با اعلان فوری مهمانان VIP متصل می‌کند.",
+          en: "Hub-and-spoke real-time architecture streaming 4 live telemetry channels into one zero-scroll 16:9 executive wall.",
+          tr: "4 canlı veri akışını tek bir kaydırmasız 16:9 yönetici ekranında ve VIP karşılama bandında birleştiren mimari."
         },
         impact: {
-          fa: "دید ۳۶۰ درجه و لحظه‌ای برای مدیریت بدون نیاز به گزارش دستی.",
-          en: "Instant single-glance clarity across the whole operation.",
-          tr: "Tüm operasyon için tek bakışta anlık görünürlük."
+          fa: "دید لحظه‌ای ۳۶۰ درجه برای مدیریت در یک نگاه.",
+          en: "Instant 360° operational clarity at a single glance.",
+          tr: "Tek bakışta 360° anlık operasyonel görünürlük."
         }
       },
       {
         id: "totp-qr-attribution",
         category: "loyalty",
         icon: "qr-code",
-        badge: { fa: "ضدتقلب + QR", en: "Anti-Fraud", tr: "Dinamik QR" },
+        badge: { fa: "ضدتقلب ۳۰ ثانیه", en: "30s Crypto QR", tr: "30sn Kripto QR" },
         title: {
-          fa: "کارت وفاداری ۳۰ ثانیه‌ای و ردیابی QR تبلیغات",
-          en: "30s Anti-Fraud Loyalty & Offline QR Tracking",
-          tr: "30sn Kopyalanamaz Sadakat & Saha QR Ölçümleme"
+          fa: "کارت وفاداری Wallet ۳۰ ثانیه‌ای و ردیابی QR محیطی",
+          en: "30s TOTP Loyalty Handshake & Offline Ad ROI",
+          tr: "30sn TOTP Sadakat & Saha Reklam QR Ölçümleme"
         },
-        flow: {
-          inTop: "Wallet / QR", inBot: "Scan at POS",
-          procTop: "Verify Token", procBot: "Device + 30s",
-          gateTop: "Valid", gateBot: "Session?",
-          yesTop: "Apply Discount", yesBot: "Sync POS + CRM",
-          noTop: "Block Reuse", noBot: "Screenshot Deny"
-        },
-        tags: ["30s TOTP", "Apple/Samsung Wallet", "POS Sync", "Ad ROI"],
+        tags: ["RFC 6238 TOTP", "Apple/Samsung Wallet", "POS Sync", "Billboard ROI"],
         problem: {
-          fa: "کدهای تخفیف با اسکرین‌شات پخش می‌شدند و تبلیغات محیطی قابل اندازه‌گیری نبودند.",
-          en: "Discount codes were abused via screenshots, and physical ads lacked ROI tracking.",
-          tr: "İndirim kodları ekran görüntüsüyle paylaşılıyor, saha reklamları ölçülemiyordu."
+          fa: "کدهای تخفیف با اسکرین‌شات کپی می‌شدند و تبلیغات محیطی قابل سنجش نبودند.",
+          en: "Discount codes were abused via screenshots and physical billboards lacked ROI tracking.",
+          tr: "İndirim kodları ekran görüntüsüyle kopyalanıyor, saha reklamları ölçülemiyordu."
         },
         solution: {
-          fa: "کد هر ۳۰ ثانیه تغییر می‌کند و روی گوشی کاربر قفل است؛ اسکن‌های محیطی هم مستقیم به CRM وصل می‌شوند.",
-          en: "Device-locked 30s rotating Wallet codes synced with POS, plus dynamic QR tracking for billboards.",
-          tr: "Cihaz kilitli 30sn değişen cüzdan kodları POS ile, saha QR taramaları ise doğrudan CRM ile eşleşir."
+          fa: "تایید رمزنگاری‌شده ۳۰ ثانیه‌ای با قفل دستگاه و موقعیت مکانی متصل به صندوق + ردیابی مستقیم QR تبلیغات محیطی تا CRM.",
+          en: "Cryptographic 30s rotating Wallet codes locked to the device and synced with POS, plus dynamic QR-to-CRM ad attribution.",
+          tr: "Cihaz kilitli 30sn değişen cüzdan kodları POS ile, saha QR taramaları ise doğrudan CRM ROI takibiyle eşleşir."
         },
         impact: {
-          fa: "حذف ۱۰۰٪ سوءاستفاده از اسکرین‌شات و سنجش دقیق ROI تبلیغات آفلاین.",
-          en: "Zero screenshot fraud and clear Cost-Per-Lead from offline ads.",
-          tr: "Ekran görüntüsü suiistimali sıfırlandı ve saha reklam ROI'si netleşti."
+          fa: "حذف ۱۰۰٪ سوءاستفاده از اسکرین‌شات و محاسبه دقیق ROI تبلیغات آفلاین.",
+          en: "Zero screenshot fraud and exact Cost-Per-Lead from physical placements.",
+          tr: "Ekran görüntüsü suiistimali sıfırlandı ve saha reklam getirisi netleşti."
         }
       },
       {
         id: "infra-wa-gateway",
         category: "infra",
         icon: "server",
-        badge: { fa: "کاهش هزینه SaaS", en: "Self-Hosted", tr: "Düşük Maliyet" },
+        badge: { fa: "۲۵+ کانتینر امن", en: "Zero-Trust Cloud", tr: "Zero-Trust Altyapı" },
         title: {
-          fa: "ارسال اختصاصی کد تایید واتس‌اپ و سرور امن",
-          en: "Private WhatsApp OTP & Encrypted Cloud",
-          tr: "Özel WhatsApp Doğrulama & Güvenli Altyapı"
+          fa: "درگاه اختصاصی WhatsApp OTP و زیرساخت داکر ایزوله",
+          en: "Zero-Trust WA-OTP Gateway & Encrypted Cloud Mesh",
+          tr: "Zero-Trust WA-OTP Gateway & İzole Docker Altyapısı"
         },
-        flow: {
-          inTop: "App Request", inBot: "Send OTP",
-          procTop: "Quota & Rate", procBot: "Security Gate",
-          gateTop: "Within", gateBot: "Limits?",
-          yesTop: "Send via WA", yesBot: "Mask Log + R2",
-          noTop: "Block Abuse", noBot: "Return 429"
-        },
-        tags: ["Docker", "WhatsApp OTP", "Rate Limiting", "Encrypted Backup"],
+        tags: ["Docker Mesh", "Traefik SSL", "Rate Limit 429", "Encrypted R2"],
         problem: {
-          fa: "هزینه‌های ماهانه سرویس‌های پیامکی بالا بود و نیاز به زیرساخت ایزوله با بکاپ مطمئن وجود داشت.",
-          en: "Recurring third-party OTP bills were high and systems needed isolated backups.",
-          tr: "Üçüncü parti doğrulama maliyetleri yüksekti ve izole, yedekli altyapı gerekiyordu."
+          fa: "هزینه‌های ماهانه سرویس‌های پیامکی بالا بود و نیاز به زیرساخت ایزوله با بکاپ خودکار وجود داشت.",
+          en: "Third-party OTP fees kept rising and production apps required strict isolation and backups.",
+          tr: "Üçüncü parti doğrulama maliyetleri yüksekti ve izole, yedekli sunucu altyapısı gerekiyordu."
         },
         solution: {
-          fa: "ساخت درگاه اختصاصی واتس‌اپ با کنترل ترافیک و ثبت امن لاگ‌ها، همراه با بکاپ رمزنگاری‌شده شبانه.",
-          en: "Built a private WhatsApp OTP gateway with rate limits and automated nightly encrypted cloud backups.",
-          tr: "Hız sınırlı özel WhatsApp OTP kapısı ve gece otomatik şifreli bulut yedeklemesi kuruldu."
+          fa: "معماری چندلایه امنیتی از Traefik و سپر Rate Limit تا شبکه ایزوله ۲۵+ کانتینر و بکاپ شبانه رمزنگاری‌شده به Cloudflare R2.",
+          en: "Layered defense from Traefik SSL and 429 rate-limit shield to 25+ isolated containers with nightly encrypted R2 backups.",
+          tr: "Traefik SSL ve hız sınırı kalkanından 25+ izole konteynere ve gece şifreli Cloudflare R2 yedeklemesine kadar katmanlı güvenlik."
         },
         impact: {
-          fa: "حذف قبض‌های ماهانه سرویس‌های ثالث و پایداری کامل سرورها.",
-          en: "Eliminated recurring OTP SaaS fees with 24/7 disaster recovery.",
-          tr: "Aylık OTP faturaları sıfırlandı ve 7/24 kesintisiz yedekli yapı sağlandı."
+          fa: "حذف قبض‌های ماهانه سرویس‌های ثالث و بازیابی خودکار در مواقع بحران.",
+          en: "Zero recurring OTP SaaS bills with automated encrypted disaster recovery.",
+          tr: "Tekrarlayan OTP faturaları sıfırlandı ve tam otomatik felaket kurtarma sağlandı."
         }
       }
     ];
@@ -1079,7 +1259,7 @@
               <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emeraldAccent/10 border border-emeraldAccent/25 text-emeraldAccent shrink-0">${item.badge[currentLang]}</span>
             </div>
 
-            ${renderFlowchartSVG(item.flow)}
+            ${BESPOKE_SVGS[item.id]()}
           </div>
 
           <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
@@ -1151,7 +1331,7 @@
       document.getElementById("modalIconWrap").innerHTML = `<i data-lucide="${item.icon}" class="w-4 h-4"></i>`;
       document.getElementById("modalCategory").textContent = catObj ? catObj[currentLang] : "";
       document.getElementById("modalTitle").textContent = item.title[currentLang];
-      document.getElementById("modalFlowWrap").innerHTML = renderFlowchartSVG(item.flow);
+      document.getElementById("modalFlowWrap").innerHTML = BESPOKE_SVGS[item.id]();
       document.getElementById("modalProblem").textContent = item.problem[currentLang];
       document.getElementById("modalSolution").textContent = item.solution[currentLang];
       document.getElementById("modalImpact").textContent = item.impact[currentLang];
@@ -1209,7 +1389,18 @@
       }, 2600);
     }
 
-    // Smooth Scroll Reveal Observer
+    // Live 30s ticking TOTP animation inside the bespoke Wallet SVG
+    setInterval(() => {
+      const sec = 30 - (Math.floor(Date.now() / 1000) % 30);
+      const width = (sec / 30) * 84;
+      document.querySelectorAll("#svgTotpBar").forEach((bar) => bar.setAttribute("width", width.toFixed(1)));
+      if (sec === 30) {
+        const n = Math.floor(100000 + Math.random() * 900000).toString();
+        const fmt = `${n.slice(0, 3)} ${n.slice(3)}`;
+        document.querySelectorAll("#svgTotpCode").forEach((el) => { el.textContent = fmt; });
+      }
+    }, 1000);
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {

@@ -1634,6 +1634,12 @@ html[lang="fa"] .hub-core-title{max-inline-size:none;letter-spacing:0;font-size:
 .method-case-choices button:focus-visible,.exec-item:focus-visible{outline:2px solid #b4dcff;outline-offset:3px}
 @media(max-width:800px){#methodCaseCopy{min-height:7.5em}}
 @media(prefers-reduced-motion:reduce){.hub-grid [data-cable],.method-case-choices button{transition:none}}
+/* Keep labels readable without changing network routes or controls. */
+#slide-1 .hub-crown .crown-card{justify-content:center;min-block-size:78px;padding:10px 7px;gap:6px}
+#slide-1 .hub-crown .crown-card svg{inline-size:28px;block-size:28px;flex:none}
+#slide-1 .hub-crown .crown-card span{font-size:clamp(.79rem,1.22vw,.96rem);font-weight:700;line-height:1.25;letter-spacing:0;text-transform:none;text-wrap:balance;overflow-wrap:anywhere}
+#slide-1 .hub-right .sys-meta strong{font-size:clamp(.81rem,1.18vw,.94rem);line-height:1.3;white-space:normal;overflow:visible;text-wrap:balance}
+@media(max-width:480px){#slide-1 .hub-crown .crown-card{min-block-size:74px;padding:8px 5px}#slide-1 .hub-crown .crown-card svg{inline-size:24px;block-size:24px}}
 </style>
 </head>
 <body>
@@ -1764,15 +1770,15 @@ SOFTWARE.
             <div class="hub-center">
               <div class="hub-crown">
                 <div class="crown-card" data-cable="p-crown1" data-link-sys="p-sys1,p-sys3,p-sys4" data-tip-key="tipCrown1" tabindex="0" role="button">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#D8B4FE" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                  <svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D8B4FE" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
                   <span data-i18n="cr1">طراحی محصول</span>
                 </div>
                 <div class="crown-card" data-cable="p-crown2" data-link-sys="p-sys2,p-sys5,p-sys6" data-tip-key="tipCrown2" tabindex="0" role="button">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                  <svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
                   <span data-i18n="cr2">داده و اتوماسیون</span>
                 </div>
                 <div class="crown-card" data-cable="p-crown3" data-link-sys="p-sys4,p-sys7" data-tip-key="tipCrown3" tabindex="0" role="button">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F5D061" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F5D061" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                   <span data-i18n="cr3">زیرساخت امن</span>
                 </div>
               </div>
@@ -1782,7 +1788,7 @@ SOFTWARE.
                 <div class="orb-halo" aria-hidden="true"></div>
                 <div class="orb-ring-spin" aria-hidden="true"></div>
                 <div class="core-orb">
-                  <div class="hub-core-title" data-i18n="coreLabel">سیستم اختصاصی</div>
+                  <div class="hub-core-title" data-i18n="coreLabel">ابزار اختصاصی</div>
                 </div>
               </div>
 
@@ -1814,37 +1820,37 @@ SOFTWARE.
             <div class="hub-right">
               <a href="#slide-2" class="sys-node" data-go="1" data-cable="p-sys1" data-tip-key="tipSys1">
                 <span class="sys-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
-                <span class="sys-meta"><strong data-i18n="n1T">پایش سه‌بعدی کارگاه</strong><small data-i18n="n1S">مدل · CAD · پیشرفت طبقات</small></span>
+                <span class="sys-meta"><strong data-i18n="n1T">پایش سه‌بعدی کارگاه</strong></span>
               </a>
 
               <a href="#slide-3" class="sys-node" data-go="2" data-accent="violet" data-cable="p-sys2" data-tip-key="tipSys2">
                 <span class="sys-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-                <span class="sys-meta"><strong data-i18n="n2T">اتاق فرمان زنده</strong><small data-i18n="n2S">فروش · وب · عملیات</small></span>
+                <span class="sys-meta"><strong data-i18n="n2T">اتاق فرمان زنده</strong></span>
               </a>
 
               <a href="#slide-4" class="sys-node" data-go="3" data-accent="gold" data-cable="p-sys3" data-tip-key="tipSys3">
                 <span class="sys-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></span>
-                <span class="sys-meta"><strong data-i18n="n3T">منابع انسانی و گردش کار</strong><small data-i18n="n3S">تأییدها · روال‌ها · اموال</small></span>
+                <span class="sys-meta"><strong data-i18n="n3T">منابع انسانی و گردش کار</strong></span>
               </a>
 
               <a href="#slide-5" class="sys-node" data-go="4" data-accent="gold" data-cable="p-sys4" data-tip-key="tipSys4">
                 <span class="sys-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-                <span class="sys-meta"><strong data-i18n="n4T">بیلبورد تا CRM</strong><small data-i18n="n4S">QR پویا · سنجش کمپین</small></span>
+                <span class="sys-meta"><strong data-i18n="n4T">بیلبورد تا CRM</strong></span>
               </a>
 
               <a href="#slide-6" class="sys-node" data-go="5" data-accent="violet" data-cable="p-sys5" data-tip-key="tipSys5">
                 <span class="sys-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
-                <span class="sys-meta"><strong data-i18n="n5T">دستیار اسناد</strong><small data-i18n="n5S">دانش شرکت · واتس‌اپ</small></span>
+                <span class="sys-meta"><strong data-i18n="n5T">دستیار اسناد</strong></span>
               </a>
 
               <a href="#slide-7" class="sys-node" data-go="6" data-accent="emerald" data-cable="p-sys6" data-tip-key="tipSys6">
                 <span class="sys-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
-                <span class="sys-meta"><strong data-i18n="n6T">هشت حوزهٔ کاری</strong><small data-i18n="n6S">پلتفرم · هوش مصنوعی · وب · زیرساخت</small></span>
+                <span class="sys-meta"><strong data-i18n="n6T">هشت حوزهٔ کاری</strong></span>
               </a>
 
               <a href="#slide-8" class="sys-node" data-go="7" data-accent="emerald" data-cable="p-sys7" data-tip-key="tipSys7">
                 <span class="sys-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-                <span class="sys-meta"><strong data-i18n="n7T">روش کار</strong><small data-i18n="n7S">شناخت · طراحی · تحویل</small></span>
+                <span class="sys-meta"><strong data-i18n="n7T">روش کار</strong></span>
               </a>
             </div>
           </div>
@@ -1930,7 +1936,7 @@ const execWords=[["Dört adımı görün","Önce gerçek iş akışınızı anla
 D.forEach((d,i)=>d.execMore=execWords[i][0]);
 const presentationCopy=[["Sistem ve otomasyon ağı","Çalışma şeklime geç","Gerçek bir süreç örneği","İzin talebi: kayıttan onaya","Portföy · Seçili çalışmalar","Sistem tasarımı ve otomasyon","Yönetim, saha ve müşteri operasyonlarına özel sistemler tasarlıyorum.","Uygulama alanları","Portföyü aç","Portföyü yazdır / PDF kaydet","İzin akışını tasarlarım","Çalışanın isteği kaydettiği, yöneticinin karar verdiği ve iki tarafın da durumu gördüğü bir prototip kurarım.","Çıktı: Ekiple denenecek ilk sürüm.","Ekiple test ederim","Yetkileri, bildirimleri ve onay sorumlusu yokken izlenecek yolu gerçek bir senaryoda kontrol ederiz.","Çıktı: Yayından önce düzeltilecek noktalar.","Devreye alır ve teslim ederim","Onay akışını devreye alır, ekip sorumluluklarını netleştirir ve kullanımı ekibe gösteririm.","Çıktı: Kullanım rehberi ve devir listesi."],["Systems and automation network","Go to how I work","A real workflow example","Leave requests: submission to approval","Portfolio · Selected work","Systems design and automation","I design systems around how management, field and customer-facing teams actually work.","Areas of practice","View portfolio","Print portfolio / Save PDF","I design the approval flow","I prototype how an employee submits a request, a manager decides, and both can see the status.","Deliverable: A first version to try with the team.","I test with the team","We use a real scenario to check permissions, notifications, and what happens when the approver is away.","Deliverable: Changes to make before launch.","I launch and hand over","I launch the approval flow, clarify who owns each step, and show the team how to use it.","Deliverable: A usage guide and handover checklist."],["نقشهٔ سیستم‌ها و اتوماسیون‌ها","رفتن به روش کار","یک مثال از کار واقعی","درخواست مرخصی، از ثبت تا تأیید","پورتفولیو · پروژه‌های منتخب","طراحی و توسعهٔ سیستم‌ها و اتوماسیون‌ها","برای تیم‌های مدیریت، عملیات میدانی و ارتباط با مشتری، متناسب با شیوهٔ کارشان سیستم طراحی می‌کنم.","زمینه‌های همکاری","دیدن پورتفولیو","چاپ پورتفولیو / ذخیرهٔ PDF","مسیر تأیید را طراحی می‌کنم","نمونه‌ای می‌سازم که کارمند درخواست را ثبت کند، مدیر تصمیم بگیرد و هر دو وضعیت را ببینند.","خروجی: نسخهٔ اولیه برای امتحان با تیم.","با تیم آزمایش می‌کنم","در یک سناریوی واقعی، دسترسی‌ها، اعلان‌ها و مسیر جایگزین در غیاب مسئول تأیید را بررسی می‌کنیم.","خروجی: فهرست اصلاحات پیش از راه‌اندازی.","راه‌اندازی و تحویل می‌دهم","فرایند را راه می‌اندازم، مسئولیت هر مرحله را روشن می‌کنم و شیوهٔ استفاده را به تیم نشان می‌دهم.","خروجی: راهنمای استفاده و چک‌لیست تحویل."]];
 D.forEach((d,i)=>{const p=presentationCopy[i];["networkTitle","toMethod","methodExample","methodExampleTitle","pdfLabel","pdfRole","pdfLead","pdfAreas","pdfSite","print"].forEach((k,j)=>d[k]=p[j]);d.pdfView=["Projeyi inceleyin","View case study","دیدن جزئیات پروژه"][i];d.steps=[[d.methodH0,d.methodP0,d.methodOut0],p.slice(10,13),p.slice(13,16),p.slice(16,19)];});
-D.forEach((d,i)=>{[d.coreLabel,d.coreAction,d.caseChoices,d.methodExample]=[["Özel Sistem","Bağlantıları göster","Örnek seçin","Gerçek proje örneği"],["Bespoke System","Show connections","Choose an example","From a real project"],["سیستم اختصاصی","نمایش ارتباط‌ها","انتخاب نمونه","نمونه‌ای از پروژه‌های واقعی"]][i];});
+D.forEach((d,i)=>{[d.coreLabel,d.coreAction,d.caseChoices,d.methodExample]=[["Özel Araç","Bağlantıları göster","Örnek seçin","Gerçek proje örneği"],["Bespoke Tool","Show connections","Choose an example","From a real project"],["ابزار اختصاصی","نمایش ارتباط‌ها","انتخاب نمونه","نمونه‌ای از پروژه‌های واقعی"]][i];});
 const locale=()=>{const x=new URL(location.href).searchParams.get("lang");return langs.includes(x)?x:"fa"};
 let lang=locale(),at=0,selection=null,paused=false,lb=null,focusBack=null,toastTimer,queued=false;
 const tr=()=>D[langs.indexOf(lang)], pad=n=>String(n).padStart(2,"0"),still=()=>paused||reduce.matches;

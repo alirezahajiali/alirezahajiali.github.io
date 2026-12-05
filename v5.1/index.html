@@ -1616,6 +1616,24 @@ html[dir="rtl"] .progress-bar{transform-origin:right center}
  #printPortfolio .pdf-contact{margin-block:2mm 4mm}
 }
 
+/* Linked previews and the method examples. */
+#slide-1 .core-orb{padding:22px;box-sizing:border-box}
+.hub-core-title{color:#f6f8ff;max-inline-size:8ch;text-align:center;text-wrap:balance;font-size:clamp(1.55rem,3.6vw,2.75rem);font-weight:800;line-height:1.13;letter-spacing:-.035em}
+html[lang="fa"] .hub-core-title{max-inline-size:none;letter-spacing:0;font-size:clamp(1.82rem,3.7vw,2.8rem);line-height:1.27}
+.hub-grid [data-cable]{cursor:pointer;transition:border-color .32s,background .32s,box-shadow .35s,transform .25s}
+.hub-grid [data-cable].guided-node{border-color:#9ad9ff;box-shadow:0 0 0 1px #93caff72,0 0 26px #579bff65;background-color:#182849}
+.hub-grid [data-cable]:focus-visible,#coreOrbBtn:focus-visible{outline:2px solid #c5e7ff;outline-offset:4px}
+#coreOrbBtn:focus-visible{border-radius:50%}
+.method-example{display:flex;flex-direction:column;gap:11px}
+.method-example-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.method-example-head .idx{font-size:.72rem;white-space:nowrap}
+#methodCaseCopy{flex:1;min-height:9.8em}
+.method-case-choices{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.method-case-choices button{appearance:none;background:#121d35;border:1px solid #3d4d78;border-radius:100px;color:#e1ecff;padding:5px 10px;min-height:35px;font:inherit;font-weight:700;font-size:.76rem;cursor:pointer;transition:background .25s,border-color .25s}
+.method-case-choices button[aria-pressed="true"],.method-case-choices button:hover{border-color:#87c7ff;background:#22385b;color:#fff}
+.method-case-choices button:focus-visible,.exec-item:focus-visible{outline:2px solid #b4dcff;outline-offset:3px}
+@media(max-width:800px){#methodCaseCopy{min-height:7.5em}}
+@media(prefers-reduced-motion:reduce){.hub-grid [data-cable],.method-case-choices button{transition:none}}
 </style>
 </head>
 <body>
@@ -1760,14 +1778,11 @@ SOFTWARE.
               </div>
 
               <!-- CLICKABLE CENTRAL CORE ORB (Triggers full network pulse!) -->
-              <div class="core-orb-wrap" id="coreOrbBtn" tabindex="0" role="button" title="Pulse Architecture">
+              <div class="core-orb-wrap" id="coreOrbBtn" tabindex="0" role="button" aria-label="نمایش ارتباط‌ها">
                 <div class="orb-halo" aria-hidden="true"></div>
                 <div class="orb-ring-spin" aria-hidden="true"></div>
                 <div class="core-orb">
-                  <img src="../favicon.svg" alt="Alireza Core Emblem" class="core-emblem" />
-                  <div class="core-name">ALIREZA</div>
-                  <div class="core-role" data-i18n="orbRole">سیستم‌های اختصاصی</div>
-                  <div class="core-meta">DESIGN · BUILD · RUN</div>
+                  <div class="hub-core-title" data-i18n="coreLabel">سیستم اختصاصی</div>
                 </div>
               </div>
 
@@ -1844,7 +1859,7 @@ SOFTWARE.
 
           <h1 class="hero-headline" data-i18n="coverTitle">سیستم باید با کار تیم شما جور دربیاید، <strong>نه برعکس.</strong></h1>
           <p class="hero-subline" data-i18n="coverSub">به‌جای شروع از یک قالب آماده، برای شناخت کار تیم شما وقت می‌گذارم. بعد ابزاری طراحی می‌کنم که مراحل اضافه را کم کند، جلوی خطاهای تکراری را بگیرد و از داده‌هایتان محافظت کند.</p>
-        </div><div class="method-workshop anim-2"><div class="method-example"><div class="eyebrow" data-i18n="methodExample">یک مثال از کار واقعی</div><h2 data-i18n="methodExampleTitle">درخواست مرخصی، از ثبت تا تأیید</h2><p data-i18n="methodIntro">اول مسیر درخواست را با تیم بررسی می‌کنم.</p></div><div class="exec-dock" role="region" aria-labelledby="execHeading">
+        </div><div class="method-workshop anim-2"><div class="method-example"><div class="method-example-head"><div class="eyebrow" data-i18n="methodExample">نمونه‌ای از پروژه‌های واقعی</div><bdi id="methodCaseCount" class="idx">01 / 03</bdi></div><div id="methodCaseCopy"><h2>پیدا کردن طبقه‌ای که کارش عقب افتاده</h2><p>روی مدل، تیم مستقیم سراغ طبقه‌ای می‌رود که کارش عقب افتاده است.</p></div><div class="method-case-choices" id="methodCaseChoices" role="group" aria-label="انتخاب نمونه"><button type="button" data-method-case="0" aria-pressed="true">کارگاه</button><button type="button" data-method-case="1" aria-pressed="false">کمپین میدانی</button><button type="button" data-method-case="2" aria-pressed="false">اتاق فرمان</button></div></div><div class="exec-dock" role="region" aria-labelledby="execHeading">
                 <div class="exec-head"><h2 id="execHeading" class="exec-title" data-i18n="execTitle">روش کار من</h2>
                   </div>
                 <div class="exec-row">
@@ -1915,6 +1930,7 @@ const execWords=[["Dört adımı görün","Önce gerçek iş akışınızı anla
 D.forEach((d,i)=>d.execMore=execWords[i][0]);
 const presentationCopy=[["Sistem ve otomasyon ağı","Çalışma şeklime geç","Gerçek bir süreç örneği","İzin talebi: kayıttan onaya","Portföy · Seçili çalışmalar","Sistem tasarımı ve otomasyon","Yönetim, saha ve müşteri operasyonlarına özel sistemler tasarlıyorum.","Uygulama alanları","Portföyü aç","Portföyü yazdır / PDF kaydet","İzin akışını tasarlarım","Çalışanın isteği kaydettiği, yöneticinin karar verdiği ve iki tarafın da durumu gördüğü bir prototip kurarım.","Çıktı: Ekiple denenecek ilk sürüm.","Ekiple test ederim","Yetkileri, bildirimleri ve onay sorumlusu yokken izlenecek yolu gerçek bir senaryoda kontrol ederiz.","Çıktı: Yayından önce düzeltilecek noktalar.","Devreye alır ve teslim ederim","Onay akışını devreye alır, ekip sorumluluklarını netleştirir ve kullanımı ekibe gösteririm.","Çıktı: Kullanım rehberi ve devir listesi."],["Systems and automation network","Go to how I work","A real workflow example","Leave requests: submission to approval","Portfolio · Selected work","Systems design and automation","I design systems around how management, field and customer-facing teams actually work.","Areas of practice","View portfolio","Print portfolio / Save PDF","I design the approval flow","I prototype how an employee submits a request, a manager decides, and both can see the status.","Deliverable: A first version to try with the team.","I test with the team","We use a real scenario to check permissions, notifications, and what happens when the approver is away.","Deliverable: Changes to make before launch.","I launch and hand over","I launch the approval flow, clarify who owns each step, and show the team how to use it.","Deliverable: A usage guide and handover checklist."],["نقشهٔ سیستم‌ها و اتوماسیون‌ها","رفتن به روش کار","یک مثال از کار واقعی","درخواست مرخصی، از ثبت تا تأیید","پورتفولیو · پروژه‌های منتخب","طراحی و توسعهٔ سیستم‌ها و اتوماسیون‌ها","برای تیم‌های مدیریت، عملیات میدانی و ارتباط با مشتری، متناسب با شیوهٔ کارشان سیستم طراحی می‌کنم.","زمینه‌های همکاری","دیدن پورتفولیو","چاپ پورتفولیو / ذخیرهٔ PDF","مسیر تأیید را طراحی می‌کنم","نمونه‌ای می‌سازم که کارمند درخواست را ثبت کند، مدیر تصمیم بگیرد و هر دو وضعیت را ببینند.","خروجی: نسخهٔ اولیه برای امتحان با تیم.","با تیم آزمایش می‌کنم","در یک سناریوی واقعی، دسترسی‌ها، اعلان‌ها و مسیر جایگزین در غیاب مسئول تأیید را بررسی می‌کنیم.","خروجی: فهرست اصلاحات پیش از راه‌اندازی.","راه‌اندازی و تحویل می‌دهم","فرایند را راه می‌اندازم، مسئولیت هر مرحله را روشن می‌کنم و شیوهٔ استفاده را به تیم نشان می‌دهم.","خروجی: راهنمای استفاده و چک‌لیست تحویل."]];
 D.forEach((d,i)=>{const p=presentationCopy[i];["networkTitle","toMethod","methodExample","methodExampleTitle","pdfLabel","pdfRole","pdfLead","pdfAreas","pdfSite","print"].forEach((k,j)=>d[k]=p[j]);d.pdfView=["Projeyi inceleyin","View case study","دیدن جزئیات پروژه"][i];d.steps=[[d.methodH0,d.methodP0,d.methodOut0],p.slice(10,13),p.slice(13,16),p.slice(16,19)];});
+D.forEach((d,i)=>{[d.coreLabel,d.coreAction,d.caseChoices,d.methodExample]=[["Özel Sistem","Bağlantıları göster","Örnek seçin","Gerçek proje örneği"],["Bespoke System","Show connections","Choose an example","From a real project"],["سیستم اختصاصی","نمایش ارتباط‌ها","انتخاب نمونه","نمونه‌ای از پروژه‌های واقعی"]][i];});
 const locale=()=>{const x=new URL(location.href).searchParams.get("lang");return langs.includes(x)?x:"fa"};
 let lang=locale(),at=0,selection=null,paused=false,lb=null,focusBack=null,toastTimer,queued=false;
 const tr=()=>D[langs.indexOf(lang)], pad=n=>String(n).padStart(2,"0"),still=()=>paused||reduce.matches;
@@ -1939,6 +1955,7 @@ function buildCaseFlow(figure){
 }
 
 function syncMotion(){
+ syncGuided();syncWork();
  document.documentElement.classList.toggle("v51-still",still()||document.hidden);
  const control=$("#motionToggle"),label=tr()[paused?"motionOn":"motionOff"];control.title=label;control.setAttribute("aria-label",label);control.hidden=reduce.matches;control.querySelector("path").setAttribute("d",paused?"m8 5 11 7-11 7z":"M9 5v14m6-14v14");
  const svg=$("#hubCables");if(still()||document.hidden||at!==0)svg.pauseAnimations?.();else svg.unpauseAnimations?.();
@@ -2014,18 +2031,78 @@ function contact(){const d=tr(),name=selection?d["case"+selection+"f1"]:null,n=$
  $("#linkWhatsApp").href="https://wa.me/905522799007?text="+encodeURIComponent(msg);$("#linkEmail").href="mailto:alirezahajiali@gmail.com?subject="+encodeURIComponent(d.msgSub)+"&body="+encodeURIComponent(msg)}
 $("#idea51").oninput=contact;
 const cables=$$("#hubCables .cable-path,#hubCables .cable-dash"),nodes=$$(".sys-node"),orb=$("#coreOrbBtn");let active=null,timer;
-let workStep=0;
-function renderWork(){const d=tr(),steps=d.steps,info=steps[workStep];$$("[data-exec-step]").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===workStep)));[...$("#execDetail").children].forEach((el,i)=>el.textContent=info[i]);}
-$$("[data-exec-step]").forEach((b,i)=>b.onclick=()=>{workStep=i;renderWork()});
-
-function hub(e){const paths=e?new Set([e.dataset.cable,...(e.dataset.linkSys||"").split(",")]):null;cables.forEach(x=>{x.classList.toggle("highlight",!!paths?.has(x.id));x.classList.toggle("dimmed",!!paths&&!paths.has(x.id))});nodes.forEach(x=>x.classList.toggle("lit",!!paths?.has(x.dataset.cable)));$("#hubTipText").textContent=e?(tr()[e.dataset.tipKey]||tr().tipDefault):tr().tipDefault;}
-$$("[data-cable]").forEach(e=>{
- e.onmouseenter=()=>{if(!active)hub(e)};e.onmouseleave=()=>{if(!active)hub(null)};e.onfocus=()=>{if(!active)hub(e)};
- if(e.matches("a"))return;e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-pressed","false");
- e.onclick=()=>{const old=active;active=active===e?null:e;old?.setAttribute("aria-pressed","false");active?.setAttribute("aria-pressed","true");hub(active)};
- if(!e.matches("button"))e.onkeydown=x=>{if(x.key==="Enter"||x.key===" "){x.preventDefault();e.click()}};
+const practiceCases=[{"project":2,"entries":[["Şantiye","Gecikmenin hangi katta başladığını görmek","Raporlar blok bazında geliyorsa, tek bir dairenin geciken işini bulmak için dosya dosya dolaşmak gerekir. Modelde ekip doğrudan o kata iner.",[["Raporun izini sürerim","Bir katın ilerleme bilgisini sahadan yönetim ekranına kadar takip ederim. Aynı bilginin hangi dosyalarda tekrarlandığını çıkarırım.","Çıktı: Blok, kat ve iş kalemi haritası."],["Modeli iş kalemlerine bağlarım","3B blokları ve CAD planlarını katlara ayırır, açık işleri ilgili kata bağlarım.","Çıktı: Kattan iş listesine inilebilen prototip."],["Bir gecikmeyi birlikte buluruz","Ekibe gerçek bir gecikme örneği veririm. Rapora dönmeden doğru bloğu, katı ve açık işi bulabildiklerini kontrol ederiz.","Çıktı: Düzeltilmesi gereken gezinme ve filtreler."],["Takibi sahaya devrederim","Ekibin günlük güncellemeyi nerede yapacağını ve yönetimin geçmiş ilerlemeyi nasıl karşılaştıracağını netleştiririm.","Çıktı: Güncelleme düzeni ve ilerleme geçmişi."]]],["Construction","Finding the floor where work fell behind","When progress is reported by block, tracking down a delayed job on one floor can mean opening several files. The model takes the team straight to that floor.",[["I follow the report","I trace a floor update from the site to the manager’s view and find where the same detail is entered twice.","Deliverable: A map of blocks, floors, and work items."],["I connect the model to open work","I break the 3D blocks and CAD drawings down by floor and attach each open job to its location.","Deliverable: A prototype that goes from floor to work list."],["We look up a real delay","The team tries to find the block, floor, and open job without returning to the old reports.","Deliverable: Navigation and filters to refine."],["I hand over daily tracking","I show where site staff update progress and how managers compare it over time.","Deliverable: An update routine and a progress history."]]],["کارگاه","پیدا کردن طبقه‌ای که کارش عقب افتاده","وقتی گزارش‌ها در سطح بلوک‌اند، پیدا کردن یک کار عقب‌افتاده ممکن است چند فایل بخواهد. روی مدل، تیم مستقیم سراغ همان طبقه می‌رود.",[["مسیر گزارش را دنبال می‌کنم","گزارش پیشرفت یک طبقه را از کارگاه تا صفحهٔ مدیر دنبال می‌کنم تا ببینم اطلاعات کجا دوباره وارد می‌شود.","خروجی: نقشهٔ بلوک‌ها، طبقات و کارهای اجرایی."],["مدل را به کارهای باز وصل می‌کنم","مدل سه‌بعدی و پلان CAD را به طبقات تقسیم می‌کنم و هر کار باز را به محلش وصل می‌کنم.","خروجی: نمونه‌ای که از طبقه به فهرست کارهایش می‌رسد."],["یک تأخیر واقعی را پیدا می‌کنیم","تیم امتحان می‌کند که بدون رجوع به گزارش قدیمی، بلوک، طبقه و کار عقب‌افتاده را پیدا کند.","خروجی: اصلاح مسیر دسترسی و فیلترها."],["پیگیری روزانه را تحویل می‌دهم","مشخص می‌کنم تیم کارگاه پیشرفت را کجا ثبت کند و مدیریت چطور تغییرات را در طول زمان ببیند.","خروجی: روال به‌روزرسانی و سابقهٔ پیشرفت."]]]]},{"project":1,"entries":[["Saha kampanyası","Hangi billboard talep getirdi?","İki billboard aynı sayfaya yönlendirse bile satış ekibi hangi konumun talep getirdiğini bilmek ister. Üstelik kampanya değişince afiş yeniden basılmamalı.",[["Sokaktan CRM’e kadar izlerim","Bir QR taramasını form ve CRM kaydına kadar takip eder, kaynak bilgisinin nerede kaybolduğunu bulurum.","Çıktı: Ölçülecek temas noktaları."],["Her konuma ayrı iz bırakırım","Her yerleşime kendi QR adresini veririm. İlgili CRM kaydı, bu adresin kampanya bilgisiyle eşleşir.","Çıktı: Konum bazında ölçüm prototipi."],["Gerçek telefonlarla deneriz","Farklı telefonlarla kodu tarar, yönlendirmeyi değiştirir ve kaynağın CRM’de doğru kaldığını kontrol ederiz.","Çıktı: Baskı ve yönlendirme kontrol listesi."],["Değişiklik yetkisini ekibe bırakırım","Ekip yeni baskı almadan hedef sayfayı değiştirir ve kayıtları konuma göre karşılaştırır.","Çıktı: Kampanya yönetimi ve kaynak raporu."]]],["Field campaigns","Which billboard brought in the lead?","Two billboards may send people to the same page, but the sales team still needs to know which location drove the inquiry. New campaigns shouldn’t require new prints.",[["I trace the path from scan to CRM","I follow a scan through the form to its CRM record and identify where the source is lost.","Deliverable: A map of points to measure."],["I give each location a distinct link","Each placement gets its own QR address. The CRM record carries the campaign source from that address.","Deliverable: A prototype for location-level attribution."],["We test it on real phones","We scan from several phones, change the destination, and check that the original source is still correct in the CRM.","Deliverable: A print and redirect checklist."],["I hand campaign controls to the team","The team can change the destination without a reprint and compare leads by placement.","Deliverable: Campaign controls and a source report."]]],["کمپین میدانی","کدام بیلبورد مشتری آورد؟","حتی اگر دو بیلبورد به یک صفحه وصل باشند، تیم فروش باید بداند هر درخواست از کدام محل آمده. تغییر کمپین هم نباید به معنی چاپ دوباره باشد.",[["از اسکن تا ثبت در CRM را بررسی می‌کنم","یک اسکن را تا فرم و ثبت درخواست دنبال می‌کنم تا معلوم شود منبع مراجعه کجا گم می‌شود.","خروجی: نقشهٔ نقاطی که باید اندازه‌گیری شوند."],["به هر محل یک نشانی می‌دهم","برای هر تابلو نشانی QR جدا می‌گذارم تا درخواست در CRM با همان محل و کمپین ثبت شود.","خروجی: نمونهٔ قابل‌آزمایش برای ردیابی بر اساس محل."],["با گوشی واقعی امتحان می‌کنیم","کد را با چند گوشی اسکن می‌کنیم، مقصد را عوض می‌کنیم و می‌بینیم منبع در CRM درست مانده یا نه.","خروجی: چک‌لیست چاپ و تغییر مقصد."],["مدیریت کمپین را به تیم می‌سپارم","تیم می‌تواند مقصد را بدون چاپ دوباره عوض کند و درخواست‌ها را به تفکیک محل ببیند.","خروجی: پنل کمپین و گزارش منبع درخواست‌ها."]]]]},{"project":5,"entries":[["Yönetim ekranı","Bir ekran, aynı güncel tablo","Satış, web ve operasyon ayrı panellerdeyse toplantı güncel sayıları aramakla başlar. Amaç daha çok grafik değil, önce neye bakılması gerektiğini göstermektir.",[["Kararları takip ederim","Yöneticilerin hangi sorular için hangi ekranlara gittiğini ve hangi verinin gerçekten karar değiştirdiğini çıkarırım.","Çıktı: Gösterilecek sinyaller ve kaynakları."],["Tek ekranın önceliklerini kurarım","CRM taleplerini, web trafiğini ve operasyon bilgisini aynı görünümde önceliğe göre yerleştiririm.","Çıktı: Yönetim ekranının ilk sürümü."],["Bir kaynak gecikince ne olduğunu deneriz","Verinin yenilenmesini ve gecikmesini kontrol eder, ekranın eski veriyi yeniymiş gibi göstermemesini test ederiz.","Çıktı: Yenilenme ve hata durumları listesi."],["Ekranı gerçek ortama taşırım","Ofis ekranında uzaktan okunurluğu ve kesintisiz görüntülemeyi kontrol ederim.","Çıktı: Ofiste kullanılabilir canlı yönetim ekranı."]]],["Live dashboard","One screen, one current view","When sales, web, and operations have separate dashboards, meetings start by hunting for current numbers. The point is not more charts, but a clear view of what needs attention.",[["I start with decisions","I map which screens managers consult for each question, and which signals actually change what they do.","Deliverable: A list of decision signals and their sources."],["I prioritise a single view","I bring CRM leads, web traffic, and operations into one view ordered by what needs attention.","Deliverable: A first version of the command wall."],["We test late and missing updates","We check how the display refreshes and how it signals when a source is no longer current.","Deliverable: Expected behaviour for stale or missing data."],["I deploy it on the office display","I check that the display stays readable from across the room and can run without manual refreshes.","Deliverable: A live dashboard the team can use in the office."]]],["اتاق فرمان","آخرین وضعیت، روی یک صفحهٔ مشترک","وقتی فروش، وب و عملیات هرکدام پنل جدا دارند، جلسه با جست‌وجوی آخرین اعداد شروع می‌شود. هدف نمودار بیشتر نیست؛ معلوم است کدام موضوع الآن نیاز به پیگیری دارد.",[["از تصمیم‌های مدیریت شروع می‌کنم","بررسی می‌کنم مدیرها برای هر سؤال سراغ کدام پنل می‌روند و کدام داده واقعاً تصمیمشان را تغییر می‌دهد.","خروجی: فهرست داده‌های لازم و منبع هرکدام."],["اطلاعات را بر اساس اولویت می‌چینم","سرنخ‌های CRM، ترافیک وب و وضعیت عملیات را بر اساس اولویت در یک نما کنار هم می‌گذارم.","خروجی: نسخهٔ اول اتاق فرمان."],["دادهٔ دیررس را هم امتحان می‌کنیم","بررسی می‌کنیم صفحه چطور به‌روز می‌شود و وقتی داده‌ای نرسیده، اطلاعات قدیمی را چطور مشخص می‌کند.","خروجی: رفتار مشخص در صورت تأخیر یا قطع داده."],["روی نمایشگر دفتر راه‌اندازی می‌کنم","خوانایی از فاصلهٔ معمول و به‌روزرسانی بدون نیاز به رفرش دستی را در خود دفتر بررسی می‌کنم.","خروجی: داشبورد زندهٔ قابل‌استفاده در دفتر."]]]]}];
+const method=$(".method-workshop"),methodDock=$(".exec-dock"),methodActions=$(".v51-method-actions");
+const caseButtons=$$("[data-method-case]"),stepButtons=$$("[data-exec-step]");
+let workStep=0,workCase=Math.floor(Math.random()*practiceCases.length),workTimer=0,workOnscreen=false,workHover=false;
+try{const key="portfolio:v51:last-example",saved=localStorage.getItem(key),prev=Number(saved);if(saved!==null&&Number.isInteger(prev)&&prev>=0&&prev<practiceCases.length)workCase=(prev+1)%practiceCases.length;localStorage.setItem(key,String(workCase));}catch{}
+function sectionFade(el){if(!still()&&el.animate){el.getAnimations().forEach(a=>a.cancel());el.animate([{opacity:.62,transform:"translateY(3px)"},{opacity:1,transform:"translateY(0)"}],{duration:240,easing:"ease-out"});}}
+function renderWork(full=true,animate=false,announce=false){
+ const d=tr(),idx=langs.indexOf(lang),example=practiceCases[workCase],localized=example.entries[idx],info=localized[3][workStep];
+ if(full){
+  const copy=$("#methodCaseCopy");copy.querySelector("h2").textContent=localized[1];copy.querySelector("p").textContent=localized[2];
+  $("#methodCaseCount").textContent=pad(workCase+1)+" / "+pad(practiceCases.length);
+  $("#methodCaseChoices").setAttribute("aria-label",d.caseChoices);
+  caseButtons.forEach((b,i)=>{b.textContent=practiceCases[i].entries[idx][0];b.setAttribute("aria-pressed",String(i===workCase));});
+  const link=$(".v51-jump",methodActions);link.href="#project-"+example.project;link.textContent=d.pdfView+" ↗";
+  if(animate)sectionFade(copy);
+ }
+ stepButtons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===workStep)));
+ const detail=$("#execDetail");detail.setAttribute("aria-live",announce?"polite":"off");
+ [...detail.children].forEach((el,i)=>el.textContent=info[i]);
+ if(animate)sectionFade(detail);
+}
+const clearWork=()=>{clearTimeout(workTimer);workTimer=0;};
+function workAllowed(){return !still()&&!document.hidden&&at===1&&workOnscreen&&!workHover&&!method.contains(document.activeElement)&&!methodActions.contains(document.activeElement);}
+function syncWork(){
+ if(!workAllowed()){clearWork();return;}
+ if(workTimer)return;
+ workTimer=setTimeout(()=>{workTimer=0;if(!workAllowed())return;workStep=(workStep+1)%stepButtons.length;const next=workStep===0;if(next)workCase=(workCase+1)%practiceCases.length;renderWork(next,true);syncWork();},6500);
+}
+const workView=new IntersectionObserver(([e])=>{workOnscreen=e.isIntersecting&&e.intersectionRatio>=.36;syncWork()},{threshold:[0,.36]});workView.observe(methodDock);
+stepButtons.forEach((b,i)=>b.onclick=()=>{clearWork();workStep=i;renderWork(false,true,true);syncWork()});
+caseButtons.forEach((b,i)=>b.onclick=()=>{clearWork();workCase=i;workStep=0;renderWork(true,true,true);syncWork()});
+[method,methodActions].forEach(el=>{
+ el.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){workHover=true;syncWork();}});
+ el.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){workHover=false;syncWork();}});
+ el.addEventListener("focusin",syncWork);
+ el.addEventListener("focusout",()=>queueMicrotask(syncWork));
 });
-orb.onclick=()=>{clearTimeout(timer);active?.setAttribute("aria-pressed","false");active=null;hub(null);cables.forEach(x=>x.classList.add("highlight"));nodes.forEach(x=>x.classList.add("lit"));$("#hubTipText").textContent=tr().tipOrb;if(!still())orb.classList.add("surge");timer=setTimeout(()=>{orb.classList.remove("surge");hub(active)},1200)};
+const hubCards=$$("#hubStage [data-cable]");
+const guidedOrder=["p-openai","p-claude","p-gemini","p-crown1","p-crown2","p-crown3","p-sys1","p-sys2","p-sys3","p-sys4","p-sys5","p-sys6","p-sys7"].map(k=>hubCards.find(c=>c.dataset.cable===k)).filter(Boolean);
+const visibleCards=new Set();let guided=null,hubHover=null,hubFocus=null,hubTouched=false,hubTimer=0,hubAt=-1;
+function hub(e){
+ const paths=e?new Set(e===guided?[e.dataset.cable]:[e.dataset.cable,...(e.dataset.linkSys||"").split(",")]):null;
+ cables.forEach(x=>{x.classList.toggle("highlight",!!paths?.has(x.id));x.classList.toggle("dimmed",!!paths&&!paths.has(x.id));});
+ nodes.forEach(x=>x.classList.toggle("lit",!!paths?.has(x.dataset.cable)));
+ hubCards.forEach(x=>x.classList.toggle("guided-node",x===e&&x===guided));
+ $("#hubTipText").textContent=e?(tr()[e.dataset.tipKey]||tr().tipDefault):tr().tipDefault;
+}
+const showHub=()=>hub(active||hubHover||hubFocus||guided);
+function syncGuided(){
+ const allowed=!still()&&!document.hidden&&at===0&&!hubTouched&&!hubHover&&!hubFocus&&visibleCards.size;
+ if(!allowed){clearTimeout(hubTimer);hubTimer=0;if(guided){guided=null;showHub();}return;}
+ if(guided&&!visibleCards.has(guided)){guided=null;showHub();}
+ if(hubTimer)return;
+ hubTimer=setTimeout(()=>{
+  hubTimer=0;
+  for(let i=0;i<guidedOrder.length;i++){hubAt=(hubAt+1)%guidedOrder.length;if(visibleCards.has(guidedOrder[hubAt])){guided=guidedOrder[hubAt];break;}}
+  showHub();syncGuided();
+ },guided?2450:1050);
+}
+const cardView=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting&&e.intersectionRatio>=.65?visibleCards.add(e.target):visibleCards.delete(e.target));syncGuided();},{threshold:[0,.65]});
+hubCards.forEach(e=>{
+ cardView.observe(e);
+ e.onmouseenter=()=>{hubHover=e;syncGuided();showHub();};
+ e.onmouseleave=()=>{hubHover=null;showHub();syncGuided();};
+ e.onfocus=()=>{hubFocus=e;syncGuided();showHub();};
+ e.onblur=()=>{hubFocus=null;showHub();syncGuided();};
+ if(e.matches("a")){e.addEventListener("click",()=>{hubTouched=true;syncGuided();});return;}
+ e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-pressed","false");
+ e.onclick=()=>{hubTouched=true;const old=active;active=active===e?null:e;old?.setAttribute("aria-pressed","false");active?.setAttribute("aria-pressed","true");syncGuided();showHub();};
+ e.onkeydown=x=>{if(x.key==="Enter"||x.key===" "){x.preventDefault();e.click()}};
+});
+orb.onclick=()=>{hubTouched=true;syncGuided();clearTimeout(timer);active?.setAttribute("aria-pressed","false");active=null;hub(null);cables.forEach(x=>x.classList.add("highlight"));nodes.forEach(x=>x.classList.add("lit"));$("#hubTipText").textContent=tr().tipOrb;if(!still())orb.classList.add("surge");timer=setTimeout(()=>{orb.classList.remove("surge");showHub();},1200)};
 orb.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();orb.click()}};
 const hero=$("#slide-1"),spot=$("#heroSpotlight"),stage=$("#hubStage");
 
@@ -2106,7 +2183,7 @@ function apply(l,save=true){lang=l;const d=tr();document.documentElement.lang=l;
  $$("[data-lang]").forEach(x=>{const p=x.dataset.lang===l;x.classList.toggle("active",p);x.setAttribute("aria-pressed",String(p))});$(".lang-pill").setAttribute("aria-label",d.lang);$(".chapter-controls").setAttribute("aria-label",navLabels[langs.indexOf(l)][0]);
  for(const [id,label] of [["btnPrevSlide",d.prev],["btnNextSlide",d.next],["btnPrint",d.print],["lbClose",d.close],["lbPrev",d.prev],["lbNext",d.next]])$("#"+id).setAttribute("aria-label",label);
  rails.forEach((x,i)=>{const label=pad(i+1)+" · "+d.rail[i];x.dataset.label=label;x.setAttribute("aria-label",label)});
- $("#idea51").placeholder=d.placeholder;galleries.forEach(g=>gallery(g,g.index));hub(active);renderWork();$(".hub-next").setAttribute("aria-label",d.toMethod);$("#btnPrintBottom").textContent=d.print;contact();renderPrint();update(at);syncMotion();queueHubLayout();if(save){const u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}
+ $("#idea51").placeholder=d.placeholder;galleries.forEach(g=>gallery(g,g.index));showHub();renderWork();orb.setAttribute("aria-label",d.coreAction);$(".hub-next").setAttribute("aria-label",d.toMethod);$("#btnPrintBottom").textContent=d.print;contact();renderPrint();update(at);syncMotion();queueHubLayout();if(save){const u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}
 }
 $$("[data-lang]").forEach(x=>x.onclick=()=>apply(x.dataset.lang));$("#motionToggle").onclick=()=>{paused=!paused;syncMotion()};reduce.addEventListener("change",syncMotion);document.addEventListener("visibilitychange",syncMotion);
 for(const id of ["btnPrint","btnPrintBottom"])$("#"+id).onclick=async()=>{await document.fonts?.ready;window.print()};

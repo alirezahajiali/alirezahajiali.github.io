@@ -1517,6 +1517,18 @@ html[lang="fa"] .exec-arrow{transform:scaleX(-1)}
 .cable-documents{stroke-width:2.7;opacity:.93}
 .cable-documents.highlight{stroke-width:4.5;opacity:1}
 .ai-node[aria-pressed="true"]{border-color:#ffd39c;background:#182139}
+
+
+/* Keep first-chapter navigation in the introduction, outside the telemetry bar. */
+.hero-controls{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:12px}
+.hero-controls .hero-kicker{grid-column:2;margin-block-end:0}
+.hub-step-slot{grid-column:3;min-height:44px;display:flex;justify-content:end}
+.hub-step-slot .deck-stepper{position:static;align-self:center;box-shadow:0 8px 24px #0004}
+.hero-controls>.hero-kicker{justify-self:center}
+#slide-1 .hub-stat-pills{flex-wrap:wrap;gap:8px 12px;max-width:100%;min-width:0}
+.step-counter,#whisperNum{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+@media(max-width:680px){.hero-controls{display:flex;align-items:center;justify-content:center;gap:5px 10px;flex-wrap:wrap}.hub-step-slot{min-height:42px}}
+@media print{.hero-controls{display:block}.hub-step-slot{display:none}}
 </style>
 </head>
 <body>
@@ -1587,16 +1599,7 @@ SOFTWARE.
     <button class="rail-dot" data-idx="9" data-label="10"></button>
   </nav>
 
-  <!-- Floating Keynote Page-by-Page Transition Stepper -->
-  <div class="deck-stepper" aria-label="Slide navigation">
-    <button class="step-btn" id="btnPrevSlide" aria-label="Previous slide" disabled>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-    </button>
-    <span class="step-counter" id="stepCounter">01 / 10</span>
-    <button class="step-btn" id="btnNextSlide" aria-label="Next slide">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-    </button>
-  </div>
+  <div id="floatingSteps"></div>
 
   <main id="deck">
 
@@ -1608,10 +1611,21 @@ SOFTWARE.
       <div class="hero-spotlight" id="heroSpotlight" aria-hidden="true"></div>
       <div class="slide-inner">
         <div class="hero-top-copy anim-1">
-          <div class="hero-kicker">
+          <div class="hero-controls"><div class="hero-kicker">
             <span class="live-dot"></span>
             <span data-i18n="coverBadge">سیستم اختصاصی برای شیوهٔ کار شما</span>
           </div>
+          <div class="hub-step-slot" id="hubSteps">
+  <div class="deck-stepper" role="group" aria-label="Slide navigation">
+    <button class="step-btn" id="btnPrevSlide" aria-label="Previous slide" disabled>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+    <span class="step-counter" id="stepCounter">01 / 10</span>
+    <button class="step-btn" id="btnNextSlide" aria-label="Next slide">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+  </div>
+          </div></div>
           <h1 class="hero-headline" data-i18n="coverTitle">نرم‌افزار باید با کار تیم شما جور دربیاید، <strong>نه برعکس.</strong></h1>
           <p class="hero-subline" data-i18n="coverSub">به‌جای شروع از یک قالب آماده، برای شناخت کار تیم شما وقت می‌گذارم. بعد ابزاری طراحی می‌کنم که مراحل اضافه را کم کند، جلوی خطاهای تکراری را بگیرد و از داده‌هایتان محافظت کند.</p>
         </div>
@@ -1874,7 +1888,14 @@ function syncMotion(){
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in-view")}),{threshold:.04});slides.forEach(x=>obs.observe(x));
 const vis=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target));syncMotion()},{threshold:.12});$$("[data-flow]").forEach(x=>vis.observe(x));
 function update(n){
- at=n;const count=pad(n+1)+" / "+pad(slides.length);$("#whisperNum").textContent=count;$("#stepCounter").textContent=count;$("#whisperTitle").textContent=tr().rail[n];$("#progressBar").style.width=((n+1)/slides.length*100)+"%";
+ at=n;
+ const stepper=$(".deck-stepper"),slot=$(n===0?"#hubSteps":"#floatingSteps");
+ if(stepper.parentNode!==slot){
+  const focus=stepper.contains(document.activeElement)?document.activeElement:null;
+  slot.appendChild(stepper);
+  if(focus)focus.focus({preventScroll:true});
+ }
+ const count=pad(n+1)+" / "+pad(slides.length);$("#whisperNum").textContent=count;$("#stepCounter").textContent=count;$("#whisperTitle").textContent=tr().rail[n];$("#progressBar").style.width=((n+1)/slides.length*100)+"%";
  rails.forEach((e,i)=>{e.classList.toggle("active",i===n);e.setAttribute("aria-current",i===n?"step":"false")});$("#btnPrevSlide").disabled=n===0;$("#btnNextSlide").disabled=n===slides.length-1;
 }
 addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;let n=0;slides.forEach((x,i)=>{if(x.getBoundingClientRect().top<=innerHeight*.32)n=i});if(n!==at){update(n);syncMotion()}})}},{passive:true});

@@ -1,0 +1,29 @@
+/* Portfolio typography. Gilroy webfonts from Radomir Tinkov's official free release. */
+@font-face {
+  font-family: "Portfolio Gilroy";
+  src: url("gilroy-light-web.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Portfolio Gilroy";
+  src: url("gilroy-extrabold-web.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Portfolio Yekan";
+  src: local("B Yekan"), local("BYekan"), url("BYekan.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFF;
+}
+:root {
+  --portfolio-type: "Portfolio Gilroy", system-ui, sans-serif;
+}
+html:lang(fa) {
+  --portfolio-type: "Portfolio Yekan", "Portfolio Gilroy", Tahoma, system-ui, sans-serif;
+}

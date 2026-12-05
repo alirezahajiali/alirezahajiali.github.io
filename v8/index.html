@@ -171,6 +171,22 @@ details>summary:focus-visible,.method-picks button:focus-visible{outline-offset:
 .shot-dialog[data-exiting]::backdrop{background-color:transparent}
 .motion-reduced .scroll-trace{display:none}
 @media(prefers-reduced-motion:reduce){.scroll-trace{display:none}}
+
+/* A distinct schematic handoff; the full heading still reserves its space. */
+.method-deck{isolation:isolate;overflow:hidden}
+.method-panel{position:relative;z-index:1}
+.method-panel[hidden].method-exiting{visibility:visible;z-index:0;pointer-events:none}
+.method-panel:not([hidden]){z-index:2}
+.method-sweep{background:linear-gradient(90deg,transparent 44%,#15281e8c 47%,#f5ffea 50%,#243d2f 50.6%,#1b342550 54%,transparent 59%);mix-blend-mode:normal;z-index:3}
+.method-index{position:absolute;inset-block-start:10px;inset-inline-end:10px;z-index:2;display:inline-flex;align-items:center;gap:.38em;padding:3px 8px;border-radius:4px;background:#172019;color:#f5f7ed;border:1px solid #fff5;direction:ltr;unicode-bidi:isolate;font:800 .73rem/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.method-index span{color:var(--step-accent)}
+.method-caption h3{position:relative;min-inline-size:0}
+.method-caption .method-full{display:block}
+.method-caption h3.is-typing .method-full{opacity:0}
+.method-typing{position:absolute;inset:0;pointer-events:none}
+.method-typing[hidden]{display:none}
+.method-caret{display:inline-block;inline-size:2px;block-size:.88em;background:var(--step-accent);margin-inline-start:.16em;vertical-align:-.02em}
+@media(prefers-reduced-motion:reduce){.method-caption h3.is-typing .method-full{opacity:1}.method-typing,.method-panel[hidden].method-exiting{visibility:hidden}}
 </style></head>
 <body id="top"><a class="skip" href="#main"><span data-i="skip">İçeriğe geç</span></a>
 <header class="mast"><div class="wrap mast-row"><a class="brand" href="#top"><svg class="brand-stitch" viewBox="0 0 26 26" width="25" height="25" aria-hidden="true" focusable="false"><path d="M3 20V7h7m6 0h7v13h-7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="m9 16 7-5m-4 7 7-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><bdi>Alireza Hajiali</bdi></a><nav class="nav"><a href="#approach"><span data-i="nav2">Çalışma şeklim</span></a><a href="#work"><span data-i="nav">Örnek işler</span></a><a href="#services"><span data-i="navServices">Neler yapıyorum?</span></a></nav><div class="head-right"><div class="langs"><!-- Flag icons: https://github.com/lipis/flag-icons
@@ -199,7 +215,7 @@ SOFTWARE.
 <span class="scroll-trace" aria-hidden="true"></span><main id="main"><section class="hero invert" aria-labelledby="hero-title"><div class="wrap"><div class="intro-layout">
 <div class="hero-text"><p class="kicker mono"><span class="spark" aria-hidden="true">[✳]</span><span data-i="eyebrow">ALIREZA HAJIALI / SİSTEM VE OTOMASYON TASARIMI</span></p><h1 id="hero-title"><span data-i="h1">Sistem işinize uysun,</span><span data-i="h2">ekibiniz sisteme değil.</span></h1><p data-i="intro" class="intro">Önce ekibinizin nasıl çalıştığını anlarım. Var olan araçları birbirine bağlar, tekrarlanan işleri otomatikleştirir, gerektiğinde size özel bir platform geliştiririm.</p><div class="actions"><a  class="btn btn-solid" href="#contact"><span data-i="cta">Projenizi konuşalım</span><svg class="mirror" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17 18 5m-10 0h10v10"/></svg></a><a  class="btn btn-outline" href="#work"><span data-i="primary">Gerçek projeleri görün</span><svg class="mirror" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></div>
 <section class="method-show" id="approach" aria-labelledby="approach-title"><div class="method-head"><span class="proof-dot" aria-hidden="true"></span><h2 id="approach-title" class="mono" data-i="fitLabel">SİZE ÖZEL BİR ARAÇ NASIL ORTAYA ÇIKAR?</h2><button type="button" id="method-play" class="mono" data-i="fitPause" hidden>Slaytları duraklat</button></div>
-<div class="method-deck"><article class="method-panel" id="method-step-1" style="--step-accent:#eafa65"><div class="method-art"><span class="method-sweep" aria-hidden="true"></span><svg viewBox="0 0 520 250" aria-hidden="true" focusable="false"><defs><pattern id="worktable-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#233021" stroke-opacity=".11"/></pattern><pattern id="worktable-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v6" stroke="#606b43" stroke-opacity=".42" stroke-width="1"/></pattern></defs>
+<div class="method-deck"><article class="method-panel" id="method-step-1" style="--step-accent:#eafa65"><div class="method-art"><span class="method-index" aria-hidden="true"><span>01</span> / 03</span><span class="method-sweep" aria-hidden="true"></span><svg viewBox="0 0 520 250" aria-hidden="true" focusable="false"><defs><pattern id="worktable-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#233021" stroke-opacity=".11"/></pattern><pattern id="worktable-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v6" stroke="#606b43" stroke-opacity=".42" stroke-width="1"/></pattern></defs>
 <rect width="520" height="250" fill="url(#worktable-grid)"/>
 <g fill="none" stroke="#3d4a2f" stroke-width="1" opacity=".67"><path d="M25 40V21h24m422 0h24v19m0 170v19h-24m-422 0H25v-19M37 62v126m446-126v126" stroke-dasharray="3 5"/></g>
 <path d="m123 46 257-13 28 18 13 159-290 16Z" fill="#6b7b41" opacity=".24"/>
@@ -221,16 +237,16 @@ SOFTWARE.
 <g class="draft-measure draft-span"><path d="M182 58h68m-68-7v14m68-14v14m-63-11-5 4 5 4m58-8 5 4-5 4" fill="none" stroke="#586745" stroke-width="1.5"/><circle cx="182" cy="58" r="3" fill="#f7f3d6" stroke="#586745"/><circle cx="250" cy="58" r="3" fill="#f7f3d6" stroke="#586745"/></g>
 <g class="draft-measure draft-depth"><path d="M369 79v104m-7-104h14m-14 104h14m-11-99 4-5 4 5m-8 94 4 5 4-5" fill="none" stroke="#586745" stroke-width="1.5"/><circle cx="369" cy="79" r="3" fill="#f7f3d6" stroke="#586745"/><circle cx="369" cy="183" r="3" fill="#f7f3d6" stroke="#586745"/></g>
 <path class="draft-cut" d="M276 74l31-14 35 10-4 25q0 13 12 23l7 65h-77l-6-69 8-17Z" pathLength="1" fill="none" stroke="#253021" stroke-width="2.5"/>
-<g class="draft-pin"><circle cx="307" cy="60" r="4" fill="#eafa65" stroke="#253021"/><circle cx="357" cy="183" r="4" fill="#eafa65" stroke="#253021"/><path d="M358 183h36l16 13" fill="none" stroke="#6a774b" stroke-width="1.3" stroke-dasharray="3 4"/></g></g></svg></div><div class="method-caption"><h3><span class="signal-type" data-i="fr1">Ölçü al</span></h3><p data-i="fd1">Bir terzi kumaşı kesmeden önce ölçü alır. Ben de ekibinizle gerçek bir işi baştan sona izlerim: kim ne yapıyor, iş nerede bekliyor, neyi değiştirmek gerekiyor?</p></div></article>
-<article class="method-panel" id="method-step-2" hidden style="--step-accent:#adccff"><div class="method-art"><span class="method-sweep" aria-hidden="true"></span><svg viewBox="0 0 520 250" aria-hidden="true" focusable="false"><defs><pattern id="studio-grid-2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#1a2418" stroke-opacity=".12"/></pattern></defs><rect width="520" height="250" fill="url(#studio-grid-2)"/><path d="M23 36V20h16m442 0h16v16m0 178v16h-16m-442 0H23v-16M43 221H477" fill="none" stroke="#263522" opacity=".42"/><g fill="none" stroke="#182119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M53 53h216l10 15v139H53Z" fill="#e8f2fc"/><path d="M66 63h111m-111 8h23m-20 126h30" opacity=".32"/><path d="M58 201 268 201" opacity=".2"/><path class="studio-pattern" pathLength="1" d="M113 83l28-12 26 14 26-14 29 12-13 33-7 78h-29l-6-65-7 65h-32l-3-78Z" fill="#adccff"/><path class="studio-fold" d="M167 89v94m-40-45h78m-67-58 3 40m53-41-3 42m-58 49 64 0" stroke="#4d6997" stroke-dasharray="4 5"/>
+<g class="draft-pin"><circle cx="307" cy="60" r="4" fill="#eafa65" stroke="#253021"/><circle cx="357" cy="183" r="4" fill="#eafa65" stroke="#253021"/><path d="M358 183h36l16 13" fill="none" stroke="#6a774b" stroke-width="1.3" stroke-dasharray="3 4"/></g></g></svg></div><div class="method-caption"><h3><span class="method-full" data-i="fr1">Ölçü al</span><span class="method-typing" aria-hidden="true" hidden><span class="method-letters"></span><span class="method-caret"></span></span></h3><p data-i="fd1">Bir terzi kumaşı kesmeden önce ölçü alır. Ben de ekibinizle gerçek bir işi baştan sona izlerim: kim ne yapıyor, iş nerede bekliyor, neyi değiştirmek gerekiyor?</p></div></article>
+<article class="method-panel" id="method-step-2" hidden style="--step-accent:#adccff"><div class="method-art"><span class="method-index" aria-hidden="true"><span>02</span> / 03</span><span class="method-sweep" aria-hidden="true"></span><svg viewBox="0 0 520 250" aria-hidden="true" focusable="false"><defs><pattern id="studio-grid-2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#1a2418" stroke-opacity=".12"/></pattern></defs><rect width="520" height="250" fill="url(#studio-grid-2)"/><path d="M23 36V20h16m442 0h16v16m0 178v16h-16m-442 0H23v-16M43 221H477" fill="none" stroke="#263522" opacity=".42"/><g fill="none" stroke="#182119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M53 53h216l10 15v139H53Z" fill="#e8f2fc"/><path d="M66 63h111m-111 8h23m-20 126h30" opacity=".32"/><path d="M58 201 268 201" opacity=".2"/><path class="studio-pattern" pathLength="1" d="M113 83l28-12 26 14 26-14 29 12-13 33-7 78h-29l-6-65-7 65h-32l-3-78Z" fill="#adccff"/><path class="studio-fold" d="M167 89v94m-40-45h78m-67-58 3 40m53-41-3 42m-58 49 64 0" stroke="#4d6997" stroke-dasharray="4 5"/>
 <path d="M313 209v-70l15-24 16-7 27 15 26-15 16 7 15 24v70Z" fill="#25382f"/><path d="m344 110 26 17 27-17-12 30-14-9-14 9-13-30Zm26 23v76m-38-55-6 55m83-55 6 55" stroke="#e7eef1" stroke-width="1.5"/><path d="M336 179h21m27 0h21" stroke="#e7eef1" stroke-width="1.3"/><g class="studio-transfer"><path class="studio-trace" pathLength="1" d="M216 136h64l26 30h27m-118 6h57l26 16h94" stroke-dasharray="4 4" stroke="#355b9b"/><path d="m326 162 7 4-7 4m57 14 8 4-8 4" stroke="#355b9b"/></g>
 <g class="studio-pin"><circle cx="335" cy="165" r="4" fill="#eafa65"/><circle cx="392" cy="188" r="4" fill="#eafa65"/><circle cx="406" cy="142" r="4" fill="#eafa65"/><path d="m336 167 7 8m49 14 6 8m8-53 6 7" stroke="#eafa65"/></g>
 <g class="studio-pencil"><path d="m208 136 8-14 34-34 8 8-35 35Z" fill="#eafa65"/><path d="m245 94 8 8m-37 20 7 9"/></g>
 <path d="M449 83h22v84h-22Z" fill="#edf5fe"/><path d="M450 95h11m-11 13h7m-7 13h11m-11 13h7m-7 13h11m-11 13h7" stroke-width="1.3"/>
-</g></svg></div><div class="method-caption"><h3><span class="signal-type" data-i="fr2">Tasarla ve dene</span></h3><p data-i="fd2">İşinize uyan bir ilk sürüm yaparım. Ekip kendi senaryosunda dener; gereksiz adımları birlikte çıkarırız.</p></div></article>
-<article class="method-panel" id="method-step-3" hidden style="--step-accent:#b4e8ae"><div class="method-art"><span class="method-sweep" aria-hidden="true"></span><svg viewBox="0 0 520 250" aria-hidden="true" focusable="false"><defs><pattern id="studio-grid-3" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#1a2418" stroke-opacity=".12"/></pattern></defs><rect width="520" height="250" fill="url(#studio-grid-3)"/><path d="M23 36V20h16m442 0h16v16m0 178v16h-16m-442 0H23v-16M43 221H477" fill="none" stroke="#263522" opacity=".42"/><g fill="none" stroke="#182119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="58" y="67" width="232" height="144" rx="8" fill="#e6f2de"/><path d="M58 92h232m-219-12h42m125 0h35m-196 119h36" opacity=".45"/><path d="M99 161h25l11-20h69l11 20h32v27H99Z" fill="#b4e8ae"/><circle cx="172" cy="165" r="10" fill="#e6f2de"/><path d="M82 108h180v11H113v36h18v11h-29v-47H82Z" fill="#f6fae9"/><path d="M127 113h103m-87 0v6m17-6v6m17-6v6m17-6v6m17-6v6" stroke-width="1.2"/><g class="studio-jaw"><path d="M222 103h24v25h-4v40h-26v-12h14v-28h-8Z" fill="#f6fae9"/><rect x="225" y="107" width="18" height="10" rx="2" fill="#293927"/><path d="M229 112h10" stroke="#eafa65" stroke-width="1.4"/></g>
+</g></svg></div><div class="method-caption"><h3><span class="method-full" data-i="fr2">Tasarla ve dene</span><span class="method-typing" aria-hidden="true" hidden><span class="method-letters"></span><span class="method-caret"></span></span></h3><p data-i="fd2">İşinize uyan bir ilk sürüm yaparım. Ekip kendi senaryosunda dener; gereksiz adımları birlikte çıkarırız.</p></div></article>
+<article class="method-panel" id="method-step-3" hidden style="--step-accent:#b4e8ae"><div class="method-art"><span class="method-index" aria-hidden="true"><span>03</span> / 03</span><span class="method-sweep" aria-hidden="true"></span><svg viewBox="0 0 520 250" aria-hidden="true" focusable="false"><defs><pattern id="studio-grid-3" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#1a2418" stroke-opacity=".12"/></pattern></defs><rect width="520" height="250" fill="url(#studio-grid-3)"/><path d="M23 36V20h16m442 0h16v16m0 178v16h-16m-442 0H23v-16M43 221H477" fill="none" stroke="#263522" opacity=".42"/><g fill="none" stroke="#182119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="58" y="67" width="232" height="144" rx="8" fill="#e6f2de"/><path d="M58 92h232m-219-12h42m125 0h35m-196 119h36" opacity=".45"/><path d="M99 161h25l11-20h69l11 20h32v27H99Z" fill="#b4e8ae"/><circle cx="172" cy="165" r="10" fill="#e6f2de"/><path d="M82 108h180v11H113v36h18v11h-29v-47H82Z" fill="#f6fae9"/><path d="M127 113h103m-87 0v6m17-6v6m17-6v6m17-6v6m17-6v6" stroke-width="1.2"/><g class="studio-jaw"><path d="M222 103h24v25h-4v40h-26v-12h14v-28h-8Z" fill="#f6fae9"/><rect x="225" y="107" width="18" height="10" rx="2" fill="#293927"/><path d="M229 112h10" stroke="#eafa65" stroke-width="1.4"/></g>
 <rect x="326" y="52" width="132" height="159" rx="8" fill="#26382a"/><path d="M338 83h108m-108 13h48" stroke="#b4e8ae" opacity=".5"/><path d="M374 118h61m-61 24h54m-54 24h63" stroke="#d9ebcc" stroke-width="2"/><g class="studio-verify studio-verify-0"><circle cx="352" cy="118" r="7.5" fill="#eafa65"/><path d="m349 118 2 2 4-4" stroke-width="1.35"/></g><g class="studio-verify studio-verify-1"><circle cx="352" cy="142" r="7.5" fill="#eafa65"/><path d="m349 142 2 2 4-4" stroke-width="1.35"/></g><g class="studio-verify studio-verify-2"><circle cx="352" cy="166" r="7.5" fill="#eafa65"/><path d="m349 166 2 2 4-4" stroke-width="1.35"/></g><g class="studio-seal"><path d="M374 186h65v12h-65Z" fill="#b4e8ae"/><path d="M383 192h47" stroke-width="1.5"/></g><path d="M295 144h19m-5-5 5 5-5 5" opacity=".55"/>
-</g></svg></div><div class="method-caption"><h3><span class="signal-type" data-i="fr3">Test et ve yayınla</span></h3><p data-i="fd3">Erişimleri ve hata durumlarını test ederim. Yayından sonra da aracın işinize uyduğundan emin olmak için geri bildirim alırım.</p></div></article></div>
+</g></svg></div><div class="method-caption"><h3><span class="method-full" data-i="fr3">Test et ve yayınla</span><span class="method-typing" aria-hidden="true" hidden><span class="method-letters"></span><span class="method-caret"></span></span></h3><p data-i="fd3">Erişimleri ve hata durumlarını test ederim. Yayından sonra da aracın işinize uyduğundan emin olmak için geri bildirim alırım.</p></div></article></div>
 <div class="method-picks" role="group" aria-labelledby="approach-title" hidden><button type="button" data-method-to="0" aria-controls="method-step-1" aria-pressed="true"><bdi aria-hidden="true">01</bdi><span data-i="fr1">Ölçü al</span></button><button type="button" data-method-to="1" aria-controls="method-step-2" aria-pressed="false"><bdi aria-hidden="true">02</bdi><span data-i="fr2">Tasarla ve dene</span></button><button type="button" data-method-to="2" aria-controls="method-step-3" aria-pressed="false"><bdi aria-hidden="true">03</bdi><span data-i="fr3">Test et ve yayınla</span></button></div><span class="visually-hidden" id="method-announcement" aria-live="polite"></span></section></div>
 <div class="proof"><ul><li class="mono"><span data-i="proof">Ekibinize özel tasarım</span></li><li class="mono"><span data-i="proof2">Daha az manuel iş</span></li><li class="mono"><span data-i="proof3">Güvenlik baştan planlanır</span></li></ul></div></div></section>
 <div class="wrap main"><section id="work" aria-labelledby="work-title"><div class="work-head"><div><p data-i="workNo" class="section-label mono signal-type">01 / ÖRNEK İŞLER</p><h2 id="work-title"><span data-i="work">Ekipler için ne değişti?</span></h2></div><p data-i="workText">Beş örnek, beş farklı ihtiyaç. Her birinde ekibin neye takıldığını, neyi değiştirdiğimizi ve sonrasında ne yapabildiğini görün. Aşağıda üç örnek daha var.</p></div>
@@ -400,7 +416,7 @@ function drawMethod(i){
 function pickMethod(i,announce=false){
  const previous=methodIndex;
  methodIndex=i;
- panels.forEach((panel,j)=>{panel.hidden=i!==j;tabs[j].setAttribute("aria-pressed",String(i===j))});
+ panels.forEach((panel,j)=>{panel.hidden=i!==j;panel.inert=i!==j;panel.setAttribute("aria-hidden",String(i!==j));tabs[j].setAttribute("aria-pressed",String(i===j))});
  syncPlayback();
  if(announce)$("#method-announcement").textContent=text("fr"+(i+1));
  if(previous!==i&&motionAllowed())animateMethod(panels[i],i,previous);
@@ -424,7 +440,7 @@ reduced.addEventListener("change",e=>{if(e.matches){textMotion?.cancel();panels.
 function refreshLocale(i){
  if(i===lang)return;
  language(i,true);syncPlayback();localizeShots();localizeFlows();
- if(motionAllowed())typeSignal(panels[methodIndex].querySelector(".signal-type"));
+ typeMethodTitle(panels[methodIndex],100);
  if(!reduced.matches&&$("#main").animate){
   textMotion?.cancel();
   textMotion=$("#main").animate([{opacity:.57},{opacity:1}],{duration:285,easing:"ease-out"});
@@ -445,18 +461,52 @@ function typeSignal(el){
  const n=Array.from(el.textContent.trim()).length;
  return motion(el,[{clipPath:start},{clipPath:"inset(0 0 0 0)"}],{duration:Math.min(360,120+n*13),easing:"steps("+Math.min(32,Math.max(6,n))+", end)",fill:"backwards"});
 }
-let panelMotion=[];
-function animateMethod(panel,i,previous){
- panelMotion.forEach(a=>a?.cancel());
- const rtl=document.dir==="rtl", forward=(i-previous+panels.length)%panels.length===1;
- const direction=(forward?1:-1)*(rtl?-1:1), start=direction>0?"inset(0 0 0 8%)":"inset(0 8% 0 0)";
- panelMotion=[
-  motion(panel.querySelector(".method-art svg"),[{opacity:.58,transform:"translateX("+(direction*13)+"px)",clipPath:start},{opacity:1,transform:"translateX(0)",clipPath:"inset(0 0 0 0)"}],{duration:timing.panel,easing:flowEase}),
-  motion(panel.querySelector(".method-sweep"),[{transform:"translateX("+(-direction*62)+"%)",opacity:0},{offset:.3,opacity:.72},{offset:.75,opacity:.64},{transform:"translateX("+(direction*62)+"%)",opacity:0}],{duration:timing.panel+70,easing:flowEase}),
-  motion(panel.querySelector(".method-caption p"),[{opacity:.36,transform:"translateY(5px)"},{opacity:1,transform:"translateY(0)"}],{duration:300,delay:30,easing:flowEase,fill:"backwards"}),
-  typeSignal(panel.querySelector(".signal-type"))
- ];
+let panelMotion=[], typingTimer=0, typingHeading=null, handoff=0;
+function stopMethodTyping(){
+ clearTimeout(typingTimer);
+ if(typingHeading){typingHeading.classList.remove("is-typing");typingHeading.querySelector(".method-typing").hidden=true;typingHeading=null;}
 }
+function typeMethodTitle(panel,delay=0){
+ stopMethodTyping();
+ if(!motionAllowed()||document.hidden||!visible)return;
+ const heading=panel.querySelector(".method-caption h3"), full=heading.querySelector(".method-full");
+ const title=full.textContent.trim(), letters=heading.querySelector(".method-letters");
+ if(!title)return;
+ const parts=typeof Intl.Segmenter==="function"?Array.from(new Intl.Segmenter(langs[lang],{granularity:"grapheme"}).segment(title),a=>a.segment):Array.from(title);
+ const tick=Math.min(88,Math.max(38,Math.round(1075/parts.length)));
+ typingHeading=heading;letters.textContent="";
+ heading.querySelector(".method-typing").hidden=false;heading.classList.add("is-typing");
+ let i=0;
+ function step(){
+  if(typingHeading!==heading||panel.hidden||!motionAllowed()||document.hidden){stopMethodTyping();return;}
+  letters.textContent=parts.slice(0,++i).join("");
+  typingTimer=setTimeout(i<parts.length?step:stopMethodTyping,i<parts.length?tick:230);
+ }
+ typingTimer=setTimeout(step,delay);
+}
+function animateMethod(panel,i,previous){
+ const ticket=++handoff;
+ panelMotion.forEach(a=>a?.cancel());
+ panels.forEach(p=>p.classList.remove("method-exiting"));
+ const outgoing=panels[previous];outgoing.classList.add("method-exiting");
+ const rtl=document.dir==="rtl", forward=(i-previous+panels.length)%panels.length===1;
+ const direction=(forward?1:-1)*(rtl?-1:1);
+ const from=direction>0?"inset(0 0 0 100%)":"inset(0 100% 0 0)";
+ const duration=635;
+ panelMotion=[
+  motion(panel.querySelector(".method-art"),[{clipPath:from},{clipPath:"inset(0 0 0 0)"}],{duration,easing:"cubic-bezier(.44,.04,.24,1)",fill:"backwards"}),
+  motion(panel.querySelector(".method-sweep"),[{transform:"translateX("+(direction*55)+"%)",opacity:0},{offset:.27,opacity:.68},{offset:.67,opacity:.56},{transform:"translateX("+(-direction*52)+"%)",opacity:0}],{duration:duration+60,easing:flowEase}),
+  motion(panel.querySelector(".method-caption"),[{opacity:0,transform:"translateY(7px)"},{opacity:1,transform:"translateY(0)"}],{duration:300,delay:185,easing:flowEase,fill:"backwards"}),
+  motion(outgoing.querySelector(".method-caption"),[{opacity:1},{opacity:0}],{duration:170,easing:"ease-in",fill:"forwards"})
+ ];
+ const finish=()=>{if(ticket===handoff){outgoing.classList.remove("method-exiting");panelMotion[3]?.cancel();}};
+ panelMotion[0]?.finished.then(finish,finish);
+ typeMethodTitle(panel,290);
+}
+reduced.addEventListener("change",e=>{if(e.matches){stopMethodTyping();panels.forEach(p=>p.classList.remove("method-exiting"));}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopMethodTyping();});
+requestAnimationFrame(()=>{if(method.getBoundingClientRect().top<innerHeight*.85)typeMethodTitle(panels[methodIndex],190);});
+
 const shotNames={"screen-3d-site.webp":["3D blok görünümü","3D block view","نمای سه‌بعدی بلوک‌ها"],"screen-cad-plan.webp":["CAD vaziyet ve ilerleme planı","CAD site and progress plan","پلان CAD و پیشرفت کارگاه"],"screen-cross-section.webp":["Kat kesiti ve açık işler","Floor section and open items","مقطع طبقات و کارهای باز"],"screen-command-wall.webp":["Canlı yönetim ekranı","Live executive screen","داشبورد زندهٔ مدیریت"],"screen-lead-radar.webp":["Lead kaynakları ve pazar haritası","Lead sources and market map","منابع سرنخ و نقشهٔ بازار"],"screen-weather.webp":["Saat dilimleri ve hava durumu","Time zones and weather","ساعت شهرها و وضعیت هوا"],"screen-social.webp":["Sosyal medya ve memnuniyet analizi","Social media and satisfaction analytics","تحلیل شبکه‌های اجتماعی و رضایت"],"screen-routing-matrix.webp":["Bildirim yönlendirme matrisi","Notification routing matrix","ماتریس مسیریابی اعلان‌ها"],"screen-2fa.webp":["Portalın çok kanallı giriş ekranı","Multichannel portal sign-in","ورود چندکاناله به پورتال"]};
 for(const [i,o] of [{"read":"Proje detayları","galleryTitle":"Gerçek ekran görüntüleri","galleryHint":"Tam boy görmek için bir ekran seç.","emptyGallery":"Bu proje için henüz yayımlanmış ekran görüntüsü yok.","galleryClose":"Kapat","galleryPrev":"Önceki ekran","galleryNext":"Sonraki ekran"},{"read":"Project details","galleryTitle":"Real project screenshots","galleryHint":"Select a screenshot to see it at full size.","emptyGallery":"No screenshots have been published for this project yet.","galleryClose":"Close","galleryPrev":"Previous screenshot","galleryNext":"Next screenshot"},{"read":"جزئیات پروژه","galleryTitle":"تصاویر واقعی پروژه","galleryHint":"برای دیدن تصویر در اندازهٔ کامل، آن را انتخاب کنید.","emptyGallery":"هنوز تصویری از محیط واقعی این پروژه منتشر نشده است.","galleryClose":"بستن","galleryPrev":"تصویر قبلی","galleryNext":"تصویر بعدی"}].entries())Object.assign(words[i],o);
 const pictureDialog=$("#shot-dialog"), picture=$("#shot-full");

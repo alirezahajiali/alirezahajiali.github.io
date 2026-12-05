@@ -1519,16 +1519,42 @@ html[lang="fa"] .exec-arrow{transform:scaleX(-1)}
 .ai-node[aria-pressed="true"]{border-color:#ffd39c;background:#182139}
 
 
-/* Keep first-chapter navigation in the introduction, outside the telemetry bar. */
-.hero-controls{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:12px}
-.hero-controls .hero-kicker{grid-column:2;margin-block-end:0}
-.hub-step-slot{grid-column:3;min-height:44px;display:flex;justify-content:end}
-.hub-step-slot .deck-stepper{position:static;align-self:center;box-shadow:0 8px 24px #0004}
-.hero-controls>.hero-kicker{justify-self:center}
-#slide-1 .hub-stat-pills{flex-wrap:wrap;gap:8px 12px;max-width:100%;min-width:0}
-.step-counter,#whisperNum{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
-@media(max-width:680px){.hero-controls{display:flex;align-items:center;justify-content:center;gap:5px 10px;flex-wrap:wrap}.hub-step-slot{min-height:42px}}
-@media print{.hero-controls{display:block}.hub-step-slot{display:none}}
+
+/* A single chapter control in the fixed masthead; natural page scroll. */
+html{scroll-snap-type:none}
+.slide{scroll-snap-align:none}
+:root{--chapter-clearance:82px}
+.v51-anchor{scroll-margin-top:var(--chapter-clearance)}
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px}
+.topbar .brand{min-width:0;justify-self:start}
+.topbar .topbar-actions{justify-self:end}
+.topbar .brand-ico{flex:none}.topbar .brand-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.topbar .chapter-controls{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0}
+.chapter-readout{display:flex;align-items:center;justify-content:center;gap:9px;padding-inline:5px;min-width:55px}
+.chapter-readout .num{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:0;font-weight:700}
+#whisperTitle{color:#d6ddf0;max-width:16ch;overflow:hidden;text-overflow:ellipsis}
+.chapter-controls .step-btn{background:#ffffff06;flex:none}
+.chapter-controls .step-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.progress-bar{width:100%;transform:scaleX(0);transform-origin:left center;transition:none;height:2px;pointer-events:none}
+html[dir="rtl"] .progress-bar{transform-origin:right center}
+.slide:not(#slide-1) .slide-inner,.slide:not(#slide-1).in-view .slide-inner{opacity:1;transform:none;filter:none;transition:none}
+.slide:not(#slide-1) :is(.anim-1,.anim-2,.anim-3){opacity:.68;transform:translateY(11px);transition:opacity .38s var(--ease),transform .46s var(--ease)}
+.slide:not(#slide-1).in-view :is(.anim-1,.anim-2,.anim-3){opacity:1;transform:none;transition-delay:0s}
+#slide-1 .hub-stat-pills{flex-wrap:wrap;gap:8px 12px;max-width:100%}
+@media(min-width:801px) and (max-width:850px){.chapter-readout #whisperTitle{display:none}}
+@media(max-width:800px){
+ :root{--chapter-clearance:108px}
+ .topbar{height:auto;min-height:78px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:50px 34px;gap:0 5px;padding:1px 10px;border-radius:20px}
+ .topbar .brand{grid-column:1;grid-row:1;width:100%}
+ .topbar .cta-txt{display:none}
+ .topbar .topbar-actions{grid-column:2;grid-row:1}
+ .topbar .chapter-controls{grid-column:1/-1;grid-row:2;align-self:stretch;border-block-start:1px solid #94a3e026;gap:8px}
+ .chapter-controls .step-btn{width:34px;height:28px;border-color:transparent}
+ .chapter-readout #whisperTitle{max-width:23ch}
+ .slide,.hero-hub-slide{padding-block-start:calc(var(--chapter-clearance) + 8px)}
+}
+@media(max-width:360px){.topbar .brand{gap:5px}.topbar .brand-name{white-space:normal;font-size:11px;line-height:1.16;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.slide:not(#slide-1) :is(.anim-1,.anim-2,.anim-3){opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -1543,11 +1569,11 @@ html[lang="fa"] .exec-arrow{transform:scaleX(-1)}
       <span class="brand-name" data-i18n="brandName">علیرضا حاجی‌علی</span>
     </a>
 
-    <div class="slide-whisper" aria-live="polite">
-      <span class="num" id="whisperNum">01 / 10</span>
-      <span class="sep"></span>
-      <span id="whisperTitle" data-i18n="rail1">هسته مرکزی</span>
-    </div>
+    <nav class="slide-whisper chapter-controls" aria-label="جابه‌جایی بین بخش‌ها">
+      <button class="step-btn" type="button" id="btnPrevSlide" aria-label="بخش قبلی" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+      <span class="chapter-readout" aria-live="polite" aria-atomic="true"><bdi class="num" id="whisperNum">01 / 10</bdi><span id="whisperTitle">شروع</span></span>
+      <button class="step-btn" type="button" id="btnNextSlide" aria-label="بخش بعدی"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    </nav>
 
     <div class="topbar-actions">
       <div class="lang-pill" role="group" aria-label="Language"><!-- Flag icons: https://github.com/lipis/flag-icons
@@ -1599,7 +1625,6 @@ SOFTWARE.
     <button class="rail-dot" data-idx="9" data-label="10"></button>
   </nav>
 
-  <div id="floatingSteps"></div>
 
   <main id="deck">
 
@@ -1611,21 +1636,11 @@ SOFTWARE.
       <div class="hero-spotlight" id="heroSpotlight" aria-hidden="true"></div>
       <div class="slide-inner">
         <div class="hero-top-copy anim-1">
-          <div class="hero-controls"><div class="hero-kicker">
+          <div class="hero-kicker">
             <span class="live-dot"></span>
             <span data-i18n="coverBadge">سیستم اختصاصی برای شیوهٔ کار شما</span>
           </div>
-          <div class="hub-step-slot" id="hubSteps">
-  <div class="deck-stepper" role="group" aria-label="Slide navigation">
-    <button class="step-btn" id="btnPrevSlide" aria-label="Previous slide" disabled>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-    </button>
-    <span class="step-counter" id="stepCounter">01 / 10</span>
-    <button class="step-btn" id="btnNextSlide" aria-label="Next slide">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-    </button>
-  </div>
-          </div></div>
+
           <h1 class="hero-headline" data-i18n="coverTitle">نرم‌افزار باید با کار تیم شما جور دربیاید، <strong>نه برعکس.</strong></h1>
           <p class="hero-subline" data-i18n="coverSub">به‌جای شروع از یک قالب آماده، برای شناخت کار تیم شما وقت می‌گذارم. بعد ابزاری طراحی می‌کنم که مراحل اضافه را کم کند، جلوی خطاهای تکراری را بگیرد و از داده‌هایتان محافظت کند.</p>
         </div>
@@ -1887,24 +1902,33 @@ function syncMotion(){
 }
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in-view")}),{threshold:.04});slides.forEach(x=>obs.observe(x));
 const vis=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target));syncMotion()},{threshold:.12});$$("[data-flow]").forEach(x=>vis.observe(x));
+const navLabels=[["Bölüm gezinme","Başlangıç"],["Chapter navigation","Introduction"],["جابه‌جایی بین بخش‌ها","شروع"]];
 function update(n){
  at=n;
- const stepper=$(".deck-stepper"),slot=$(n===0?"#hubSteps":"#floatingSteps");
- if(stepper.parentNode!==slot){
-  const focus=stepper.contains(document.activeElement)?document.activeElement:null;
-  slot.appendChild(stepper);
-  if(focus)focus.focus({preventScroll:true});
- }
- const count=pad(n+1)+" / "+pad(slides.length);$("#whisperNum").textContent=count;$("#stepCounter").textContent=count;$("#whisperTitle").textContent=tr().rail[n];$("#progressBar").style.width=((n+1)/slides.length*100)+"%";
+ const count=pad(n+1)+" / "+pad(slides.length), title=tr().rail[n];
+ if($("#whisperNum").textContent!==count)$("#whisperNum").textContent=count;
+ if($("#whisperTitle").textContent!==title)$("#whisperTitle").textContent=title;
  rails.forEach((e,i)=>{e.classList.toggle("active",i===n);e.setAttribute("aria-current",i===n?"step":"false")});$("#btnPrevSlide").disabled=n===0;$("#btnNextSlide").disabled=n===slides.length-1;
 }
-addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;let n=0;slides.forEach((x,i)=>{if(x.getBoundingClientRect().top<=innerHeight*.32)n=i});if(n!==at){update(n);syncMotion()}})}},{passive:true});
+function readScroll(){
+ queued=false;
+ const max=document.documentElement.scrollHeight-innerHeight,y=Math.max(0,scrollY),ratio=max>0?(max-y<3?1:Math.min(1,y/max)):0;
+ $("#progressBar").style.transform="scaleX("+ratio+")";
+ let n=0;const threshold=Math.min(245,innerHeight*.3);
+ for(let i=1;i<slides.length;i++){if(slides[i].getBoundingClientRect().top>threshold)break;n=i;}
+ if(max>0&&max-y<3)n=slides.length-1;
+ if(n!==at){update(n);syncMotion();}
+}
+function queueScroll(){if(!queued){queued=true;requestAnimationFrame(readScroll);}}
+addEventListener("scroll",queueScroll,{passive:true});
+addEventListener("resize",queueScroll,{passive:true});
+if("ResizeObserver" in window)new ResizeObserver(queueScroll).observe($("#deck"));
 function navigate(hash,write=true,instant=false){
  if(!/^#(?:slide-\d{1,2}|project-\d|contact|services|idea-lab|more)$/.test(hash))return;
  const target=$(hash);if(!target)return;const section=target.closest(".slide");if(!section)return;
  if(hash.startsWith("#project-")){const d=$("details",target);if(d)d.open=true;}
  section.classList.add("in-view");target.scrollIntoView({behavior:still()||instant?"instant":"smooth",block:"start"});
- if(write&&hash!==location.hash)history.pushState(null,"",location.pathname+location.search+hash);update(Number(section.dataset.idx));syncMotion();
+ if(write&&hash!==location.hash)history.pushState(null,"",location.pathname+location.search+hash);if(still()||instant){update(Number(section.dataset.idx));syncMotion();}queueScroll();
 }
 const go=n=>navigate("#slide-"+Math.max(1,Math.min(10,n+1)));
 rails.forEach((x,i)=>x.onclick=()=>go(i));$("#btnPrevSlide").onclick=()=>go(at-1);$("#btnNextSlide").onclick=()=>go(at+1);
@@ -1936,8 +1960,6 @@ $("#lbClose").onclick=close;$("#lbPrev").onclick=()=>{if(lb)stepGallery(lb,-1)};
 $("#lightbox").addEventListener("click",e=>{if(e.target===$("#lightbox"))close()});
 document.addEventListener("keydown",e=>{
  if(lb){if(e.key==="Escape"){e.preventDefault();close()}else if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();stepGallery(lb,(e.key==="ArrowRight")!==(lang==="fa")?1:-1)}else if(e.key==="Tab"){const a=$$("button",$("#lightbox"));if(e.shiftKey&&document.activeElement===a[0]){e.preventDefault();a.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===a.at(-1)){e.preventDefault();a[0].focus()}}return}
- if(e.target.closest("a,button,input,textarea,summary,select,[role=button]")||e.altKey||e.ctrlKey||e.metaKey)return;
- if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();go(at+(e.key==="ArrowDown"?1:-1))}
 });
 function contact(){const d=tr(),name=selection?d["case"+selection+"f1"]:null,n=$("#selectedCase");n.hidden=!name;n.textContent=name?d.project+": "+name:"";const msg=($("#idea51").value.trim()||d.msgWa)+(name?"\n\n"+n.textContent:"");
  $("#linkWhatsApp").href="https://wa.me/905522799007?text="+encodeURIComponent(msg);$("#linkEmail").href="mailto:alirezahajiali@gmail.com?subject="+encodeURIComponent(d.msgSub)+"&body="+encodeURIComponent(msg)}
@@ -1990,7 +2012,7 @@ if(matchMedia("(pointer:fine)").matches){hero.onpointermove=e=>{if(still())retur
 function apply(l,save=true){lang=l;const d=tr();document.documentElement.lang=l;document.documentElement.dir=l==="fa"?"rtl":"ltr";
  document.title=d.name+" | "+d.coverBadge;document.querySelector('meta[name=description]').content=d.coverSub;
  $$("[data-i18n]").forEach(x=>{const k=x.dataset.i18n;if(typeof d[k]!=="string")return;if(k==="coverTitle"){const [a,b]=H[langs.indexOf(l)],y=document.createElement("strong");y.textContent=b;x.replaceChildren(document.createTextNode(a+" "),y)}else x.textContent=d[k]});
- $$("[data-lang]").forEach(x=>{const p=x.dataset.lang===l;x.classList.toggle("active",p);x.setAttribute("aria-pressed",String(p))});$(".lang-pill").setAttribute("aria-label",d.lang);
+ $$("[data-lang]").forEach(x=>{const p=x.dataset.lang===l;x.classList.toggle("active",p);x.setAttribute("aria-pressed",String(p))});$(".lang-pill").setAttribute("aria-label",d.lang);$(".chapter-controls").setAttribute("aria-label",navLabels[langs.indexOf(l)][0]);
  for(const [id,label] of [["btnPrevSlide",d.prev],["btnNextSlide",d.next],["btnPrint",d.print],["lbClose",d.close],["lbPrev",d.prev],["lbNext",d.next]])$("#"+id).setAttribute("aria-label",label);
  rails.forEach((x,i)=>{const label=pad(i+1)+" · "+d.rail[i];x.dataset.label=label;x.setAttribute("aria-label",label)});
  $("#idea51").placeholder=d.placeholder;galleries.forEach(g=>gallery(g,g.index));hub(active);contact();update(at);syncMotion();queueHubLayout();if(save){const u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}
@@ -1998,7 +2020,7 @@ function apply(l,save=true){lang=l;const d=tr();document.documentElement.lang=l;
 $$("[data-lang]").forEach(x=>x.onclick=()=>apply(x.dataset.lang));$("#motionToggle").onclick=()=>{paused=!paused;syncMotion()};reduce.addEventListener("change",syncMotion);document.addEventListener("visibilitychange",syncMotion);
 for(const id of ["btnPrint","btnPrintBottom"])$("#"+id).onclick=()=>print();
 $("#btnCopyLink").onclick=async()=>{let msg=tr().copied;try{const u=new URL(location.href);u.hash="";await navigator.clipboard.writeText(u.href)}catch{msg=tr().copyFail}const e=$("#toast");e.textContent=msg;e.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove("show"),2300)};
-apply(lang,false);if(location.hash)requestAnimationFrame(()=>navigate(location.hash,false,true));
+apply(lang,false);queueScroll();if(location.hash)requestAnimationFrame(()=>navigate(location.hash,false,true));
 })();
 </script>
 </body></html>

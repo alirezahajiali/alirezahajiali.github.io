@@ -1500,6 +1500,23 @@ html.v51-still *,html.v51-still *::before,html.v51-still *::after{animation-play
 .v51-method-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
 .v51-method-actions .v51-jump{text-underline-offset:4px;text-decoration:underline}
 @media(max-width:750px){.v51-method-grid{grid-template-columns:1fr;margin-block-start:18px}.v51-gallery .stage-frame{padding:5px}}
+
+/* The process is a main entry point, not a caption below the hub. */
+.exec-dock{width:min(480px,100%);text-align:start;padding:clamp(11px,1.45vw,17px);border-radius:16px;border-color:#6e86dd;background:linear-gradient(145deg,#182344,#0c1225 70%);box-shadow:0 10px 26px #060b19aa,0 0 34px #6580ff21}
+html[lang="fa"] .exec-dock{direction:rtl}
+.exec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-block-end:10px}
+.exec-dock .exec-title,html[lang="fa"] .exec-dock .exec-title{margin:0;color:#f5f7ff;font-size:clamp(1.1rem,1.65vw,1.42rem);letter-spacing:0;text-transform:none;line-height:1.3}
+.exec-more{display:inline-flex;align-items:center;gap:7px;color:#c7e8ff;border:1px solid #45649a;border-radius:999px;padding:4px 10px;text-decoration:none;font-size:.78rem;line-height:1.45;min-height:34px;font-weight:700}
+.exec-more:hover,.exec-more:focus-visible{background:#203960;color:#fff}
+html[lang="fa"] .exec-arrow{transform:scaleX(-1)}
+.exec-dock .exec-row{gap:6px}
+.exec-dock .exec-item,html[lang="fa"] .exec-dock .exec-item{appearance:none;position:relative;min-width:0;min-height:53px;padding:6px 3px;gap:3px;background:#121d35;border:1px solid #3d4d78;color:#e1ecff;font:700 clamp(.72rem,1.05vw,.89rem)/1.25 var(--font-latin);letter-spacing:0;overflow-wrap:anywhere}
+.exec-dock .exec-item:hover,.exec-dock .exec-item[aria-pressed="true"],html[lang="fa"] .exec-dock .exec-item:is(:hover,[aria-pressed="true"]){background:#22385b;border-color:#87c7ff;color:#fff}
+.exec-step-no{font-size:.59rem;line-height:1;font-weight:700;color:#b8c9e6;font-variant-numeric:tabular-nums;position:absolute;inset-inline-start:5px;inset-block-start:5px}
+.exec-detail{color:#d4def4;font-size:.82rem;line-height:1.4;margin-block-start:9px;min-height:2.8em}
+.cable-documents{stroke-width:2.7;opacity:.93}
+.cable-documents.highlight{stroke-width:4.5;opacity:1}
+.ai-node[aria-pressed="true"]{border-color:#ffd39c;background:#182139}
 </style>
 </head>
 <body>
@@ -1603,12 +1620,12 @@ SOFTWARE.
         <div class="hub-stage anim-2" id="hubStage">
           <svg class="hub-cables" id="hubCables" viewBox="0 0 1160 500" preserveAspectRatio="none" aria-hidden="true">
             <defs>
-              <linearGradient id="cOpenAI" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2DD4BF"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient>
-              <linearGradient id="cClaude" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FB923C"/><stop offset="100%" stop-color="#F5D061"/></linearGradient>
-              <linearGradient id="cGemini" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#818CF8"/></linearGradient>
-              <linearGradient id="cOutTop" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#A855F7"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient>
-              <linearGradient id="cOutMid" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#818CF8"/><stop offset="100%" stop-color="#F5D061"/></linearGradient>
-              <linearGradient id="cOutBot" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#A855F7"/><stop offset="100%" stop-color="#10B981"/></linearGradient>
+              <linearGradient id="cOpenAI" gradientUnits="userSpaceOnUse" x1="12%" x2="42%" y1="0" y2="0"><stop offset="0%" stop-color="#2DD4BF"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient>
+              <linearGradient id="cClaude" gradientUnits="userSpaceOnUse" x1="12%" x2="42%" y1="0" y2="0"><stop offset="0%" stop-color="#FB923C"/><stop offset="100%" stop-color="#F5D061"/></linearGradient>
+              <linearGradient id="cGemini" gradientUnits="userSpaceOnUse" x1="12%" x2="42%" y1="0" y2="0"><stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#818CF8"/></linearGradient>
+              <linearGradient id="cOutTop" gradientUnits="userSpaceOnUse" x1="49%" x2="84%" y1="0" y2="0"><stop offset="0%" stop-color="#A855F7"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient>
+              <linearGradient id="cOutMid" gradientUnits="userSpaceOnUse" x1="49%" x2="84%" y1="0" y2="0"><stop offset="0%" stop-color="#818CF8"/><stop offset="100%" stop-color="#F5D061"/></linearGradient>
+              <linearGradient id="cOutBot" gradientUnits="userSpaceOnUse" x1="49%" x2="84%" y1="0" y2="0"><stop offset="0%" stop-color="#A855F7"/><stop offset="100%" stop-color="#10B981"/></linearGradient>
             </defs>
 
             <!-- Top Crown feeders -->
@@ -1621,7 +1638,7 @@ SOFTWARE.
 
             <!-- Left Wing Inputs -> Core Orb -->
             <path id="p-openai" d="M216 108 C320 108 326 226 446 226" class="cable-path" stroke="url(#cOpenAI)"/>
-            <path id="p-claude" d="M216 248 H446" class="cable-path" stroke="url(#cClaude)"/>
+            <path id="p-claude" d="M216 248 H446" class="cable-path cable-documents" stroke="url(#cClaude)"/>
             <path id="p-gemini" d="M216 388 C320 388 326 270 446 270" class="cable-path" stroke="url(#cGemini)"/>
 
             <!-- Core Orb -> Right Wing 7 Live Output Systems -->
@@ -1634,13 +1651,13 @@ SOFTWARE.
             <path id="p-sys7" d="M684 278 C795 278 786 458 900 458" class="cable-path" stroke="url(#cOutBot)"/>
 
             <!-- Live Optical Pulses -->
-            <circle r="3.4" fill="#5EEAD4"><animateMotion dur="2.7s" repeatCount="indefinite" path="M216 108 C320 108 326 226 446 226"/></circle>
-            <circle r="3.4" fill="#FCD34D"><animateMotion dur="2.3s" repeatCount="indefinite" path="M216 248 H446"/></circle>
-            <circle r="3.4" fill="#93C5FD"><animateMotion dur="3.0s" repeatCount="indefinite" path="M216 388 C320 388 326 270 446 270"/></circle>
-            <circle r="3" fill="#7DD3FC"><animateMotion dur="2.8s" repeatCount="indefinite" path="M684 218 C795 218 786 38 900 38"/></circle>
-            <circle r="3" fill="#E9D5FF"><animateMotion dur="2.5s" repeatCount="indefinite" path="M684 238 C795 238 805 178 900 178"/></circle>
-            <circle r="3" fill="#FDE047"><animateMotion dur="2.6s" repeatCount="indefinite" path="M684 258 C795 258 805 318 900 318"/></circle>
-            <circle r="3" fill="#6EE7B7"><animateMotion dur="2.9s" repeatCount="indefinite" path="M684 278 C795 278 786 458 900 458"/></circle>
+            <circle r="3.4" fill="#5EEAD4"><animateMotion data-route="p-openai" dur="2.7s" repeatCount="indefinite" path="M216 108 C320 108 326 226 446 226"/></circle>
+            <circle r="3.4" fill="#FCD34D"><animateMotion data-route="p-claude" dur="2.3s" repeatCount="indefinite" path="M216 248 H446"/></circle>
+            <circle r="3.4" fill="#93C5FD"><animateMotion data-route="p-gemini" dur="3.0s" repeatCount="indefinite" path="M216 388 C320 388 326 270 446 270"/></circle>
+            <circle r="3" fill="#7DD3FC"><animateMotion data-route="p-sys1" dur="2.8s" repeatCount="indefinite" path="M684 218 C795 218 786 38 900 38"/></circle>
+            <circle r="3" fill="#E9D5FF"><animateMotion data-route="p-sys3" dur="2.5s" repeatCount="indefinite" path="M684 238 C795 238 805 178 900 178"/></circle>
+            <circle r="3" fill="#FDE047"><animateMotion data-route="p-sys5" dur="2.6s" repeatCount="indefinite" path="M684 258 C795 258 805 318 900 318"/></circle>
+            <circle r="3" fill="#6EE7B7"><animateMotion data-route="p-sys7" dur="2.9s" repeatCount="indefinite" path="M684 278 C795 278 786 458 900 458"/></circle>
           </svg>
 
           <div class="hub-grid">
@@ -1652,7 +1669,7 @@ SOFTWARE.
                 <span class="sub" data-i18n="subOpenai">QR · صندوق · کارگاه</span>
               </div>
 
-              <div class="ai-node n-claude" data-cable="p-claude" data-link-sys="p-sys1,p-sys3,p-sys4" data-tip-key="tipClaude" tabindex="0" role="button">
+              <div class="ai-node n-claude" data-cable="p-claude" data-link-sys="p-sys3,p-sys5" data-tip-key="tipClaude" tabindex="0" role="button">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="1.9" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
                 <span data-i18n="source1" class="title">اسناد</span>
                 <span class="sub" data-i18n="subClaude">آیین‌نامه‌ها · فرم‌ها</span>
@@ -1695,26 +1712,28 @@ SOFTWARE.
               </div>
 
               <!-- INTERACTIVE EXECUTION DOCK -->
-              <div class="exec-dock">
-                <div class="exec-title" data-i18n="execTitle">روش کار من</div>
+              <div class="exec-dock" role="region" aria-labelledby="execHeading">
+                <div class="exec-head"><h2 id="execHeading" class="exec-title" data-i18n="execTitle">روش کار من</h2>
+                  <a href="#idea-lab" class="exec-more"><span data-i18n="execMore">جزئیات چهار مرحله</span><span class="exec-arrow" aria-hidden="true">→</span></a></div>
                 <div class="exec-row">
-                  <div class="exec-item" data-cable="p-exec" data-link-sys="p-sys2,p-sys5" data-tip-key="tipEx1">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.9"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                  <button class="exec-item" type="button" aria-pressed="false" aria-controls="execDetail" data-exec-step="1" data-cable="p-exec" data-link-sys="p-sys2,p-sys5" data-tip-key="tipEx1"><span class="exec-step-no" aria-hidden="true">01</span>
+                    <svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.9"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
                     <span data-i18n="ex1">شناخت</span>
-                  </div>
-                  <div class="exec-item" data-cable="p-exec" data-link-sys="p-sys5,p-sys6" data-tip-key="tipEx2">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  </button>
+                  <button class="exec-item" type="button" aria-pressed="false" aria-controls="execDetail" data-exec-step="2" data-cable="p-exec" data-link-sys="p-sys5,p-sys6" data-tip-key="tipEx2"><span class="exec-step-no" aria-hidden="true">02</span>
+                    <svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                     <span data-i18n="ex2">طراحی</span>
-                  </div>
-                  <div class="exec-item" data-cable="p-exec" data-link-sys="p-sys1,p-sys2,p-sys5" data-tip-key="tipEx3">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F5D061" stroke-width="1.9"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                  </button>
+                  <button class="exec-item" type="button" aria-pressed="false" aria-controls="execDetail" data-exec-step="3" data-cable="p-exec" data-link-sys="p-sys1,p-sys2,p-sys5" data-tip-key="tipEx3"><span class="exec-step-no" aria-hidden="true">03</span>
+                    <svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F5D061" stroke-width="1.9"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
                     <span data-i18n="ex3">آزمایش</span>
-                  </div>
-                  <div class="exec-item" data-cable="p-exec" data-link-sys="p-sys3,p-sys4,p-sys7" data-tip-key="tipEx4">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.9"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  </button>
+                  <button class="exec-item" type="button" aria-pressed="false" aria-controls="execDetail" data-exec-step="4" data-cable="p-exec" data-link-sys="p-sys3,p-sys4,p-sys7" data-tip-key="tipEx4"><span class="exec-step-no" aria-hidden="true">04</span>
+                    <svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.9"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                     <span data-i18n="ex4">راه‌اندازی</span>
-                  </div>
+                  </button>
                 </div>
+                <p id="execDetail" class="exec-detail" aria-live="polite">از شناخت کار تیم شروع می‌کنم و تا راه‌اندازی کنارش می‌مانم.</p>
               </div>
             </div>
 
@@ -1816,6 +1835,8 @@ const D=[{"name":"Alireza Hajiali","badge":"İŞİNİZE ÖZEL SİSTEMLER","case"
 
 const workKeys=["schematic","caseMedia","methodTitle","methodIntro","methodH0","methodP0","methodOut0","methodH1","methodP1","methodOut1","methodH2","methodP2","methodOut2","methodCta","methodProof","n7T","n7S","tipSys7"], workCopy=[["Proje şeması","Şema ve gerçek proje ekranları","İşinizi anlamaktan teslimata","Örneğin izin talepleri mesajlar arasında kayboluyorsa, işe yazılım seçerek başlamam. Önce süreci ekiple birlikte incelerim. Mevcut araç küçük bir düzenlemeyle işi çözüyorsa yeni yazılıma gerek yok.","İşin bugün nasıl yürüdüğünü izlerim","Bir izin talebini kayıttan onaya kadar takip ederim: Hangi bilgi tekrar giriliyor, talep nerede bekliyor?","Çıktı: Mevcut iş akışının haritası ve düzeltilecek adım.","Gerçek bir senaryoyla deneriz","Çalışanın talep açtığı, yöneticinin karar verdiği ve her ikisinin de durumu görebildiği bir ilk sürüm hazırlarım. Ekip aynı senaryoyu bu sürümde dener.","Çıktı: Kullanılabilir bir prototip ve gerekli değişikliklerin listesi.","Teslimden önce istisnaları test ederim","Onay verecek kişi yoksa veya bir çalışanın kayda erişimi olmaması gerekiyorsa ne olur? Yayından önce yetkileri, alternatif onay yolunu ve bildirimleri denerim.","Çıktı: Yayına alma kontrol listesi ve ekibe teslim rehberi.","Ekibinizin iş akışını konuşalım","Gerçek ekip operasyonu projesini inceleyin","Çalışma şeklim","İnceleme · tasarım · teslim","Bir iş akışını nasıl incelediğimi, denediğimi ve teslim ettiğimi görün."],["Project schematic","Schematic and real project screenshots","From understanding the work to handing over the tool","If leave requests get lost in messages, I don’t start by picking software. First I walk through the process with the team. If a small change to an existing tool solves the problem, there’s no need to build a new one.","I watch how the team works today","I follow one leave request from submission to approval: Which details get entered twice, and where does the request usually stall?","Deliverable: A map of the current workflow and the step that needs fixing.","We try it on a real workflow","I build a first version where the employee submits a request, the manager decides, and both can see the status. The team tries that same workflow in the prototype.","Deliverable: A usable prototype and a list of changes to make.","I test the exceptions before handover","What happens if the approver is away, or someone shouldn’t be able to see the record? Before launch, I check permissions, fallback routing, and notifications.","Deliverable: A launch checklist and a handover guide for the team.","Let’s walk through your team’s workflow","See the real team operations project","How I work","Discovery · design · handover","See how I study, test, and hand over a workflow."],["شماتیک پروژه","شماتیک و تصاویر واقعی پروژه","از شناخت کار تا تحویل ابزار","مثلاً اگر درخواست‌های مرخصی بین پیام‌ها گم شوند، از انتخاب نرم‌افزار شروع نمی‌کنم. اول همان مسیر را با تیم بررسی می‌کنم؛ اگر ابزار فعلی با یک اصلاح جواب بدهد، ساخت ابزار تازه لازم نیست.","اول کار تیم را می‌بینم","مثلاً برای مرخصی، یک درخواست را از ثبت تا تأیید دنبال می‌کنم: اطلاعات کجا دوباره وارد می‌شود و درخواست معمولاً کجا می‌ماند؟","خروجی: نقشهٔ مسیر فعلی و نقطه‌ای که باید اصلاح شود.","با یک مسیر واقعی امتحان می‌کنیم","یک نسخهٔ اولیه می‌سازم که کارمند درخواست را ثبت کند، مدیر تصمیم بگیرد و وضعیت برای هر دو روشن باشد. تیم همان مسیر را امتحان می‌کند.","خروجی: نمونهٔ قابل‌استفاده و فهرست تغییرهای لازم.","قبل از تحویل، حالت‌های استثنا را تست می‌کنم","اگر مسئول تأیید در دسترس نباشد یا کسی به پرونده‌ای دسترسی نداشته باشد، چه می‌شود؟ دسترسی‌ها، مسیر جایگزین و اعلان‌ها را پیش از راه‌اندازی امتحان می‌کنم.","خروجی: چک‌لیست راه‌اندازی و راهنمای تحویل به تیم.","مسیر کار تیم‌تان را با هم بررسی کنیم","پروژهٔ واقعی عملیات تیم را ببینید","روش کار","شناخت · طراحی · تحویل","ببینید یک مسیر کاری را چطور بررسی می‌کنم، می‌سازم و تحویل می‌دهم."]];
 D.forEach((d,i)=>{workKeys.forEach((k,j)=>d[k]=workCopy[i][j]);d.rail[7]=d.n7T});
+const execWords=[["Dört adımı görün","Önce gerçek iş akışınızı anlar, sonra ekibinizle dener ve devreye alırım.","İşin nerede beklediğini ve hangi adımların tekrarlandığını ekiple birlikte görürüm.","İş akışınıza uyan bir ilk sürüm kurar, gereksiz adımları çıkarırım.","Ekip gerçek bir işi dener; erişimleri ve hata durumlarını birlikte kontrol ederiz.","Sistemi devreye alır, ekibe nasıl kullanacağını gösteririm."],["Explore the four steps","I start with how you work, then test and launch the system with your team.","I follow a real task with your team to see where it stalls or repeats.","I build a first version around your workflow and remove steps that don’t help.","The team tries a real task. We check permissions and what happens when things go wrong.","I launch the system and show your team how to use it."],["جزئیات چهار مرحله","از شناخت کار تیم شروع می‌کنم و تا راه‌اندازی کنارش می‌مانم.","با تیم یک کار واقعی را دنبال می‌کنم تا معلوم شود کجا معطل می‌شود و چه چیزی تکراری است.","نسخهٔ اول را متناسب با مسیر کار تیم می‌سازم و مرحله‌های اضافه را کنار می‌گذارم.","تیم یک کار واقعی را امتحان می‌کند؛ دسترسی‌ها و وضعیت‌های خطا را هم بررسی می‌کنیم.","سیستم را راه‌اندازی می‌کنم و شیوهٔ استفاده را به تیم نشان می‌دهم."]];
+D.forEach((d,i)=>d.execMore=execWords[i][0]);
 const locale=()=>{const x=new URL(location.href).searchParams.get("lang");return langs.includes(x)?x:"fa"};
 let lang=locale(),at=0,selection=null,paused=false,lb=null,focusBack=null,toastTimer,queued=false;
 const tr=()=>D[langs.indexOf(lang)], pad=n=>String(n).padStart(2,"0"),still=()=>paused||reduce.matches;
@@ -1901,16 +1922,49 @@ function contact(){const d=tr(),name=selection?d["case"+selection+"f1"]:null,n=$
  $("#linkWhatsApp").href="https://wa.me/905522799007?text="+encodeURIComponent(msg);$("#linkEmail").href="mailto:alirezahajiali@gmail.com?subject="+encodeURIComponent(d.msgSub)+"&body="+encodeURIComponent(msg)}
 $("#idea51").oninput=contact;
 const cables=$$("#hubCables .cable-path,#hubCables .cable-dash"),nodes=$$(".sys-node"),orb=$("#coreOrbBtn");let active=null,timer;
-function hub(e){const paths=e?new Set([e.dataset.cable,...(e.dataset.linkSys||"").split(",")]):null;cables.forEach(x=>{x.classList.toggle("highlight",!!paths?.has(x.id));x.classList.toggle("dimmed",!!paths&&!paths.has(x.id))});nodes.forEach(x=>x.classList.toggle("lit",!!paths?.has(x.dataset.cable)));$("#hubTipText").textContent=e?(tr()[e.dataset.tipKey]||tr().tipDefault):tr().tipDefault}
+function execStatus(){const keys=execWords[langs.indexOf(lang)],i=Number(active?.dataset.execStep||0),out=$("#execDetail");const next=keys[i+1];if(out.textContent!==next)out.textContent=next;}
+
+function hub(e){const paths=e?new Set([e.dataset.cable,...(e.dataset.linkSys||"").split(",")]):null;cables.forEach(x=>{x.classList.toggle("highlight",!!paths?.has(x.id));x.classList.toggle("dimmed",!!paths&&!paths.has(x.id))});nodes.forEach(x=>x.classList.toggle("lit",!!paths?.has(x.dataset.cable)));$("#hubTipText").textContent=e?(tr()[e.dataset.tipKey]||tr().tipDefault):tr().tipDefault;execStatus()}
 $$("[data-cable]").forEach(e=>{
  e.onmouseenter=()=>{if(!active)hub(e)};e.onmouseleave=()=>{if(!active)hub(null)};e.onfocus=()=>{if(!active)hub(e)};
  if(e.matches("a"))return;e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-pressed","false");
  e.onclick=()=>{const old=active;active=active===e?null:e;old?.setAttribute("aria-pressed","false");active?.setAttribute("aria-pressed","true");hub(active)};
- e.onkeydown=x=>{if(x.key==="Enter"||x.key===" "){x.preventDefault();e.click()}};
+ if(!e.matches("button"))e.onkeydown=x=>{if(x.key==="Enter"||x.key===" "){x.preventDefault();e.click()}};
 });
 orb.onclick=()=>{clearTimeout(timer);active?.setAttribute("aria-pressed","false");active=null;hub(null);cables.forEach(x=>x.classList.add("highlight"));nodes.forEach(x=>x.classList.add("lit"));$("#hubTipText").textContent=tr().tipOrb;if(!still())orb.classList.add("surge");timer=setTimeout(()=>{orb.classList.remove("surge");hub(active)},1200)};
 orb.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();orb.click()}};
 const hero=$("#slide-1"),spot=$("#heroSpotlight"),stage=$("#hubStage");
+
+// Anchor the cables in layout coordinates so the SVG and its optical pulses
+// stay attached through translation, resizing and 3D tilt.
+const network=$("#hubCables"), dock=$(".exec-dock"), routeNodes=$$(".hub-left [data-cable],.hub-right [data-cable],.hub-crown [data-cable]");
+const pulses=new Map($$("animateMotion[data-route]",network).map(x=>[x.dataset.route,x]));
+function stageRect(el){
+ let x=0,y=0,p=el;
+ while(p&&p!==stage){x+=p.offsetLeft;y+=p.offsetTop;p=p.offsetParent;}
+ return {x,y,w:el.offsetWidth,h:el.offsetHeight};
+}
+function layoutHub(){
+ if(!network.clientWidth||!network.clientHeight)return;
+ const w=stage.clientWidth,h=stage.clientHeight, r=stageRect(orb);
+ const cx=r.x+r.w/2,cy=r.y+r.h/2,rad=r.w/2+5;
+ const point=(side,offset)=>[cx+side*Math.sqrt(rad*rad-offset*offset),cy+offset];
+ const curve=(x1,y1,x2,y2)=>{const dx=(x2-x1)*.48;return "M"+x1+" "+y1+" C"+(x1+dx)+" "+y1+" "+(x2-dx)+" "+y2+" "+x2+" "+y2;};
+ function route(id,path){const node=document.getElementById(id);if(node.getAttribute("d")===path)return;node.setAttribute("d",path);pulses.get(id)?.setAttribute("path",path);}
+ network.setAttribute("viewBox","0 0 "+w+" "+h);
+ const left=$$(".hub-left [data-cable]"),right=$$(".hub-right [data-cable]"),crown=$$(".hub-crown [data-cable]");
+ left.forEach((el,i)=>{const a=stageRect(el),p=point(-1,(i-1)*27);route(el.dataset.cable,curve(a.x+a.w,a.y+a.h/2,...p));});
+ right.forEach((el,i)=>{const a=stageRect(el),p=point(1,(i-3)*13);route(el.dataset.cable,curve(...p,a.x,a.y+a.h/2));});
+ crown.forEach((el,i)=>{const a=stageRect(el),x=a.x+a.w/2,y=a.y+a.h,tx=cx+(i-1)*65,ty=cy-Math.sqrt(rad*rad-(tx-cx)**2);route(el.dataset.cable,"M"+x+" "+y+" C"+x+" "+(y+22)+" "+tx+" "+(ty-12)+" "+tx+" "+ty);});
+ const a=stageRect(dock);route("p-exec","M"+cx+" "+(cy+rad)+" V"+a.y);
+}
+let hubLayoutFrame=0;
+function queueHubLayout(){if(hubLayoutFrame)return;hubLayoutFrame=requestAnimationFrame(()=>{hubLayoutFrame=0;layoutHub()});}
+if("ResizeObserver" in window){const size=new ResizeObserver(queueHubLayout);[stage,orb,dock,...routeNodes].forEach(x=>size.observe(x));}
+else addEventListener("resize",queueHubLayout,{passive:true});
+document.fonts?.ready.then(queueHubLayout);
+queueHubLayout();
+
 if(matchMedia("(pointer:fine)").matches){hero.onpointermove=e=>{if(still())return;const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;spot.style.left=x+"px";spot.style.top=y+"px";stage.style.transform="perspective(1200px) rotateX("+((y/r.height-.5)*-5)+"deg) rotateY("+((x/r.width-.5)*6)+"deg)"};hero.onpointerleave=()=>{stage.style.transform=""}}
 function apply(l,save=true){lang=l;const d=tr();document.documentElement.lang=l;document.documentElement.dir=l==="fa"?"rtl":"ltr";
  document.title=d.name+" | "+d.coverBadge;document.querySelector('meta[name=description]').content=d.coverSub;
@@ -1918,7 +1972,7 @@ function apply(l,save=true){lang=l;const d=tr();document.documentElement.lang=l;
  $$("[data-lang]").forEach(x=>{const p=x.dataset.lang===l;x.classList.toggle("active",p);x.setAttribute("aria-pressed",String(p))});$(".lang-pill").setAttribute("aria-label",d.lang);
  for(const [id,label] of [["btnPrevSlide",d.prev],["btnNextSlide",d.next],["btnPrint",d.print],["lbClose",d.close],["lbPrev",d.prev],["lbNext",d.next]])$("#"+id).setAttribute("aria-label",label);
  rails.forEach((x,i)=>{const label=pad(i+1)+" · "+d.rail[i];x.dataset.label=label;x.setAttribute("aria-label",label)});
- $("#idea51").placeholder=d.placeholder;galleries.forEach(g=>gallery(g,g.index));hub(active);contact();update(at);syncMotion();if(save){const u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}
+ $("#idea51").placeholder=d.placeholder;galleries.forEach(g=>gallery(g,g.index));hub(active);contact();update(at);syncMotion();queueHubLayout();if(save){const u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}
 }
 $$("[data-lang]").forEach(x=>x.onclick=()=>apply(x.dataset.lang));$("#motionToggle").onclick=()=>{paused=!paused;syncMotion()};reduce.addEventListener("change",syncMotion);document.addEventListener("visibilitychange",syncMotion);
 for(const id of ["btnPrint","btnPrintBottom"])$("#"+id).onclick=()=>print();
